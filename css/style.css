@@ -478,3 +478,16 @@ html[data-theme="light"] .skel{background:linear-gradient(100deg,rgba(90,70,180,
 .soc-link{display:inline-flex;align-items:center;gap:2px}
 .btn .soc-icon{width:20px;height:20px;vertical-align:-5px}
 .soc-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important}
+
+/* Glass tilt + shine on cards (like 1ghazi) */
+.card,.stat,.litem,.tool-card,.job-card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.25,1.2),box-shadow .35s}
+.card::after,.stat::after,.litem::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);
+ transform:translateX(130%);transition:transform .7s ease}
+@media(hover:hover){
+ .card:hover,.stat:hover,.litem:hover{transform:perspective(700px) rotateX(4deg) rotateY(-5deg) translateY(-5px) scale(1.02);
+  box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.25),0 0 34px rgba(120,92,228,.45)}
+ .card:hover::after,.stat:hover::after,.litem:hover::after{transform:translateX(-130%)}
+}
+.card:active,.stat:active,.litem:active{transform:perspective(700px) rotateX(2deg) rotateY(-3deg) scale(.98)}
+.card:active::after,.stat:active::after,.litem:active::after{transform:translateX(-130%);transition:transform .45s ease}
