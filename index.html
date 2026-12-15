@@ -10,7 +10,8 @@
 <meta property="og:image" content="assets/logo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
-<link rel="stylesheet" href="css/style.css?v=20261215f">
+<script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=20261215g">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -43,8 +44,10 @@
     <a href="#/portal" data-v="portal" onclick="show('portal')">مرجع حقوقی</a>
     <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
     <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
+    <a href="#/jobs" data-v="jobs" onclick="show('jobs')">آگهی استخدام</a>
     <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
   </nav>
+  <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز" onclick="toggleTheme()">🌙</button>
   <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام</a>
 </div></header>
 
@@ -101,7 +104,7 @@ const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین
 function show(v){document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
  document.querySelector('.nav-links').classList.remove('open');
  $('#hero').style.display=(v==='home')?'':'none';
- ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,characters:viewChars}[v]||viewHome)();
+ ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
  window.scrollTo({top:0,behavior:'smooth'})}
 
 /* ---------- خانه ---------- */
@@ -116,7 +119,8 @@ async function viewHome(){
   <article class="card"><div style="font-size:30px">📚</div><h3><a href="#/articles" onclick="show('articles')">مقاله‌ها</a></h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
   <article class="card"><div style="font-size:30px">⚖️</div><h3><a href="#/portal" onclick="show('portal')">مرجع حقوقی</a></h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
   <article class="card"><div style="font-size:30px">🎯</div><h3><a href="#/quiz" onclick="show('quiz')">کوییز حقوقی</a></h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
-  <article class="card"><div style="font-size:30px">🧰</div><h3><a href="#/tools" onclick="show('tools')">ابزار و چک‌لیست</a></h3><p>چک‌لیست‌های عملی قابل ذخیره و چاپ</p></article>
+  <article class="card"><div style="font-size:30px">🧰</div><h3><a href="#/tools" onclick="show('tools')">ابزار و چک‌لیست</a></h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
+  <article class="card"><div style="font-size:30px">💼</div><h3><a href="#/jobs" onclick="show('jobs')">آگهی استخدام حقوقی</a></h3><p>فرصت‌های شغلی حقوقی و ثبت آگهی برای کارفرما</p></article>
  </div></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
  ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');setTimeout(()=>filterArticles('${c.id}'),50)"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
@@ -283,7 +287,9 @@ function viewQuiz(){
 
 /* ---------- ابزار ---------- */
 function viewTools(){
- $('#view').innerHTML=`<section><div class="sec-head"><h2>ابزار و چک‌لیست</h2><p>تیک بزن، کپی کن یا چاپ بگیر.</p></div>
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>ابزارهای حقوقی</h2><p>ماشین‌حساب‌های کاربردی؛ محاسبه تقریبی است و جای رأی دادگاه و مشاوره وکیل را نمی‌گیرد.</p></div>
+ ${calcHTML()}
+ <div class="sec-head"><h2>چک‌لیست‌ها</h2><p>تیک بزن، کپی کن یا چاپ بگیر.</p></div>
  <div id="tools">${TOOLS.map(t=>`<div class="tool" id="${t.id}"><h3>${t.icon} ${t.title}</h3><p>${t.desc}</p>
  <ul class="check">${t.items.map((it,idx)=>`<li data-tool="${t.id}" data-idx="${idx}"><span class="box"></span><span>${it}</span></li>`).join('')}</ul>
  <div class="tool-actions"><button class="btn small" data-copy="${t.id}">📋 کپی چک‌لیست</button>
@@ -305,6 +311,242 @@ function viewTools(){
    e.target.textContent='✅ کپی شد';setTimeout(()=>e.target.textContent='📋 کپی چک‌لیست',1800)}
   const resetId=e.target.dataset&&e.target.dataset.reset;
   if(resetId){state[resetId]=[];localStorage.setItem('lawtica-tools',JSON.stringify(state));paint()}});
+}
+
+/* ---------- حالت شب و روز ---------- */
+function paintThemeBtn(){const b=$('#themeBtn');if(b)b.textContent=document.documentElement.dataset.theme==='light'?'☀️':'🌙'}
+function toggleTheme(){const light=document.documentElement.dataset.theme!=='light';
+ if(light)document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;
+ try{localStorage.setItem('lawtica-theme',light?'light':'dark')}catch(e){}
+ paintThemeBtn()}
+paintThemeBtn();
+
+/* ---------- ابزارهای حقوقی ---------- */
+const CPI={1360:.234,1365:.468,1370:1.189,1375:4.520,1380:9.427,1381:10.915,1382:12.624,1383:14.544,1384:16.048,1385:17.955,1386:21.265,1387:26.660,1388:29.527,1389:33.188,1390:40.321,1391:52.635,1392:70.916,1393:81.948,1394:91.714,1395:100,1396:109.650,1397:143.842,1398:203.150,1399:298.858,1400:437.042,1401:640.225,1402:974.933,1403:1324.008,1404:1961.683};
+const CPI_YEARS=Object.keys(CPI).map(Number).sort((a,b)=>a-b);
+const COIN_PRICE=251400000; /* سکه امامی، ۲۴ آذر ۱۴۰۵، نرخ اتحادیه طلا و جواهر */
+const DIYEH_1405=2100000000; /* دیه کامل ۱۴۰۵ ماه عادی، بخشنامه رئیس قوه قضاییه */
+const num=v=>{const n=parseFloat(String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[,٬\s]/g,''));return isNaN(n)?0:n};
+const money=n=>fa(Math.round(n).toLocaleString('en-US'))+' تومان';
+const yearOpts=sel=>CPI_YEARS.map(y=>`<option value="${y}" ${y===sel?'selected':''}>${fa(y)}</option>`).join('');
+const DEADLINES=[
+ {name:'تجدیدنظرخواهی',days:20,law:'ماده ۳۳۶ قانون آیین دادرسی مدنی؛ برای اشخاص مقیم خارج از کشور ۲ ماه'},
+ {name:'فرجام‌خواهی',days:20,law:'ماده ۳۹۷ قانون آیین دادرسی مدنی؛ مقیم خارج ۲ ماه'},
+ {name:'واخواهی از حکم غیابی',days:20,law:'ماده ۳۰۶ قانون آیین دادرسی مدنی؛ از تاریخ ابلاغ واقعی'},
+ {name:'اعاده دادرسی',days:20,law:'مواد ۴۲۷ و ۴۲۹ قانون آیین دادرسی مدنی؛ از ابلاغ رأی یا اطلاع از جهت اعاده'},
+ {name:'اعتراض به قرار تأمین خواسته',days:10,law:'ماده ۱۱۶ قانون آیین دادرسی مدنی'},
+ {name:'اعتراض به دستور موقت',days:10,law:'ماده ۳۲۵ قانون آیین دادرسی مدنی'},
+ {name:'اعتراض ثالث',days:null,law:'ماده ۴۱۷ قانون آیین دادرسی مدنی؛ مهلت معین ندارد، پیش از اجرای حکم یا تا وقتی اجرا تمام نشده'},
+ {name:'شکایت در جرایم قابل گذشت',days:365,law:'ماده ۱۰۶ قانون مجازات اسلامی؛ یک سال از تاریخ اطلاع از وقوع جرم'},
+ {name:'ارائه چک به بانک (همان مکان صدور)',days:15,law:'ماده ۳۱۵ قانون تجارت؛ مکان دیگر ۴۵ روز، خارج از کشور ۴ ماه'},
+ {name:'دعوای مطالبه وجه چک',days:null,law:'ماده ۳۱۸ قانون تجارت؛ مرور زمان ۵ سال از تاریخ صدور گواهی عدم پرداخت'}];
+function calcHTML(){return `<div class="calc-grid">
+<div class="calc"><h3>🧮 ماشین‌حساب ارث</h3>
+ <p class="sub">سهم همسر، پدر و مادر و فرزندان طبق قانون مدنی (مواد ۸۹۶ به بعد)؛ پسر دو برابر دختر.</p>
+ <label>همسر متوفی</label><select id="er-spouse"><option value="wife">زن (زوجه)</option><option value="husband">شوهر (زوج)</option><option value="none">ندارد</option></select>
+ <div class="row2"><div><label>تعداد پسر</label><input id="er-sons" type="number" min="0" value="1" inputmode="numeric"></div>
+ <div><label>تعداد دختر</label><input id="er-daughters" type="number" min="0" value="1" inputmode="numeric"></div></div>
+ <div class="row2"><div><label>پدر در قید حیات</label><select id="er-father"><option value="1">بله</option><option value="0">خیر</option></select></div>
+ <div><label>مادر در قید حیات</label><select id="er-mother"><option value="1">بله</option><option value="0">خیر</option></select></div></div>
+ <label>مبلغ ترکه (تومان)</label><input id="er-amount" inputmode="numeric" placeholder="مثلاً ۱٬۰۰۰٬۰۰۰٬۰۰۰">
+ <button class="btn" onclick="calcErth()">محاسبه سهم‌ها</button><div id="er-out"></div>
+ <p class="note">⚠️ محاسبه تقریبی است. حاجب، کلاله، نوه، وصیت، دیون و هزینه کفن‌ودفن در آن نیست؛ برای موارد پیچیده مشاوره بگیر. سهم زن از عین اموال غیرمنقول نیست و از قیمت آن‌هاست (ماده ۹۴۶).</p></div>
+
+<div class="calc"><h3>💍 مهریه به نرخ روز</h3>
+ <p class="sub">سکه‌ای: تعداد سکه × قیمت روز. نقدی: با شاخص تورم بانک مرکزی (تبصره ماده ۱۰۸۲ قانون مدنی).</p>
+ <label>نوع مهریه</label><select id="mh-type" onchange="$('#mh-coin').style.display=this.value==='coin'?'':'none';$('#mh-cash').style.display=this.value==='cash'?'':'none'">
+ <option value="coin">سکه</option><option value="cash">وجه نقد قدیمی</option></select>
+ <div id="mh-coin"><div class="row2"><div><label>تعداد سکه</label><input id="mh-count" type="number" min="0" value="110" inputmode="numeric"></div>
+ <div><label>قیمت هر سکه امامی (تومان)</label><input id="mh-price" inputmode="numeric" value="${COIN_PRICE.toLocaleString('en-US')}"></div></div>
+ <p class="note">قیمت پیش‌فرض: ${money(COIN_PRICE)}، نرخ اتحادیه طلا و جواهر در ۲۴ آذر ۱۴۰۵؛ قابل ویرایش است.</p></div>
+ <div id="mh-cash" style="display:none"><label>مبلغ مهریه در عقدنامه (تومان)</label><input id="mh-amount" inputmode="numeric" placeholder="مثلاً ۵٬۰۰۰٬۰۰۰">
+ <div class="row2"><div><label>سال عقد</label><select id="mh-y1">${yearOpts(1395)}</select></div>
+ <div><label>سال مطالبه/پرداخت</label><select id="mh-y2">${yearOpts(1405)||''}<option value="1405" selected>۱۴۰۵</option></select></div></div>
+ <p class="note">فرمول آیین‌نامه اجرایی تبصره ماده ۱۰۸۲: مبلغ × شاخص سال قبل از پرداخت ÷ شاخص سال عقد. شاخص‌ها: بانک مرکزی، پایه ۱۳۹۵=۱۰۰.</p></div>
+ <button class="btn" onclick="calcMehrieh()">محاسبه مهریه</button><div id="mh-out"></div>
+ <p class="note">⚠️ محاسبه تقریبی است؛ توافق خاص عقدنامه و پرداخت‌های قبلی در آن نیست.</p></div>
+
+<div class="calc wide"><h3>⏳ مهلت‌شمار مهلت‌های قانونی</h3>
+ <p class="sub">تاریخ ابلاغ را وارد کن و مهلت را انتخاب کن تا تاریخ پایان آن حساب شود. روز ابلاغ جزو مهلت نیست و اگر روز پایانی تعطیل باشد، مهلت تا اولین روز کاری بعد ادامه دارد (مواد ۴۴۴ و ۴۴۵ آیین دادرسی مدنی).</p>
+ <div class="row3"><div><label>روز ابلاغ</label><input id="dl-d" type="number" min="1" max="31" inputmode="numeric" placeholder="۲۴"></div>
+ <div><label>ماه</label><select id="dl-m">${['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'].map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
+ <div><label>سال</label><input id="dl-y" type="number" inputmode="numeric" value="1405"></div></div>
+ <label>نوع مهلت</label><select id="dl-type">${DEADLINES.map((d,i)=>`<option value="${i}">${d.name}${d.days?' — '+fa(d.days)+' روز':''}</option>`).join('')}</select>
+ <button class="btn" onclick="calcDeadline()">محاسبه پایان مهلت</button><div id="dl-out"></div>
+ <div class="deadline-list" style="margin-top:18px">${DEADLINES.map(d=>`<div class="dl"><span>${d.name}<small>${d.law}</small></span><b>${d.days?fa(d.days)+' روز':'—'}</b></div>`).join('')}</div>
+ <p class="note">⚠️ تعطیلات رسمی و ابلاغ الکترونیکی ثنا را جداگانه چک کن؛ محاسبه تقریبی است.</p></div>
+
+<div class="calc"><h3>🩸 دیه نرخ ۱۴۰۵</h3>
+ <p class="sub">دیه کامل ۱۴۰۵: ماه عادی ${money(DIYEH_1405)} و قتل در ماه حرام ${money(DIYEH_1405*4/3)} (بخشنامه رئیس قوه قضاییه، ماده ۵۴۹ قانون مجازات اسلامی).</p>
+ <label>نوع دیه</label><select id="dy-type">
+ <option value="100">دیه کامل نفس (مرد)</option><option value="50">دیه کامل نفس (زن)</option>
+ <option value="50">یک چشم / یک دست / یک پا / یک گوش (نصف)</option>
+ <option value="100">هر دو چشم / هر دو دست / هر دو پا (کامل)</option>
+ <option value="100">بینی (کامل)</option><option value="100">زبان (کامل)</option>
+ <option value="5">هر دندان جلو (۵٪)</option><option value="2.5">هر دندان عقب (۲٫۵٪)</option>
+ <option value="custom">درصد ارش/دیه دلخواه</option></select>
+ <div class="row2"><div><label>تعداد</label><input id="dy-count" type="number" min="1" value="1" inputmode="numeric"></div>
+ <div><label>درصد دلخواه</label><input id="dy-pct" type="number" min="0" max="100" inputmode="numeric" placeholder="مثلاً ۱۰"></div></div>
+ <label>ماه وقوع</label><select id="dy-month"><option value="normal">ماه عادی</option><option value="haram">ماه حرام (فقط قتل نفس)</option></select>
+ <button class="btn" onclick="calcDiyeh()">محاسبه دیه</button><div id="dy-out"></div>
+ <p class="note">⚠️ تغلیظ یک‌سومی ماه حرام فقط در قتل نفس است (ماده ۵۵۵)، نه جراحت اعضا. در تصادف، مابه‌التفاوت دیه زن تا سقف دیه مرد از صندوق تأمین خسارت‌های بدنی پرداخت می‌شود. محاسبه تقریبی است.</p></div>
+
+<div class="calc"><h3>📈 تأخیر تأدیه به نرخ روز</h3>
+ <p class="sub">خسارت تأخیر تأدیه وجه رایج با شاخص تورم بانک مرکزی (ماده ۵۲۲ آیین دادرسی مدنی و رأی وحدت رویه ۸۵۰).</p>
+ <label>مبلغ اصل طلب (تومان)</label><input id="tt-amount" inputmode="numeric" placeholder="مثلاً ۱۰۰٬۰۰۰٬۰۰۰">
+ <div class="row2"><div><label>سال سررسید/مطالبه</label><select id="tt-y1">${yearOpts(1400)}</select></div>
+ <div><label>سال پرداخت</label><select id="tt-y2">${yearOpts(1404)}</select></div></div>
+ <p class="note">شاخص سالانه بانک مرکزی (پایه ۱۳۹۵=۱۰۰) خودکار از جدول انتخاب می‌شود؛ شاخص ۱۴۰۲ تا ۱۴۰۴ میانگین ماهانه بازنشرشده است.</p>
+ <button class="btn" onclick="calcTakhir()">محاسبه تأخیر تأدیه</button><div id="tt-out"></div>
+ <p class="note">⚠️ محاسبه تقریبی و سالانه است؛ دادگاه ممکن است شاخص ماهانه را ملاک بگیرد و شرط‌های ماده ۵۲۲ (مطالبه و تمکن بدهکار) باید احراز شود.</p></div>
+</div>`}
+function resultBox(html){return `<div class="result">${html}</div>`}
+function calcErth(){
+ const spouse=$('#er-spouse').value,sons=Math.max(0,num($('#er-sons').value)|0),
+ daughters=Math.max(0,num($('#er-daughters').value)|0),
+ father=$('#er-father').value==='1',mother=$('#er-mother').value==='1',
+ amount=num($('#er-amount').value),kids=sons+daughters>0;
+ if(!kids&&spouse==='none'&&!father&&!mother){$('#er-out').innerHTML=resultBox('وارثی از این دسته‌ها وارد نشده است.');return}
+ let sh={}; /* سهم‌ها به صورت کسر از کل */
+ if(spouse==='wife')sh['زن (زوجه)']=kids?1/8:1/4;
+ if(spouse==='husband')sh['شوهر (زوج)']=kids?1/4:1/2;
+ const spouseShare=Object.values(sh)[0]||0;
+ if(kids){
+  if(father)sh['پدر']=1/6; if(mother)sh['مادر']=1/6;
+  const rest=1-spouseShare-(father?1/6:0)-(mother?1/6:0);
+  if(sons>0){const unit=rest/(2*sons+daughters);
+   if(sons===1)sh['پسر']=2*unit;else sh[`هر پسر (${fa(sons)} نفر)`]=2*unit;
+   if(daughters===1)sh['دختر']=unit;else if(daughters>1)sh[`هر دختر (${fa(daughters)} نفر)`]=unit;}
+  else{ /* فقط دختر: فرض دختران و رد/نقص */
+   const dFard=daughters===1?1/2:2/3;
+   let total=spouseShare+(father?1/6:0)+(mother?1/6:0)+dFard;
+   let dShare=dFard;
+   if(total>1){dShare=dFard-(total-1)} /* نقص بر دختران */
+   else if(total<1){const extra=1-total,base=(father?1/6:0)+(mother?1/6:0)+dFard;
+    if(father)sh['پدر']+=extra*(1/6)/base; if(mother)sh['مادر']+=extra*(1/6)/base;
+    dShare=dFard+extra*dFard/base}
+   if(daughters===1)sh['دختر']=dShare;else sh[`هر دختر (${fa(daughters)} نفر)`]=dShare/daughters;}
+ }else{
+  const rest=1-spouseShare;
+  if(father&&mother){sh['مادر']=rest/3;sh['پدر']=rest*2/3}
+  else if(father)sh['پدر']=rest;
+  else if(mother)sh['مادر']=rest;
+ }
+ const rows=Object.entries(sh).map(([name,frac])=>
+  `<tr><td>${name}</td><td>${fa((frac*100).toFixed(2))}٪</td><td>${amount?money(amount*frac):'—'}</td></tr>`).join('');
+ $('#er-out').innerHTML=resultBox(`<table><tr><th>وارث</th><th>سهم</th><th>مبلغ از ترکه</th></tr>${rows}</table>
+ ${amount?`<div>ترکه: <span class="big">${money(amount)}</span></div>`:'<div class="note">برای دیدن مبلغ هر نفر، مبلغ ترکه را وارد کن.</div>'}`)}
+function calcMehrieh(){
+ if($('#mh-type').value==='coin'){
+  const c=num($('#mh-count').value),p=num($('#mh-price').value);
+  $('#mh-out').innerHTML=resultBox(`مهریه ${fa(c)} سکه به نرخ روز:<br><span class="big">${money(c*p)}</span>
+  <div class="note">${fa(c)} × ${money(p)}${c>110?'<br>تا ۱۱۰ سکه ضمانت اجرای قانون محکومیت‌های مالی دارد؛ مازاد فقط با اثبات ملائت زوج وصول می‌شود (ماده ۲۲ قانون حمایت خانواده).':''}</div>`);
+ }else{
+  const a=num($('#mh-amount').value),y1=+$('#mh-y1').value,y2=+$('#mh-y2').value;
+  const idxPay=CPI[y2-1]??CPI[1404],idxAqd=CPI[y1];
+  if(!a||!idxAqd){$('#mh-out').innerHTML=resultBox('مبلغ و سال عقد را درست وارد کن.');return}
+  $('#mh-out').innerHTML=resultBox(`مهریه نقدی به نرخ روز:<br><span class="big">${money(a*idxPay/idxAqd)}</span>
+  <div class="note">${money(a)} × شاخص ${fa(y2-1)} (${fa(idxPay)}) ÷ شاخص ${fa(y1)} (${fa(idxAqd)})</div>`)}}
+function calcDiyeh(){
+ const t=$('#dy-type').value,count=Math.max(1,num($('#dy-count').value)|0),
+ pct=t==='custom'?num($('#dy-pct').value):parseFloat(t),
+ haram=$('#dy-month').value==='haram';
+ const base=haram&&pct===100?DIYEH_1405*4/3:DIYEH_1405;
+ const total=base*pct/100*count;
+ $('#dy-out').innerHTML=resultBox(`مبلغ دیه:<br><span class="big">${money(total)}</span>
+ <div class="note">${fa(pct)}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${haram&&pct!==100?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}</div>`)}
+function calcTakhir(){
+ const a=num($('#tt-amount').value),y1=+$('#tt-y1').value,y2=+$('#tt-y2').value;
+ if(!a){$('#tt-out').innerHTML=resultBox('مبلغ اصل طلب را وارد کن.');return}
+ const total=a*CPI[y2]/CPI[y1];
+ $('#tt-out').innerHTML=resultBox(`مبلغ به نرخ روز:<br><span class="big">${money(total)}</span>
+ <table><tr><td>اصل طلب</td><td>${money(a)}</td></tr>
+ <tr><td>خسارت تأخیر تأدیه</td><td>${money(total-a)}</td></tr></table>
+ <div class="note">${money(a)} × شاخص ${fa(y2)} (${fa(CPI[y2])}) ÷ شاخص ${fa(y1)} (${fa(CPI[y1])})</div>`)}
+/* تبدیل تاریخ شمسی ↔ میلادی (الگوریتم jalaali) */
+function jalCal(jy){const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+ const div=(a,b)=>Math.floor(a/b),mod=(a,b)=>a-Math.floor(a/b)*b;
+ let gy=jy+621,leapJ=-14,jp=breaks[0],jm=0,jump=0;
+ for(let i=1;i<breaks.length;i++){jm=breaks[i];jump=jm-jp;if(jy<jm)break;
+  leapJ+=div(jump,33)*8+div(mod(jump,33),4);jp=jm}
+ let n=jy-jp;leapJ+=div(n,33)*8+div(mod(n,33)+3,4);
+ if(mod(jump,33)===4&&jump-n===4)leapJ++;
+ const leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;
+ const march=20+leapJ-leapG;
+ if(jump-n<6)n=n-jump+div(jump+4,33)*33;
+ let leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;
+ return{leap,gy,march}}
+function j2d(jy,jm,jd){const r=jalCal(jy);
+ return g2d(r.gy,3,r.march)+(jm-1)*31-Math.floor(jm/7)*(jm-7)+jd-1}
+function g2d(gy,gm,gd){const div=(a,b)=>Math.trunc(a/b),mod=(a,b)=>a-div(a,b)*b;
+ let d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;
+ d=d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752;return d}
+function d2j(jdn){const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy);
+ const jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;
+ if(k>=0){if(k<=185)return{jy,jm:1+Math.floor(k/31),jd:k%31+1};k-=186}
+ else{jy--;k+=179;if(r.leap===1)k++}
+ return{jy,jm:7+Math.floor(k/30),jd:k%30+1}}
+function d2g(jdn){const div=(a,b)=>Math.trunc(a/b),mod=(a,b)=>a-div(a,b)*b;
+ let j=4*jdn+139361631;j+=div(div(4*jdn+183187720,146097)*3,4)*4-3908;
+ const i=div(mod(j,1461),4)*5+308;
+ const gd=div(mod(i,153),5)+1,gm=mod(div(i,153),12)+1,gy=div(j,1461)-100100+div(8-gm,6);
+ return{gy,gm,gd}}
+const JMONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function calcDeadline(){
+ const d=num($('#dl-d').value)|0,m=+$('#dl-m').value,y=num($('#dl-y').value)|0,
+ dl=DEADLINES[+$('#dl-type').value];
+ if(!d||!y){$('#dl-out').innerHTML=resultBox('تاریخ ابلاغ را کامل وارد کن.');return}
+ if(!dl.days){$('#dl-out').innerHTML=resultBox(`<b>${dl.name}</b>: ${dl.law}`);return}
+ const end=d2j(j2d(y,m,d)+dl.days);
+ $('#dl-out').innerHTML=resultBox(`پایان مهلت ${dl.name}:<br>
+ <span class="big">${fa(end.jd)} ${JMONTHS[end.jm-1]} ${fa(end.jy)}</span>
+ <div class="note">ابلاغ ${fa(d)} ${JMONTHS[m-1]} ${fa(y)} + ${fa(dl.days)} روز (روز ابلاغ حساب نمی‌شود). ${dl.law}. اگر روز پایانی تعطیل رسمی بود، تا اولین روز کاری بعد مهلت داری.</div>`)}
+
+/* ---------- آگهی استخدام حقوقی ---------- */
+const SAMPLE_JOBS=[
+ {title:'کارآموز وکالت',company:'دفتر وکالت (نمونه)',city:'تهران',type:'تمام‌وقت',desc:'کارآموز وکالت با پروانه کارآموزی، مسلط به تنظیم دادخواست و لوایح؛ سابقه کارآموزی امتیاز محسوب می‌شود.',contact:'از طریق تلگرام لاوتیکا',sample:true},
+ {title:'کارشناس حقوقی قراردادها',company:'شرکت خصوصی (نمونه)',city:'مشهد',type:'تمام‌وقت',desc:'تنظیم و بررسی قراردادهای تجاری، پیگیری مطالبات و امور ثبتی شرکت.',contact:'از طریق تلگرام لاوتیکا',sample:true},
+ {title:'منشی حقوقی / مسئول دفتر',company:'مؤسسه حقوقی (نمونه)',city:'اصفهان',type:'نیمه‌وقت',desc:'مدیریت پرونده‌ها، هماهنگی جلسات و پیگیری ابلاغیه‌های ثنا.',contact:'از طریق تلگرام لاوتیکا',sample:true},
+ {title:'مشاور حقوقی دورکار',company:'استارتاپ (نمونه)',city:'دورکار',type:'پروژه‌ای',desc:'پاسخ‌گویی حقوقی آنلاین و تنظیم قراردادهای همکاری برای کسب‌وکار اینترنتی.',contact:'از طریق تلگرام لاوتیکا',sample:true}];
+function viewJobs(){
+ const mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]');
+ const jobs=[...mine,...SAMPLE_JOBS];
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>آگهی استخدام حقوقی</h2>
+ <p>فرصت‌های شغلی مرتبط با حقوق؛ انتشار نهایی هر آگهی بعد از تأیید تیم لاوتیکاست.</p></div>
+ <div class="grid">${jobs.map(j=>`<article class="card job-card">
+ <span class="tag">${esc(j.type)}</span>${j.sample?' <span class="sample-tag">آگهی نمونه</span>':''}
+ <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
+ <div class="meta"><span>🏢 ${esc(j.company)}</span><span>📍 ${esc(j.city)}</span></div>
+ <p class="hint">📩 راه تماس: ${esc(j.contact)}</p></article>`).join('')}</div></section>
+ <section><div class="calc wide"><h3>📝 ثبت آگهی استخدام</h3>
+ <p class="sub">فرم را پر کن؛ آگهی روی همین مرورگر نمایش داده می‌شود و با دکمه ارسال، متن آماده آن برای تأیید و انتشار به تلگرام لاوتیکا فرستاده می‌شود.</p>
+ <div class="row2"><div><label>عنوان شغل *</label><input id="job-title" placeholder="مثلاً کارآموز وکالت"></div>
+ <div><label>کارفرما / شرکت *</label><input id="job-company" placeholder="نام دفتر یا شرکت"></div></div>
+ <div class="row2"><div><label>شهر</label><input id="job-city" placeholder="مثلاً تهران"></div>
+ <div><label>نوع همکاری</label><select id="job-type"><option>تمام‌وقت</option><option>نیمه‌وقت</option><option>دورکار</option><option>پروژه‌ای</option><option>کارآموزی</option></select></div></div>
+ <label>توضیحات و شرایط</label><textarea id="job-desc" rows="3" placeholder="شرح وظایف، شرایط احراز، حقوق و مزایا…"></textarea>
+ <label>راه تماس *</label><input id="job-contact" placeholder="شماره تماس، ایمیل یا آیدی تلگرام">
+ <button class="btn" onclick="submitJob()">ثبت و ارسال برای انتشار</button>
+ <div id="job-out"></div>
+ <p class="note">⚠️ آگهی‌های نمونه فقط برای نمایش قالب‌اند. انتشار نهایی آگهی شما بعد از بررسی و تأیید تیم لاوتیکا در کانال و سایت انجام می‌شود.</p>
+ </div></section>`;
+}
+function submitJob(){
+ const j={title:$('#job-title').value.trim(),company:$('#job-company').value.trim(),
+ city:$('#job-city').value.trim()||'—',type:$('#job-type').value,
+ desc:$('#job-desc').value.trim(),contact:$('#job-contact').value.trim()};
+ if(!j.title||!j.company||!j.contact){
+  $('#job-out').innerHTML=resultBox('عنوان شغل، کارفرما و راه تماس را کامل وارد کن.');return}
+ const mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]');
+ mine.unshift(j);localStorage.setItem('lawtica-jobs',JSON.stringify(mine));
+ const text=`📢 آگهی استخدام حقوقی\n\n🔹 ${j.title}\n🏢 کارفرما: ${j.company}\n📍 شهر: ${j.city}\n🕐 نوع همکاری: ${j.type}\n📝 ${j.desc}\n📩 تماس: ${j.contact}\n\n— ارسالی از سایت لاوتیکا`;
+ const share='https://t.me/share/url?url='+encodeURIComponent('https://lawtica.github.io/lawtica/#/jobs')+'&text='+encodeURIComponent(text);
+ $('#job-out').innerHTML=resultBox(`✅ آگهی ثبت شد و بالای فهرست نمایش داده می‌شود.<br>
+ برای انتشار نهایی، متن آگهی را برای تیم لاوتیکا بفرست:<br>
+ <a class="btn small" style="margin-top:10px" href="${share}" target="_blank" rel="noopener">✈️ ارسال آگهی به تلگرام</a>
+ <a class="btn small ghost" style="margin-top:10px" href="https://t.me/Lawtica" target="_blank" rel="noopener">کانال لاوتیکا</a>`);
+ const out=$('#job-out').innerHTML;viewJobs();$('#job-out').innerHTML=out;
+ document.querySelector('.job-card').scrollIntoView({behavior:'smooth'});
 }
 
 /* ---------- شخصیت‌ها ---------- */
@@ -329,6 +571,7 @@ $('#year').textContent=new Date().toLocaleDateString('fa-IR',{year:'numeric'}).r
   const m=h.match(/^#\/portal\/(\w+)/);if(m)setTimeout(()=>goSection(m[1]),80)}
  else if(h.startsWith('#/quiz'))show('quiz');
  else if(h.startsWith('#/tools'))show('tools');
+ else if(h.startsWith('#/jobs'))show('jobs');
  else if(h.startsWith('#/characters'))show('characters');
  else show('home')})();
 </script>
