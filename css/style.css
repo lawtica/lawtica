@@ -550,3 +550,12 @@ html[data-theme="light"] .skel{background:linear-gradient(100deg,rgba(90,70,180,
 #view.view-out{opacity:0;transform:translateY(14px) scale(.99)}
 #view.view-in{animation:viewIn .45s cubic-bezier(.2,.8,.25,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* Periodic shine sweep across hero logo */
+.logo-wrap{position:relative;display:inline-block;border-radius:34px;overflow:hidden;line-height:0}
+.logo-wrap .logo-big{margin-bottom:0!important}
+.logo-shine{position:absolute;inset:-20%;pointer-events:none;
+ background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+ transform:translateX(130%);animation:logoShine 7s ease-in-out 2.5s infinite}
+@keyframes logoShine{0%{transform:translateX(130%)}14%{transform:translateX(-130%)}100%{transform:translateX(-130%)}}
+.hero .logo-wrap{margin-bottom:26px}
