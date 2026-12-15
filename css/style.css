@@ -472,3 +472,8 @@ html[data-theme="light"] .sample-tag{color:#8A5A00}
 html[data-theme="light"] .skel{background:linear-gradient(100deg,rgba(90,70,180,.08) 40%,rgba(155,133,255,.25) 50%,rgba(90,70,180,.08) 60%);background-size:220% 100%}
 @media(max-width:640px){html[data-theme="light"] .nav-links{
  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(238,241,251,.92))!important}}
+
+/* Official social icons */
+.soc-icon{width:22px;height:22px;vertical-align:-6px;margin-inline-end:6px;flex:none}
+.soc-link{display:inline-flex;align-items:center;gap:2px}
+.btn .soc-icon{width:20px;height:20px;vertical-align:-5px}
