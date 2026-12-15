@@ -44,7 +44,6 @@
     <a href="#/portal" data-v="portal" onclick="show('portal')">مرجع حقوقی</a>
     <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
     <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
-    <a href="#/jobs" data-v="jobs" onclick="show('jobs')">آگهی استخدام</a>
     <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز" onclick="toggleTheme()">🌙</button>
@@ -120,7 +119,6 @@ async function viewHome(){
   <article class="card"><div style="font-size:30px">⚖️</div><h3><a href="#/portal" onclick="show('portal')">مرجع حقوقی</a></h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
   <article class="card"><div style="font-size:30px">🎯</div><h3><a href="#/quiz" onclick="show('quiz')">کوییز حقوقی</a></h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
   <article class="card"><div style="font-size:30px">🧰</div><h3><a href="#/tools" onclick="show('tools')">ابزار و چک‌لیست</a></h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
-  <article class="card"><div style="font-size:30px">💼</div><h3><a href="#/jobs" onclick="show('jobs')">آگهی استخدام حقوقی</a></h3><p>فرصت‌های شغلی حقوقی و ثبت آگهی برای کارفرما</p></article>
  </div></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
  ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');setTimeout(()=>filterArticles('${c.id}'),50)"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
