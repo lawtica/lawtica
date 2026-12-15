@@ -590,3 +590,6 @@ html[data-theme="light"] .burger{color:#2A2350}
 .hero .logo-big{border-radius:34px;object-fit:cover;width:148px;height:148px}
 @media(max-width:820px){.hero .logo-big{width:118px;height:118px}}
 .logo-shine{display:block}
+.logo-shine{display:none!important}
+.logo-wrap{box-shadow:none!important;filter:none!important;background:transparent!important}
+.hero .logo-big{box-shadow:0 18px 44px rgba(0,0,0,.35)}
