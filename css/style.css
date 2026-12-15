@@ -351,3 +351,9 @@ footer{background:linear-gradient(180deg,transparent,rgba(255,255,255,.05));
   -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
  .hero::before{opacity:.85;filter:blur(64px)}
 }
+
+/* Darker backdrop so glass shows + cohesive mobile + logo glow */
+body{background:radial-gradient(1200px 700px at 80% -10%,#1b1440 0%,transparent 60%),radial-gradient(900px 600px at 10% 10%,#0d1b33 0%,transparent 55%),linear-gradient(180deg,#070d18,#0a1220 40%,#070d18)!important}
+.hero-logo,.hero img[alt*="لاوتیکا"]{filter:drop-shadow(0 0 26px rgba(155,133,255,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.5));animation:lawticaFloat 5s ease-in-out infinite}
+@keyframes lawticaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:640px){.hero{padding-top:28px}.hero h1{font-size:30px;line-height:1.5}.stats,.cards{gap:12px}section{padding-left:16px;padding-right:16px}}
