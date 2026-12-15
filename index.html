@@ -59,7 +59,12 @@
       <select id="hsec" style="flex:0 1 220px"><option value="all">همه بخش‌ها</option></select>
       <button class="btn" style="flex:0 1 130px">جستجو</button>
     </div></form>
-    <div class="stats" id="stats"></div>
+    <div class="quick"><span class="hint">پرجستجو:</span>
+      <button onclick="quickQ('مهریه')">مهریه</button><button onclick="quickQ('چک صیادی')">چک صیادی</button>
+      <button onclick="quickQ('ابطال مصوبه')">ابطال مصوبه</button><button onclick="quickQ('تخلیه مستأجر')">تخلیه مستأجر</button>
+      <button onclick="quickQ('وحدت رویه')">وحدت رویه</button></div>
+    <div class="ticker" id="ticker" style="display:none"><div class="tlabel"><i></i> تازه‌ترین اسناد</div><div class="titems" id="titems"></div></div>
+    <div class="stats" id="stats"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
   <div id="view"></div>
 </div></main>
@@ -120,7 +125,7 @@ async function viewHome(){
  <a class="more" href="#/articles" onclick="show('articles')">همه مقاله‌ها ←</a></div>
  <div class="grid">${ARTICLES.slice(0,6).map(articleCard).join('')}</div></section>
  <section id="portal-home"><div class="sec-head"><h2>مرجع حقوقی</h2>
- <a class="more" href="#/portal" onclick="show('portal')">ورود به مرجع ←</a></div><div id="portal-cards">در حال بارگذاری…</div></section>
+ <a class="more" href="#/portal" onclick="show('portal')">ورود به مرجع ←</a></div><div id="portal-cards"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div></section>
  <section><div class="cta"><h2>برای آگاهی بیشتر، لاوتیکا را دنبال کن</h2>
  <p>هر روز یک نکته حقوقی ساده و مستند.</p><div class="hero-cta">
  <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام @Lawtica</a>
@@ -128,17 +133,38 @@ async function viewHome(){
  </div></div></section>`;
  loadPortalHome();
 }
+function animateCount(el,target){const t0=performance.now(),dur=1400;
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+  el.textContent=fa(Math.round(target*e).toLocaleString('en-US'));if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+function quickQ(q){$('#hq').value=q;show('portal');setTimeout(()=>goSection('vahdat',{q}),60)}
+let tickTimer=null;
 async function loadPortalHome(){
  try{const d=await api('/api/home');portalOk=true;SECS=d.sections;
   $('#hsec').innerHTML='<option value="all">همه بخش‌ها</option>'+SECS.map(s=>`<option value="${s.key}">${s.name}</option>`).join('');
-  $('#stats').innerHTML=`<div class="stat"><b>${fa(d.total)}</b><span>سند حقوقی</span></div>`+
-   SECS.slice(0,4).map(s=>`<div class="stat"><b>${fa(s.count)}</b><span>${s.name}</span></div>`).join('');
+  const st=$('#stats');
+  st.innerHTML=`<div class="stat"><b data-n="${d.total}">۰</b><span>سند حقوقی</span></div>`+
+   SECS.slice(0,4).map(s=>`<div class="stat"><b data-n="${s.count}">۰</b><span>${s.name}</span></div>`).join('');
+  st.querySelectorAll('b[data-n]').forEach(b=>animateCount(b,+b.dataset.n));
+  const latest=(d.latest||[]).slice(0,8);
+  if(latest.length){$('#ticker').style.display='flex';
+   $('#titems').innerHTML=latest.map((it,i)=>
+    `<div class="titem ${i===0?'on':''}" onclick="openDoc('${it.kind}',${it.id})">
+     <time>${fa(it.date||'')}</time><span>${esc(it.title)}</span></div>`).join('');
+   let ti=0;clearInterval(tickTimer);
+   tickTimer=setInterval(()=>{const items=document.querySelectorAll('.titem');if(!items.length)return;
+    items[ti%items.length].classList.remove('on');ti++;items[ti%items.length].classList.add('on')},3600)}
   const pc=$('#portal-cards');if(pc)pc.innerHTML='<div class="grid">'+SECS.map(s=>
-   `<article class="card"><div style="font-size:30px">${s.icon}</div>
-    <h3><a href="#/portal/${s.key}" onclick="show('portal');setTimeout(()=>goSection('${s.key}'),50)">${s.name}</a></h3>
-    <p>${fa(s.count)} سند · ${esc(s.desc)}</p></article>`).join('')+'</div>'+
-   '<h3>🗓 تقویم حقوقی</h3><div class="grid">'+d.calendar.map(e=>
-   `<article class="card"><b>${esc(e.date)}</b><p>${esc(e.title)}</p></article>`).join('')+'</div>';
+   `<article class="card seccard" onclick="show('portal');setTimeout(()=>goSection('${s.key}'),50)">
+    <div class="ic">${s.icon}</div><div class="cnt">${fa(s.count.toLocaleString('en-US'))}</div>
+    <h3>${s.name}</h3><p>${esc(s.desc)}</p>
+    <span class="more">ورود به بخش ←</span></article>`).join('')+'</div>'+
+   (latest.length?'<h3 style="margin:34px 0 16px">🆕 تازه‌ترین اسناد مرجع</h3><div class="latest">'+
+    latest.slice(0,6).map(it=>`<div class="litem" onclick="openDoc('${it.kind}',${it.id})">
+     <time>${fa(it.date||'')}</time><div><b>${esc(it.title)}</b>
+     <small>${secName(it.section)} · ${esc(it.category||'')}</small></div></div>`).join('')+'</div>':'')+
+   '<h3 style="margin:34px 0 16px">🗓 تقویم حقوقی</h3><div class="calstrip">'+d.calendar.map(e=>
+   `<div class="calitem"><b>${esc(e.date)}</b><p>${esc(e.title)}</p></div>`).join('')+'</div>';
  }catch(e){portalOk=false;const pc=$('#portal-cards');if(pc)pc.innerHTML=FALLBACK;
   $('#stats').innerHTML=`<div class="stat"><b>${fa(ARTICLES.length)}</b><span>مقاله مستند</span></div>
   <div class="stat"><b>۶</b><span>حوزه حقوقی روزمره</span></div>

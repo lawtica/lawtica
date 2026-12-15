@@ -213,3 +213,74 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;color:var(--muted)
   .tool{border-color:#ccc;background:#fff}
   .check li{color:#111;border-color:#ccc;background:#fff}
 }
+
+/* ===== Premium v2 (1ghazi-inspired polish) ===== */
+.hero{padding:96px 0 56px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40px -10% auto;height:560px;z-index:-1;border-radius:50%;
+ background:conic-gradient(from 210deg,rgba(120,92,228,.5),rgba(46,90,180,.35),rgba(190,120,255,.4),rgba(120,92,228,.5));
+ filter:blur(90px);opacity:.55;animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:rotate(-4deg) scale(1)}to{transform:rotate(5deg) scale(1.12)}}
+.hero .logo-big{width:148px;height:148px;border:2px solid rgba(155,133,255,.55)}
+h1 .grad{background-size:220% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+#heroForm{background:rgba(16,28,44,.62);border:1px solid rgba(155,133,255,.45);border-radius:26px;
+ padding:14px;backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.5),var(--glow);max-width:860px;margin:0 auto}
+#heroForm input,#heroForm select{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);font-size:1.02rem;padding:15px 18px}
+#heroForm input:focus{border-color:var(--purple2);box-shadow:0 0 0 4px rgba(120,92,228,.25);outline:none}
+.quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.quick button{background:rgba(255,255,255,.06);border:1px solid var(--border);color:#CFC4FF;border-radius:999px;
+ padding:6px 16px;font-family:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.quick button:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
+.stats{grid-template-columns:repeat(5,1fr)}
+.stat{position:relative;overflow:hidden;transition:.3s}
+.stat::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(120,92,228,.28),transparent 60%)}
+.stat:hover{transform:translateY(-5px);border-color:rgba(155,133,255,.7);box-shadow:var(--glow)}
+.stat b{font-size:2rem;position:relative}.stat span{position:relative}
+.ticker{margin-top:34px;background:rgba(16,28,44,.66);border:1px solid rgba(155,133,255,.4);border-radius:18px;
+ backdrop-filter:blur(14px);overflow:hidden;display:flex;align-items:stretch;text-align:right}
+.ticker .tlabel{background:linear-gradient(135deg,var(--purple),#5B3FD4);color:#fff;font-weight:900;
+ padding:12px 18px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ticker .tlabel i{width:9px;height:9px;border-radius:50%;background:#2ECC85;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,133,.6)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ticker .titems{flex:1;overflow:hidden;position:relative;min-height:52px}
+.ticker .titem{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:8px 18px;
+ opacity:0;transform:translateY(14px);transition:.55s;cursor:pointer}
+.ticker .titem.on{opacity:1;transform:none}
+.ticker .titem time{color:var(--purple2);font-weight:800;white-space:nowrap}
+.ticker .titem span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#DCE4F2;font-weight:600}
+.seccard{position:relative;overflow:hidden;cursor:pointer}
+.seccard::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+ background:radial-gradient(circle,rgba(120,92,228,.5),transparent 70%);top:-90px;inset-inline-end:-70px;transition:.4s}
+.seccard:hover::after{transform:scale(1.5)}
+.seccard .ic{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-size:30px;
+ background:linear-gradient(145deg,rgba(120,92,228,.55),rgba(46,90,180,.4));border:1px solid rgba(155,133,255,.55);
+ box-shadow:var(--glow);position:relative;z-index:1}
+.seccard .cnt{font-size:1.65rem;font-weight:900;color:var(--purple2);position:relative;z-index:1}
+.seccard h3,.seccard p{position:relative;z-index:1}
+.latest{display:grid;gap:12px}
+.litem{display:flex;gap:16px;align-items:center;background:var(--glass);border:1px solid var(--border);
+ border-radius:18px;padding:16px 20px;transition:.28s;cursor:pointer;backdrop-filter:blur(8px)}
+.litem:hover{transform:translateX(-6px);border-color:rgba(155,133,255,.7);box-shadow:var(--glow)}
+.litem time{background:rgba(120,92,228,.2);color:#CFC4FF;font-weight:900;border-radius:12px;padding:8px 12px;white-space:nowrap;text-align:center}
+.litem b{line-height:1.8}.litem small{color:var(--muted);display:block}
+.calstrip{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.calstrip::-webkit-scrollbar{height:6px}.calstrip::-webkit-scrollbar-thumb{background:var(--purple);border-radius:99px}
+.calitem{min-width:230px;scroll-snap-align:start;background:linear-gradient(160deg,rgba(120,92,228,.3),rgba(255,255,255,.04));
+ border:1px solid rgba(155,133,255,.45);border-radius:20px;padding:20px;transition:.3s}
+.calitem:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.calitem b{color:var(--purple2);font-size:1.05rem}.calitem p{color:#DCE4F2;margin-top:6px}
+.skel{border-radius:18px;min-height:120px;background:linear-gradient(100deg,rgba(255,255,255,.05) 40%,rgba(155,133,255,.18) 50%,rgba(255,255,255,.05) 60%);
+ background-size:220% 100%;animation:sk 1.3s infinite}
+@keyframes sk{to{background-position:-220% 0}}
+.tabs{position:sticky;top:74px;z-index:20;background:rgba(11,20,32,.82);backdrop-filter:blur(14px);
+ padding:10px;border:1px solid var(--border);border-radius:20px}
+.tab{transition:.25s}.tab:hover{transform:translateY(-2px);border-color:var(--purple2)}
+.tab.on{box-shadow:var(--glow)}
+#view>section{animation:viewin .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes viewin{from{opacity:0;transform:translateY(22px)}to{opacity:1}}
+#drawer.open .dpanel{animation:drawerup .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes drawerup{from{opacity:0;transform:translateY(46px) scale(.98)}to{opacity:1}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.hero{padding:64px 0 40px}.stats{grid-template-columns:repeat(2,1fr)}
+ .ticker{flex-direction:column}.ticker .tlabel{justify-content:center}
+ #heroForm .prow{flex-direction:column}#heroForm select,#heroForm .btn{flex:1;width:100%;justify-content:center}}
