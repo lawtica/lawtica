@@ -364,3 +364,12 @@ body{background:linear-gradient(180deg,#060b14 0%,#0a1220 45%,#060b14 100%)!impo
 .stars::before,.stars::after,.hero::before,.hero::after{opacity:.35!important}
 *{box-sizing:border-box}
 img,video{max-width:100%}
+
+/* Center glow behind hero logo so its halo reads on phone too */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;top:6%;left:50%;transform:translateX(-50%);
+ width:min(520px,90vw);height:min(520px,90vw);border-radius:50%;pointer-events:none;z-index:0;
+ background:radial-gradient(circle,rgba(120,92,228,.5) 0%,rgba(120,92,228,.22) 42%,transparent 70%);
+ filter:blur(10px)}
+.hero>*{position:relative;z-index:1}
+.hero-logo,.hero img[alt*="لاوتیکا"]{filter:drop-shadow(0 0 42px rgba(155,133,255,.85)) drop-shadow(0 0 90px rgba(120,92,228,.5)) drop-shadow(0 10px 30px rgba(0,0,0,.5))!important}
