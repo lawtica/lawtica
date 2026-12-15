@@ -85,7 +85,7 @@
   <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع متن‌های مرجع: روزنامه رسمی و مراجع رسمی.</p>
 </div></footer>
 
-<script src="js/articles.js"></script>
+<script src="js/articles.js?v=20261215f"></script>
 <script>
 const API='https://mossicdn.wxyz.cc:8880/portal';
 const $=s=>document.querySelector(s);
@@ -255,20 +255,21 @@ async function openDoc(kind,id){
 
 /* ---------- کوییز ---------- */
 function viewQuiz(){
- $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز حقوقی</h2><p>پنج سؤال از موقعیت‌های واقعی زندگی.</p></div>
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز حقوقی</h2><p>پنج سؤال تصادفی از بانک سؤال‌های لاوتیکا؛ هر بار سؤال‌های تازه.</p></div>
  <div class="progress"><div id="quiz-bar"></div></div><div id="quiz"></div></section>`;
+ const QS=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);
  let i=0,score=0,locked=false;const box=$('#quiz'),bar=$('#quiz-bar');
  const draw=()=>{locked=false;
-  if(i>=QUIZ.length){bar.style.width='100%';
-   const msg=score===QUIZ.length?'🏆 بی‌نقص! قانون توی جیبته.':score>=3?'👏 آفرین! بیشتر نکته‌ها را بلدی.':'💪 شروع خوبیه؛ مقاله‌ها را بخوان و دوباره بیا.';
-   box.innerHTML=`<div class="qcard score"><div class="num">${fa(score)}/${fa(QUIZ.length)}</div><h2>${msg}</h2>
+  if(i>=QS.length){bar.style.width='100%';
+   const msg=score===QS.length?'🏆 بی‌نقص! قانون توی جیبته.':score>=3?'👏 آفرین! بیشتر نکته‌ها را بلدی.':'💪 شروع خوبیه؛ مقاله‌ها را بخوان و دوباره بیا.';
+   box.innerHTML=`<div class="qcard score"><div class="num">${fa(score)}/${fa(QS.length)}</div><h2>${msg}</h2>
    <button class="btn" onclick="viewQuiz()">🔁 دوباره</button>
    <a class="btn ghost" href="#/articles" onclick="show('articles')">خواندن مقاله‌ها</a></div>`;return}
-  const q=QUIZ[i];bar.style.width=(i/QUIZ.length*100)+'%';
-  box.innerHTML=`<div class="qcard"><span class="qnum">سؤال ${fa(i+1)} از ${fa(QUIZ.length)} · امتیاز: ${fa(score)}</span>
+  const q=QS[i];bar.style.width=(i/QS.length*100)+'%';
+  box.innerHTML=`<div class="qcard"><span class="qnum">سؤال ${fa(i+1)} از ${fa(QS.length)} · امتیاز: ${fa(score)}</span>
   <h2>${q.q}</h2>${q.options.map((o,idx)=>`<button class="opt" data-idx="${idx}">${o}</button>`).join('')}
   <div class="feedback" id="fb"></div>
-  <div style="margin-top:20px;text-align:left"><button class="btn" id="next" style="display:none">${i===QUIZ.length-1?'دیدن نتیجه 🏁':'سؤال بعدی ←'}</button></div></div>`;
+  <div style="margin-top:20px;text-align:left"><button class="btn" id="next" style="display:none">${i===QS.length-1?'دیدن نتیجه 🏁':'سؤال بعدی ←'}</button></div></div>`;
   box.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
    if(locked)return;locked=true;const idx=+btn.dataset.idx,ok=idx===q.answer;if(ok)score++;
    box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;
