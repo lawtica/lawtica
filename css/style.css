@@ -491,3 +491,14 @@ html[data-theme="light"] .skel{background:linear-gradient(100deg,rgba(90,70,180,
 }
 .card:active,.stat:active,.litem:active{transform:perspective(700px) rotateX(2deg) rotateY(-3deg) scale(.98)}
 .card:active::after,.stat:active::after,.litem:active::after{transform:translateX(-130%);transition:transform .45s ease}
+
+/* 1ghazi-style cards: colored accent line + icon tile that rotates on tap */
+.card::before,.stat::before{content:"";position:absolute;top:0;right:12%;left:12%;height:3px;border-radius:0 0 6px 6px;
+ background:linear-gradient(90deg,transparent,#785CE4,transparent);opacity:.9}
+.grid .card:nth-child(2)::before{background:linear-gradient(90deg,transparent,#38bdf8,transparent)}
+.grid .card:nth-child(3)::before{background:linear-gradient(90deg,transparent,#34d399,transparent)}
+.grid .card:nth-child(4)::before{background:linear-gradient(90deg,transparent,#f472b6,transparent)}
+.grid .card:nth-child(5)::before{background:linear-gradient(90deg,transparent,#fbbf24,transparent)}
+.grid .card:nth-child(6)::before{background:linear-gradient(90deg,transparent,#a78bfa,transparent)}
+.card>div:first-child{transition:transform .45s cubic-bezier(.2,.8,.25,1.4)}
+.card:hover>div:first-child,.card:active>div:first-child{transform:rotate(-8deg) scale(1.12)}
