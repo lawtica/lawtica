@@ -586,3 +586,7 @@ html[data-theme="light"] .burger{color:#2A2350}
 .logo-wrap{border-radius:0;overflow:visible;box-shadow:none!important;background:transparent!important}
 .hero .logo-big{border-radius:0;object-fit:contain;width:auto;height:150px}
 .logo-shine{display:none}
+.logo-wrap{border-radius:34px;overflow:hidden}
+.hero .logo-big{border-radius:34px;object-fit:cover;width:148px;height:148px}
+@media(max-width:820px){.hero .logo-big{width:118px;height:118px}}
+.logo-shine{display:block}
