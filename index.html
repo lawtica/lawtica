@@ -4,13 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لاوتیکا | قانون در جیب شما</title>
-<meta name="description" content="لاوتیکا؛ آموزش ساده و مستند حقوق روزمره: مهریه، چک برگشتی، اجاره، قرارداد و فضای مجازی. موقعیت آشنا، پاسخ ساده، مبنای قانونی و قدم بعدی.">
+<meta name="description" content="لاوتیکا؛ مقاله‌های حقوقی ساده، مرجع آرای وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان عدالت و اخبار حقوقی — همه در یک صفحه.">
 <meta property="og:title" content="لاوتیکا | قانون در جیب شما">
-<meta property="og:description" content="وقتی با مسئله حقوقی روبه‌رو می‌شوی، لاوتیکا کمک می‌کند مسئله را بفهمی، اطلاعات معتبر پیدا کنی و قدم بعدی را بدانی.">
+<meta property="og:description" content="مقاله، مرجع حقوقی، کوییز و ابزار؛ همه‌چیز داخل همین یک صفحه.">
 <meta property="og:image" content="assets/logo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
+.tab.on{background:#785CE4;border-color:#785CE4;font-weight:bold}
+.pform{background:#16263c;border-radius:14px;padding:16px;display:grid;gap:10px;margin:14px 0;text-align:right}
+.pform input,.pform select{padding:11px;border-radius:9px;border:1px solid #3a4d6e;background:#0d1622;color:#fff;font-family:inherit;width:100%}
+.prow{display:flex;gap:8px;flex-wrap:wrap}.prow>*{flex:1}
+.badge{background:#785CE4;border-radius:7px;padding:3px 9px;font-size:12px;color:#fff}
+.hint{font-size:12.5px;color:#aeb8cc;line-height:1.9}
+#drawer{position:fixed;inset:0;background:rgba(5,8,14,.72);display:none;z-index:50}
+#drawer.open{display:block}
+.dpanel{position:absolute;inset:4% 3%;background:#101C2C;border:1px solid #785CE4;border-radius:18px;overflow:auto;padding:24px;color:#EDEDED}
+.dbody{white-space:pre-wrap;line-height:2.2;background:#16263c;border-radius:14px;padding:20px;margin:14px 0}
+.dclose{float:left;background:#2b3d5c;color:#fff;border:0;padding:10px 18px;border-radius:9px;font-family:inherit;cursor:pointer}
+.fallback{background:#2a1e5c;border:1px solid #785CE4;border-radius:14px;padding:20px;line-height:2.1}
+@media(max-width:650px){.dpanel{inset:2% 1%}}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"لاوتیکا","alternateName":"LAWTICA","inLanguage":"fa","sameAs":["https://t.me/Lawtica","https://instagram.com/Lawtica"]}
 </script>
@@ -18,96 +35,277 @@
 <body>
 <div class="stars"></div>
 <header><div class="container nav">
-  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="لوگوی لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
-  <button class="burger" aria-label="منو">☰</button>
-  <nav class="nav-links">
-    <a href="index.html" class="active">خانه</a>
-    <a href="articles.html">مقاله‌ها</a>
-    <a href="tools.html">ابزار و چک‌لیست</a>
-    <a href="quiz.html">کوییز حقوقی</a>
-    <a href="#characters">شخصیت‌ها</a>
+  <a class="brand" href="#/" onclick="show('home')"><img src="assets/logo.jpg" alt="لوگوی لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
+  <button class="burger" aria-label="منو" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <nav class="nav-links" id="mainnav">
+    <a href="#/" data-v="home" onclick="show('home')">خانه</a>
+    <a href="#/articles" data-v="articles" onclick="show('articles')">مقاله‌ها</a>
+    <a href="#/portal" data-v="portal" onclick="show('portal')">مرجع حقوقی</a>
+    <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
+    <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
+    <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
   </nav>
   <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام</a>
 </div></header>
 
-<main>
-<section class="hero"><div class="container">
-  <img class="logo-big" src="assets/logo.jpg" alt="لاوتیکا">
-  <div><span class="eyebrow">⚖️ قانون در جیب شما</span></div>
-  <h1>مسئله حقوقی داری؟<br><span class="grad">اول بفهم، بعد اقدام کن.</span></h1>
-  <p class="lead">لاوتیکا حقوق روزمره را ساده، مستند و قدم‌به‌قدم توضیح می‌دهد؛ از مهریه و چک برگشتی تا اجاره، قرارداد و فضای مجازی.</p>
-  <div class="hero-cta">
-    <a class="btn" href="articles.html">📚 خواندن مقاله‌ها</a>
-    <a class="btn ghost" href="quiz.html">🎯 کوییز حقوقی</a>
-  </div>
-  <div class="formula">
-    <span>موقعیت آشنا</span><i>←</i><span>پاسخ ساده</span><i>←</i><span>مبنای قانونی و استثناها</span><i>←</i><span>قدم بعدی</span>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>۶+</b><span>مقاله مستند</span></div>
-    <div class="stat"><b>۶</b><span>حوزه حقوقی روزمره</span></div>
-    <div class="stat"><b>۸</b><span>شخصیت داستان‌های لاوتیکا</span></div>
-    <div class="stat"><b>۱۰۰٪</b><span>ساده و قابل فهم</span></div>
-  </div>
-</div></section>
+<main><div class="container">
+  <section class="hero" id="hero">
+    <img class="logo-big" src="assets/logo.jpg" alt="لاوتیکا">
+    <div><span class="eyebrow">⚖️ قانون در جیب شما</span></div>
+    <h1>مسئله حقوقی داری؟<br><span class="grad">اول بفهم، بعد اقدام کن.</span></h1>
+    <p class="lead">مقاله‌های ساده، مرجع آرای وحدت رویه و دیوان، نظریات مشورتی، نشست‌های قضایی، قوانین و اخبار حقوقی؛ همه داخل همین یک صفحه.</p>
+    <form class="pform" id="heroForm"><div class="prow">
+      <input id="hq" placeholder="جستجو در مرجع حقوقی… مثلاً مهریه، چک صیادی، ابطال مصوبه">
+      <select id="hsec" style="flex:0 1 220px"><option value="all">همه بخش‌ها</option></select>
+      <button class="btn" style="flex:0 1 130px">جستجو</button>
+    </div></form>
+    <div class="stats" id="stats"></div>
+  </section>
+  <div id="view"></div>
+</div></main>
 
-<section><div class="container">
-  <div class="sec-head"><div><h2>دسته‌بندی‌ها</h2><p>از همان جایی شروع کن که مسئله‌ات آنجاست.</p></div></div>
-  <div class="cats" id="cats"></div>
-</div></section>
-
-<section><div class="container">
-  <div class="sec-head">
-    <div><h2>تازه‌ترین مقاله‌ها</h2><p>پاسخ ساده، ماده قانونی و چک‌لیست قدم بعدی.</p></div>
-    <a class="more" href="articles.html">همه مقاله‌ها ←</a>
-  </div>
-  <div class="grid" id="latest"></div>
-</div></section>
-
-<section><div class="container"><div class="split">
-  <div class="panel reveal">
-    <div class="big">🧰</div>
-    <h3>ابزار قابل ذخیره</h3>
-    <p>چک‌لیست‌های عملی برای چک برگشتی، قرارداد اجاره، امضای قرارداد و خرید اینترنتی؛ تیک بزن، کپی کن یا چاپ بگیر.</p>
-    <a class="btn" href="tools.html">دیدن چک‌لیست‌ها</a>
-  </div>
-  <div class="panel reveal">
-    <div class="big">🎯</div>
-    <h3>کوییز حقوقی</h3>
-    <p>پنج سؤال از موقعیت‌های واقعی زندگی؛ همان لحظه جواب و توضیح قانونی‌اش را ببین. قانون چقدر توی جیب توست؟</p>
-    <a class="btn" href="quiz.html">شروع کوییز</a>
-  </div>
-</div></div></section>
-
-<section id="characters"><div class="container">
-  <div class="sec-head"><div><h2>شخصیت‌های لاوتیکا</h2><p>داستان‌های حقوقی ما با این خانواده پیش می‌رود.</p></div></div>
-  <div class="chars" id="chars"></div>
-</div></section>
-
-<section><div class="container">
-  <div class="cta reveal">
-    <h2>برای آگاهی بیشتر، لاوتیکا را دنبال کن</h2>
-    <p>هر روز یک نکته حقوقی ساده و مستند؛ در تلگرام عمیق‌تر، در اینستاگرام دیدنی‌تر.</p>
-    <div class="hero-cta">
-      <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام @Lawtica</a>
-      <a class="btn ghost" href="https://instagram.com/Lawtica" target="_blank" rel="noopener">📸 اینستاگرام @Lawtica</a>
-    </div>
-  </div>
-</div></section>
-</main>
+<div id="drawer"><div class="dpanel"><button class="dclose" onclick="closeDrawer()">✕ بستن</button><div id="detail"></div></div></div>
 
 <footer><div class="container">
   <div class="foot">
-    <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
+    <a class="brand" href="#/" onclick="show('home')"><img src="assets/logo.jpg" alt="لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
     <nav style="display:flex;gap:20px;flex-wrap:wrap">
-      <a href="articles.html">مقاله‌ها</a><a href="tools.html">ابزارها</a><a href="quiz.html">کوییز</a>
+      <a href="#/articles" onclick="show('articles')">مقاله‌ها</a>
+      <a href="#/portal" onclick="show('portal')">مرجع حقوقی</a>
+      <a href="#/quiz" onclick="show('quiz')">کوییز</a>
       <a href="https://t.me/Lawtica" target="_blank" rel="noopener">تلگرام</a>
       <a href="https://instagram.com/Lawtica" target="_blank" rel="noopener">اینستاگرام</a>
     </nav>
   </div>
-  <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد.</p>
+  <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع متن‌های مرجع: روزنامه رسمی و مراجع رسمی.</p>
 </div></footer>
+
 <script src="js/articles.js"></script>
-<script src="js/app.js"></script>
+<script>
+const API='https://mossicdn.wxyz.cc:8880/portal';
+const $=s=>document.querySelector(s);
+const fa=s=>String(s??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||id;
+let SECS=[],portalOk=null,cur={section:'home',cat:'',page:1};
+const secName=k=>(SECS.find(s=>s.key===k)||{}).name||(k==='divant'?'هیأت‌های تخصصی دیوان':k);
+async function api(u){const r=await fetch(API+u);if(!r.ok)throw new Error(r.status);return r.json()}
+const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین حالا در دسترس نیست؛ اتصال به سرور داده‌ها برقرار نشد.
+<br>مقاله‌ها، کوییز و ابزارهای همین صفحه بدون مشکل کار می‌کنند. چند دقیقه دیگر دوباره تلاش کن یا از تلگرام لاوتیکا پیگیر باش: <a href="https://t.me/Lawtica" target="_blank" rel="noopener">@Lawtica</a></div>`;
+
+function show(v){document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
+ document.querySelector('.nav-links').classList.remove('open');
+ $('#hero').style.display=(v==='home')?'':'none';
+ ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,characters:viewChars}[v]||viewHome)();
+ window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- خانه ---------- */
+function articleCard(a){return `<article class="card"><span class="tag">${catName(a.category)}</span>
+ <h3><a href="javascript:void(0)" onclick="openArticle('${a.id}')">${a.title}</a></h3><p>${a.excerpt}</p>
+ <div class="meta"><span>📅 ${a.date}</span><span>⏱ ${a.read}</span>
+ <a class="more" href="javascript:void(0)" onclick="openArticle('${a.id}')">خواندن ←</a></div></article>`}
+async function viewHome(){
+ $('#view').innerHTML=`
+ <section><div class="sec-head"><h2>بخش‌های لاوتیکا</h2><p>همه‌چیز داخل همین صفحه؛ بدون لینک جدا.</p></div>
+ <div class="grid">
+  <article class="card"><div style="font-size:30px">📚</div><h3><a href="#/articles" onclick="show('articles')">مقاله‌ها</a></h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
+  <article class="card"><div style="font-size:30px">⚖️</div><h3><a href="#/portal" onclick="show('portal')">مرجع حقوقی</a></h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
+  <article class="card"><div style="font-size:30px">🎯</div><h3><a href="#/quiz" onclick="show('quiz')">کوییز حقوقی</a></h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
+  <article class="card"><div style="font-size:30px">🧰</div><h3><a href="#/tools" onclick="show('tools')">ابزار و چک‌لیست</a></h3><p>چک‌لیست‌های عملی قابل ذخیره و چاپ</p></article>
+ </div></section>
+ <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
+ ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');setTimeout(()=>filterArticles('${c.id}'),50)"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
+ </div></section>
+ <section><div class="sec-head"><h2>تازه‌ترین مقاله‌ها</h2>
+ <a class="more" href="#/articles" onclick="show('articles')">همه مقاله‌ها ←</a></div>
+ <div class="grid">${ARTICLES.slice(0,6).map(articleCard).join('')}</div></section>
+ <section id="portal-home"><div class="sec-head"><h2>مرجع حقوقی</h2>
+ <a class="more" href="#/portal" onclick="show('portal')">ورود به مرجع ←</a></div><div id="portal-cards">در حال بارگذاری…</div></section>
+ <section><div class="cta"><h2>برای آگاهی بیشتر، لاوتیکا را دنبال کن</h2>
+ <p>هر روز یک نکته حقوقی ساده و مستند.</p><div class="hero-cta">
+ <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام @Lawtica</a>
+ <a class="btn ghost" href="https://instagram.com/Lawtica" target="_blank" rel="noopener">📸 اینستاگرام @Lawtica</a>
+ </div></div></section>`;
+ loadPortalHome();
+}
+async function loadPortalHome(){
+ try{const d=await api('/api/home');portalOk=true;SECS=d.sections;
+  $('#hsec').innerHTML='<option value="all">همه بخش‌ها</option>'+SECS.map(s=>`<option value="${s.key}">${s.name}</option>`).join('');
+  $('#stats').innerHTML=`<div class="stat"><b>${fa(d.total)}</b><span>سند حقوقی</span></div>`+
+   SECS.slice(0,4).map(s=>`<div class="stat"><b>${fa(s.count)}</b><span>${s.name}</span></div>`).join('');
+  const pc=$('#portal-cards');if(pc)pc.innerHTML='<div class="grid">'+SECS.map(s=>
+   `<article class="card"><div style="font-size:30px">${s.icon}</div>
+    <h3><a href="#/portal/${s.key}" onclick="show('portal');setTimeout(()=>goSection('${s.key}'),50)">${s.name}</a></h3>
+    <p>${fa(s.count)} سند · ${esc(s.desc)}</p></article>`).join('')+'</div>'+
+   '<h3>🗓 تقویم حقوقی</h3><div class="grid">'+d.calendar.map(e=>
+   `<article class="card"><b>${esc(e.date)}</b><p>${esc(e.title)}</p></article>`).join('')+'</div>';
+ }catch(e){portalOk=false;const pc=$('#portal-cards');if(pc)pc.innerHTML=FALLBACK;
+  $('#stats').innerHTML=`<div class="stat"><b>${fa(ARTICLES.length)}</b><span>مقاله مستند</span></div>
+  <div class="stat"><b>۶</b><span>حوزه حقوقی روزمره</span></div>
+  <div class="stat"><b>۸</b><span>شخصیت لاوتیکا</span></div>`}
+}
+
+/* ---------- مقاله‌ها ---------- */
+let artCat='all',artQ='';
+function viewArticles(){
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>مقاله‌ها</h2><p id="acount"></p></div>
+ <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" oninput="artQ=this.value;drawArticles()"></form>
+ <div class="filters" id="afilters"></div><div class="grid" id="agrid"></div></section>`;
+ $('#afilters').innerHTML=`<button class="chip" data-cat="all" onclick="filterArticles('all')">همه</button>`+
+  CATEGORIES.map(c=>`<button class="chip" data-cat="${c.id}" onclick="filterArticles('${c.id}')">${c.icon} ${c.name}</button>`).join('');
+ drawArticles();
+}
+function filterArticles(c){artCat=c;drawArticles()}
+function drawArticles(){const g=$('#agrid');if(!g)return;
+ document.querySelectorAll('#afilters .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===artCat));
+ const list=ARTICLES.filter(a=>(artCat==='all'||a.category===artCat)&&
+  (a.title+a.excerpt+catName(a.category)).includes(artQ.trim()));
+ g.innerHTML=list.length?list.map(articleCard).join(''):'<div class="empty">🔍 مقاله‌ای پیدا نشد.</div>';
+ $('#acount').textContent=fa(list.length)+' مقاله'}
+function openArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;
+ $('#detail').innerHTML=`<span class="tag">${catName(a.category)}</span><h2 style="line-height:1.9">${a.title}</h2>
+ <div class="meta">📅 ${a.date} · ⏱ ${a.read}</div>
+ <h3>موقعیت آشنا</h3><p style="line-height:2.1">${a.situation}</p>
+ <h3>پاسخ ساده</h3><div class="answer-box">${a.answer}</div>
+ <h3>مبنای قانونی</h3>${a.law.map(([t,d])=>`<div class="law-box"><b>${t}:</b> ${d}</div>`).join('')}
+ <h3>شرایط و استثناها</h3>${a.exceptions.map(x=>`<p>• ${x}</p>`).join('')}
+ <h3>قدم بعدی تو</h3><ol class="steps">${a.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+ <div class="warn">⚠️ ${a.warning}</div>
+ <p class="hint">آموزش عمومی حقوقی است و جای مشاوره وکیل برای پرونده مشخص را نمی‌گیرد.</p>`;
+ openDrawer()}
+
+/* ---------- مرجع حقوقی ---------- */
+async function viewPortal(){
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>مرجع حقوقی لاوتیکا</h2>
+ <p>وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان و اخبار — همه داخل همین صفحه.</p></div>
+ <nav class="tabs" id="ptabs"></nav><div id="pview">در حال بارگذاری…</div></section>`;
+ if(!SECS.length){try{const d=await api('/api/home');SECS=d.sections;portalOk=true}catch(e){portalOk=false}}
+ if(portalOk===false||!SECS.length){$('#pview').innerHTML=FALLBACK;return}
+ if(cur.section==='home')cur.section='vahdat';
+ renderPortal();
+}
+function ptabs(){$('#ptabs').innerHTML=SECS.map(s=>
+ `<button class="tab ${cur.section===s.key?'on':''}" onclick="goSection('${s.key}')">${s.icon} ${s.name} · ${fa(s.count)}</button>`).join('')+
+ (cur.section==='divan'?`<button class="tab" onclick="goSection('divant')">⚖ هیأت‌های تخصصی دیوان</button>`:'')+
+ (cur.section==='divant'?`<button class="tab on">⚖ هیأت‌های تخصصی دیوان</button>`:'')}
+function goSection(section,params={}){cur={section,cat:'',page:1,...params};renderPortal()}
+function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
+ v.innerHTML=`<h3>${cur.section==='divant'?'آرای هیأت‌های تخصصی دیوان':secName(cur.section)}</h3>
+ <form class="pform" id="sf"><input name="q" value="${esc(cur.q||'')}" placeholder="جستجو در این بخش…">
+ <div class="prow"><select name="mode"><option value="all">همهٔ واژه‌ها</option><option value="exact">عبارت دقیق</option><option value="any">هر یک از واژه‌ها</option></select>
+ <label class="hint"><input type="checkbox" name="titleonly" value="1" style="width:auto"> فقط در عنوان</label></div>
+ <details><summary>جستجوی پیشرفته</summary><div class="prow" style="margin-top:10px">
+ <input name="exclude" placeholder="بدون این واژه‌ها"><input name="number" placeholder="شماره سند/دادنامه">
+ <input name="y1" placeholder="از سال" inputmode="numeric"><input name="y2" placeholder="تا سال" inputmode="numeric"></div></details>
+ <button class="btn">جستجو</button>
+ <div class="hint">💡 ی/ي، ک/ك، نیم‌فاصله و اعداد فارسی/انگلیسی یکسان دیده می‌شوند · آغاز هر واژه کافی است</div></form>
+ <div class="filters" id="pcats"></div><div id="presults">در حال بارگذاری…</div>`;
+ $('#sf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  cur={...cur,q:f.get('q'),mode:f.get('mode'),exclude:f.get('exclude'),number:f.get('number'),
+  y1:f.get('y1'),y2:f.get('y2'),titleonly:f.get('titleonly')?'1':'',page:1};loadPortal()};
+ loadPortal()}
+function docCard(it){return `<article class="card">${it.badge?`<span class="badge">${esc(it.badge)}</span> `:''}
+ <span class="meta">${secName(it.section)}${it.number?' · شماره '+fa(it.number):''} · ${esc(it.category||'')} · 🗓 ${fa(it.date||'')}</span>
+ <h3><a href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">${esc(it.title)}</a></h3>
+ ${it.summary?`<p>${esc(it.summary.slice(0,220))}…</p>`:''}
+ <a class="more" href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">مشاهدهٔ متن کامل ←</a></article>`}
+async function loadPortal(){const p=new URLSearchParams({section:cur.section,page:cur.page,cat:cur.cat||'',
+ q:cur.q||'',mode:cur.mode||'all',exclude:cur.exclude||'',number:cur.number||'',y1:cur.y1||'',y2:cur.y2||'',titleonly:cur.titleonly||''});
+ try{const d=await api('/api/search?'+p);
+  $('#pcats').innerHTML=(d.cats||[]).map(c=>
+   `<button class="chip ${cur.cat===c.name?'on':''}" onclick="cur.cat=cur.cat==='${c.name}'?'':'${c.name}';cur.page=1;loadPortal()">${esc(c.name)} · ${fa(c.count)}</button>`).join('');
+  $('#presults').innerHTML=`<p><b>${fa(d.total)}</b> مورد (${fa(d.secs)} ثانیه)</p><div class="grid">`+
+   (d.items.map(docCard).join('')||'<p>نتیجه‌ای یافت نشد.</p>')+'</div>'+
+   `<p class="prow">${cur.page>1?`<a href="javascript:void(0)" onclick="cur.page--;loadPortal()">← قبلی</a>`:''}
+   ${cur.page*d.per<d.total?`<a href="javascript:void(0)" onclick="cur.page++;loadPortal()">بعدی →</a>`:''}</p>`;
+ }catch(e){$('#presults').innerHTML=FALLBACK}}
+async function openDoc(kind,id){
+ try{const d=await api(`/api/item?kind=${kind}&id=${id}`);
+  $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
+  <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')} · 🗓 ${fa(d.date||'')}
+  ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
+  <div class="dbody">${esc(d.body)}</div>
+  <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow" target="_blank">نسخه منبع</a></p>`;
+ }catch(e){$('#detail').innerHTML=FALLBACK}
+ openDrawer()}
+
+/* ---------- کوییز ---------- */
+function viewQuiz(){
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز حقوقی</h2><p>پنج سؤال از موقعیت‌های واقعی زندگی.</p></div>
+ <div class="progress"><div id="quiz-bar"></div></div><div id="quiz"></div></section>`;
+ let i=0,score=0,locked=false;const box=$('#quiz'),bar=$('#quiz-bar');
+ const draw=()=>{locked=false;
+  if(i>=QUIZ.length){bar.style.width='100%';
+   const msg=score===QUIZ.length?'🏆 بی‌نقص! قانون توی جیبته.':score>=3?'👏 آفرین! بیشتر نکته‌ها را بلدی.':'💪 شروع خوبیه؛ مقاله‌ها را بخوان و دوباره بیا.';
+   box.innerHTML=`<div class="qcard score"><div class="num">${fa(score)}/${fa(QUIZ.length)}</div><h2>${msg}</h2>
+   <button class="btn" onclick="viewQuiz()">🔁 دوباره</button>
+   <a class="btn ghost" href="#/articles" onclick="show('articles')">خواندن مقاله‌ها</a></div>`;return}
+  const q=QUIZ[i];bar.style.width=(i/QUIZ.length*100)+'%';
+  box.innerHTML=`<div class="qcard"><span class="qnum">سؤال ${fa(i+1)} از ${fa(QUIZ.length)} · امتیاز: ${fa(score)}</span>
+  <h2>${q.q}</h2>${q.options.map((o,idx)=>`<button class="opt" data-idx="${idx}">${o}</button>`).join('')}
+  <div class="feedback" id="fb"></div>
+  <div style="margin-top:20px;text-align:left"><button class="btn" id="next" style="display:none">${i===QUIZ.length-1?'دیدن نتیجه 🏁':'سؤال بعدی ←'}</button></div></div>`;
+  box.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+   if(locked)return;locked=true;const idx=+btn.dataset.idx,ok=idx===q.answer;if(ok)score++;
+   box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;
+    if(+b.dataset.idx===q.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong')});
+   const fb=$('#fb');fb.className='feedback show '+(ok?'ok':'no');
+   fb.innerHTML=`${ok?'✅ درست گفتی!':'❌ نشد؛ پاسخ درست مشخص شد.'}<br>${q.explain}`;
+   $('#next').style.display='inline-flex'}));
+  $('#next').addEventListener('click',()=>{i++;draw()})};
+ draw();
+}
+
+/* ---------- ابزار ---------- */
+function viewTools(){
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>ابزار و چک‌لیست</h2><p>تیک بزن، کپی کن یا چاپ بگیر.</p></div>
+ <div id="tools">${TOOLS.map(t=>`<div class="tool" id="${t.id}"><h3>${t.icon} ${t.title}</h3><p>${t.desc}</p>
+ <ul class="check">${t.items.map((it,idx)=>`<li data-tool="${t.id}" data-idx="${idx}"><span class="box"></span><span>${it}</span></li>`).join('')}</ul>
+ <div class="tool-actions"><button class="btn small" data-copy="${t.id}">📋 کپی چک‌لیست</button>
+ <button class="btn small ghost" onclick="window.print()">🖨 چاپ / ذخیره PDF</button>
+ <button class="btn small ghost" data-reset="${t.id}">↺ از اول</button></div></div>`).join('')}</div></section>`;
+ const wrap=$('#tools'),state=JSON.parse(localStorage.getItem('lawtica-tools')||'{}');
+ const paint=()=>wrap.querySelectorAll('.check li').forEach(li=>{
+  const done=(state[li.dataset.tool]||[]).includes(+li.dataset.idx);
+  li.classList.toggle('done',done);li.querySelector('.box').textContent=done?'✓':''});
+ paint();
+ wrap.addEventListener('click',e=>{const li=e.target.closest('.check li');
+  if(li){const arr=state[li.dataset.tool]=state[li.dataset.tool]||[];
+   const idx=+li.dataset.idx,pos=arr.indexOf(idx);
+   pos>=0?arr.splice(pos,1):arr.push(idx);
+   localStorage.setItem('lawtica-tools',JSON.stringify(state));paint();return}
+  const copyId=e.target.dataset&&e.target.dataset.copy;
+  if(copyId){const t=TOOLS.find(x=>x.id===copyId);
+   navigator.clipboard&&navigator.clipboard.writeText(`${t.title} — لاوتیکا\n`+t.items.map((it,n)=>`${n+1}. ${it}`).join('\n'));
+   e.target.textContent='✅ کپی شد';setTimeout(()=>e.target.textContent='📋 کپی چک‌لیست',1800)}
+  const resetId=e.target.dataset&&e.target.dataset.reset;
+  if(resetId){state[resetId]=[];localStorage.setItem('lawtica-tools',JSON.stringify(state));paint()}});
+}
+
+/* ---------- شخصیت‌ها ---------- */
+function viewChars(){
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>شخصیت‌های لاوتیکا</h2>
+ <p>داستان‌های حقوقی ما با این خانواده پیش می‌رود.</p></div>
+ <div class="chars">${CHARACTERS.map(c=>`<div class="char"><img src="${c.img}" alt="${c.name}" loading="lazy">
+ <div class="info"><h3>${c.name}</h3><p>${c.role}</p></div></div>`).join('')}</div></section>`;
+}
+
+/* ---------- کشو و شروع ---------- */
+function openDrawer(){$('#drawer').classList.add('open');document.querySelector('.dpanel').scrollTop=0}
+function closeDrawer(){$('#drawer').classList.remove('open')}
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
+$('#heroForm').onsubmit=e=>{e.preventDefault();
+ const s=$('#hsec').value,q=$('#hq').value;
+ show('portal');setTimeout(()=>goSection(s==='all'?'vahdat':s,{q}),60)};
+$('#year').textContent=new Date().toLocaleDateString('fa-IR',{year:'numeric'}).replace(/[^۰-۹]/g,'');
+(function(){const h=location.hash;
+ if(h.startsWith('#/articles'))show('articles');
+ else if(h.startsWith('#/portal')){show('portal');
+  const m=h.match(/^#\/portal\/(\w+)/);if(m)setTimeout(()=>goSection(m[1]),80)}
+ else if(h.startsWith('#/quiz'))show('quiz');
+ else if(h.startsWith('#/tools'))show('tools');
+ else if(h.startsWith('#/characters'))show('characters');
+ else show('home')})();
+</script>
 </body>
 </html>
