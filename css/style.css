@@ -302,3 +302,52 @@ h1 .grad{background-size:220% 100%;animation:shine 5s linear infinite}
  .stat{padding:16px 8px}.stat b{font-size:1.45rem}}
 
 .pform input[type="checkbox"]{width:auto;height:auto;min-height:0}
+
+/* ===== Glass v3: visible glassmorphism (iOS-safe) ===== */
+:root{--glass:rgba(255,255,255,.13);--border:rgba(255,255,255,.30)}
+body{background:linear-gradient(160deg,#0A1220 0%,#141B3D 38%,#1D1445 68%,#0B1420 100%);background-attachment:fixed}
+/* Vivid animated aurora behind everything — this is what shows through the glass */
+.stars{opacity:1;overflow:hidden}
+.stars::before,.stars::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.stars::before{width:85vmax;height:85vmax;top:-35vmax;inset-inline-start:-25vmax;
+ background:radial-gradient(circle at 35% 35%,rgba(155,133,255,.85),rgba(120,92,228,.45) 45%,transparent 70%);
+ animation:aur1 16s ease-in-out infinite alternate}
+.stars::after{width:75vmax;height:75vmax;bottom:-32vmax;inset-inline-end:-22vmax;
+ background:radial-gradient(circle at 60% 60%,rgba(64,140,255,.75),rgba(120,92,228,.40) 48%,transparent 72%);
+ animation:aur2 20s ease-in-out infinite alternate}
+@keyframes aur1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,7vmax) scale(1.18)}}
+@keyframes aur2{from{transform:translate(0,0) scale(1.12)}to{transform:translate(-8vmax,-6vmax) scale(.95)}}
+body::before{background:rgba(190,120,255,.50)}
+body::after{background:rgba(46,140,255,.42)}
+
+/* One glass recipe everywhere: translucent + blur+saturate + bright edge + inner highlight + depth */
+header,.card,.cat,.stat,.char,.qcard,.tool,.panel,.cta,.ticker,.litem,.calitem,.tabs,
+body .pform,body .tab,body .dpanel,body .dbody,body .fallback,.chip,.quick button,.eyebrow,
+.formula span,.law-box,.steps li,.check li,.opt,.searchbar input,.btn.ghost,.burger,#heroForm{
+ background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.06) 55%,rgba(155,133,255,.10))!important;
+ -webkit-backdrop-filter:blur(18px) saturate(170%);
+ backdrop-filter:blur(18px) saturate(170%);
+ border:1px solid rgba(255,255,255,.32)!important;
+ box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08)!important}
+header{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(16,28,44,.38))!important}
+#heroForm{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(120,92,228,.14) 60%,rgba(255,255,255,.07))!important;
+ border-color:rgba(207,196,255,.55)!important;
+ box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 46px rgba(120,92,228,.50),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#heroForm input,#heroForm select,body .pform input,body .pform select{
+ background:rgba(10,18,32,.42)!important;border:1px solid rgba(255,255,255,.30)!important;
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body .tab.on{background:linear-gradient(135deg,rgba(155,133,255,.92),rgba(91,63,212,.92))!important;
+ border-color:rgba(255,255,255,.5)!important;box-shadow:0 0 34px rgba(120,92,228,.65),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.chip.on{background:linear-gradient(135deg,rgba(155,133,255,.92),rgba(91,63,212,.92))!important}
+.card:hover,.cat:hover,.stat:hover,.seccard:hover,.litem:hover,.calitem:hover{
+ border-color:rgba(207,196,255,.75)!important;
+ box-shadow:0 26px 56px rgba(0,0,0,.45),0 0 44px rgba(120,92,228,.55),inset 0 1px 0 rgba(255,255,255,.5)!important}
+body .dpanel{background:linear-gradient(160deg,rgba(40,34,84,.78),rgba(16,28,44,.72))!important}
+.eyebrow{background:linear-gradient(135deg,rgba(155,133,255,.34),rgba(255,255,255,.12))!important;color:#E4DCFF}
+footer{background:linear-gradient(180deg,transparent,rgba(255,255,255,.05));
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media(max-width:640px){
+ .nav-links{background:linear-gradient(160deg,rgba(40,34,84,.92),rgba(11,20,32,.88))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+ .hero::before{opacity:.85;filter:blur(64px)}
+}
