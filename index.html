@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261215k">
+<link rel="stylesheet" href="css/style.css?v=20261215l">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -70,6 +70,14 @@
   </section>
   <div id="view"></div>
 </div></main>
+<nav class="dock" aria-label="دسترسی سریع">
+ <a href="#/" onclick="show('home')"><span>🏠</span>خانه</a>
+ <a href="#/portal" onclick="show('portal')"><span>⚖️</span>مرجع</a>
+ <a href="#/quiz" onclick="show('quiz')"><span>🎯</span>کوییز</a>
+ <a href="#/tools" onclick="show('tools')"><span>🧮</span>ابزار</a>
+ <a href="#/articles" onclick="show('articles')"><span>📰</span>مقاله</a>
+</nav>
+
 
 <div id="drawer"><div class="dpanel"><button class="dclose" onclick="closeDrawer()">✕ بستن</button><div id="detail"></div></div></div>
 
@@ -572,6 +580,13 @@ $('#year').textContent=new Date().toLocaleDateString('fa-IR',{year:'numeric'}).r
  else if(h.startsWith('#/jobs'))show('jobs');
  else if(h.startsWith('#/characters'))show('characters');
  else show('home')})();
+</script>
+<script>
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.stat');if(!c)return;
+ const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+ c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.card,.stat,section h2').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 </script>
 </body>
 </html>
