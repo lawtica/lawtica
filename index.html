@@ -111,7 +111,7 @@ function articleCard(a){return `<article class="card"><span class="tag">${catNam
  <a class="more" href="javascript:void(0)" onclick="openArticle('${a.id}')">خواندن ←</a></div></article>`}
 async function viewHome(){
  $('#view').innerHTML=`
- <section><div class="sec-head"><h2>بخش‌های لاوتیکا</h2><p>همه‌چیز داخل همین صفحه؛ بدون لینک جدا.</p></div>
+ <section><div class="sec-head"><h2>بخش‌های لاوتیکا</h2></div>
  <div class="grid">
   <article class="card"><div style="font-size:30px">📚</div><h3><a href="#/articles" onclick="show('articles')">مقاله‌ها</a></h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
   <article class="card"><div style="font-size:30px">⚖️</div><h3><a href="#/portal" onclick="show('portal')">مرجع حقوقی</a></h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
@@ -203,7 +203,7 @@ function openArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;
 /* ---------- مرجع حقوقی ---------- */
 async function viewPortal(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>مرجع حقوقی لاوتیکا</h2>
- <p>وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان و اخبار — همه داخل همین صفحه.</p></div>
+ <p>وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان و اخبار.</p></div>
  <nav class="tabs" id="ptabs"></nav><div id="pview">در حال بارگذاری…</div></section>`;
  if(!SECS.length){try{const d=await api('/api/home');SECS=d.sections;portalOk=true}catch(e){portalOk=false}}
  if(portalOk===false||!SECS.length){$('#pview').innerHTML=FALLBACK;return}
