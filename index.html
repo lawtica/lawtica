@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261215l">
+<link rel="stylesheet" href="css/style.css?v=20261215m">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -111,8 +111,10 @@ const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین
 function show(v){document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
  document.querySelector('.nav-links').classList.remove('open');
  $('#hero').style.display=(v==='home')?'':'none';
- ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
- window.scrollTo({top:0,behavior:'smooth'})}
+ const view=$('#view');view.classList.remove('view-in');view.classList.add('view-out');
+ setTimeout(()=>{({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
+  view.classList.remove('view-out');view.classList.add('view-in');
+  window.scrollTo({top:0,behavior:'instant'})},180)}
 
 /* ---------- خانه ---------- */
 function articleCard(a){return `<article class="card"><span class="tag">${catName(a.category)}</span>
@@ -587,6 +589,13 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.sta
  c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.card,.stat,section h2').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+<script>
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.stat,.btn,.dock a');if(!c)return;
+ const r=c.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');
+ sp.className='ripple';sp.style.width=sp.style.height=d+'px';
+ sp.style.left=(e.clientX-r.left-d/2)+'px';sp.style.top=(e.clientY-r.top-d/2)+'px';
+ c.appendChild(sp);setTimeout(()=>sp.remove(),650)});
 </script>
 </body>
 </html>

@@ -539,3 +539,14 @@ html[data-theme="light"] .skel{background:linear-gradient(100deg,rgba(90,70,180,
 .card::after{background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.20),transparent 55%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 48%,transparent 62%)}
 .reveal{opacity:0;transform:translateY(26px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+
+/* Tap ripple + page transition (base like 1ghazi, Lawtica style) */
+.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:3;
+ background:radial-gradient(circle,rgba(255,255,255,.45) 0%,rgba(120,92,228,.35) 45%,transparent 70%);
+ transform:scale(0);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.btn,.dock a{position:relative;overflow:hidden}
+#view{transition:opacity .18s ease,transform .18s ease}
+#view.view-out{opacity:0;transform:translateY(14px) scale(.99)}
+#view.view-in{animation:viewIn .45s cubic-bezier(.2,.8,.25,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
