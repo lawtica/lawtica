@@ -564,3 +564,8 @@ html[data-theme="light"] .skel{background:linear-gradient(100deg,rgba(90,70,180,
 .logo-wrap{overflow:visible;animation:lawticaFloat 5s ease-in-out infinite}
 .logo-wrap .logo-big{animation:none!important}
 .logo-shine{inset:0;border-radius:34px;overflow:hidden}
+
+/* Whole logo floats together: symmetric glow, no offset purple shadow */
+.hero .logo-big{filter:drop-shadow(0 0 34px rgba(120,92,228,.55))!important}
+html[data-theme="light"] .dock a{color:#2A2350}
+html[data-theme="light"] .burger{color:#2A2350}
