@@ -574,3 +574,4 @@ html[data-theme="light"] .burger{color:#2A2350}
 .logo-wrap{overflow:hidden;border-radius:34px;filter:drop-shadow(0 0 34px rgba(120,92,228,.55))}
 .hero .logo-big{filter:none!important}
 .logo-shine{inset:0}
+.hero .logo-big{border:none!important;box-shadow:none!important}
