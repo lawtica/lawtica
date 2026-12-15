@@ -357,3 +357,10 @@ body{background:radial-gradient(1200px 700px at 80% -10%,#1b1440 0%,transparent 
 .hero-logo,.hero img[alt*="لاوتیکا"]{filter:drop-shadow(0 0 26px rgba(155,133,255,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.5));animation:lawticaFloat 5s ease-in-out infinite}
 @keyframes lawticaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(max-width:640px){.hero{padding-top:28px}.hero h1{font-size:30px;line-height:1.5}.stats,.cards{gap:12px}section{padding-left:16px;padding-right:16px}}
+
+/* Uniform dark backdrop, no split line, no horizontal shift on mobile */
+html,body{overflow-x:hidden!important;max-width:100vw}
+body{background:linear-gradient(180deg,#060b14 0%,#0a1220 45%,#060b14 100%)!important}
+.stars::before,.stars::after,.hero::before,.hero::after{opacity:.35!important}
+*{box-sizing:border-box}
+img,video{max-width:100%}
