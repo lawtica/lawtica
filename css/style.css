@@ -583,3 +583,6 @@ html[data-theme="light"] .burger{color:#2A2350}
 .logo-shine{opacity:0;animation:logoShine 7s ease-in-out 2.5s infinite}
 @keyframes logoShine{0%{transform:translateX(130%);opacity:0}3%{opacity:1}14%{transform:translateX(-130%);opacity:1}15%,100%{transform:translateX(-130%);opacity:0}}
 .logo-wrap{box-shadow:none!important}
+.logo-wrap{border-radius:0;overflow:visible;box-shadow:none!important;background:transparent!important}
+.hero .logo-big{border-radius:0;object-fit:contain;width:auto;height:150px}
+.logo-shine{display:none}
