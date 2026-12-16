@@ -7,11 +7,13 @@
 <meta name="description" content="لاوتیکا؛ مقاله‌های حقوقی ساده، مرجع آرای وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان عدالت و اخبار حقوقی — همه در یک صفحه.">
 <meta property="og:title" content="لاوتیکا | آگاهی حقوقی با لاوتیکا">
 <meta property="og:description" content="مقاله، مرجع حقوقی، کوییز و ابزار؛ همه‌چیز داخل همین یک صفحه.">
-<meta property="og:image" content="assets/logo.jpg">
+<meta property="og:image" content="https://lawtica.github.io/lawtica/assets/logo.jpg">
+<meta name="theme-color" content="#101C2C">
+<link rel="canonical" href="https://lawtica.github.io/lawtica/">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216k">
+<link rel="stylesheet" href="css/style.css?v=20261216l">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -37,7 +39,7 @@
 <div class="stars"></div>
 <header><div class="container nav">
   <a class="brand" href="#/" onclick="show('home')"><img src="assets/logo.jpg" alt="لوگوی لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
-  <button class="burger" aria-label="منو" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <button class="burger" aria-label="منو" aria-expanded="false" aria-controls="mainnav" onclick="const n=document.querySelector('.nav-links');const o=n.classList.toggle('open');document.body.classList.toggle('menu-open',o);this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
   <nav class="nav-links" id="mainnav">
     <a href="#/" data-v="home" onclick="show('home')">خانه</a>
     <a href="#/articles" data-v="articles" onclick="show('articles')">مقاله‌ها</a>
@@ -68,7 +70,7 @@
       <button onclick="quickQ('وحدت رویه')">وحدت رویه</button></div>
     <a class="app-banner" href="download/lawtica.apk" download>
       <span class="app-ic">📱</span>
-      <span class="app-tx"><b>اپ اندروید لاوتیکا رسید!</b><small>مرجع حقوقی، مقاله و ابزارها همیشه توی جیبت؛ حتی آفلاین</small></span>
+      <span class="app-tx"><b id="appVer">اپ اندروید لاوتیکا رسید!</b><small>مرجع حقوقی، مقاله و ابزارها همیشه توی جیبت؛ حتی آفلاین</small></span>
       <span class="app-btn">دانلود اپ</span>
     </a>
     <div class="ticker" id="ticker" style="display:none"><div class="tlabel"><i></i> تازه‌ترین اسناد</div><div class="titems" id="titems"></div></div>
@@ -85,7 +87,7 @@
 </nav>
 
 
-<div id="drawer"><div class="dpanel"><button class="dclose" onclick="closeDrawer()">✕ بستن</button><div id="detail"></div></div></div>
+<div id="drawer" role="dialog" aria-modal="true" aria-label="متن کامل"><div class="dpanel"><button class="dclose" onclick="closeDrawer()">✕ بستن</button><div id="detail"></div></div></div>
 
 <footer><div class="container">
   <div class="foot">
@@ -99,7 +101,7 @@
   <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع متن‌های مرجع: روزنامه رسمی و مراجع رسمی.</p>
 </div></footer>
 
-<script src="js/articles.js?v=20261215f"></script>
+<script src="js/articles.js?v=20261216l"></script>
 <script>
 const API='https://mossicdn.wxyz.cc:8880/portal';
 const $=s=>document.querySelector(s);
@@ -108,20 +110,21 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||id;
 let SECS=[],portalOk=null,cur={section:'home',cat:'',page:1};
 const secName=k=>(SECS.find(s=>s.key===k)||{}).name||(k==='divant'?'هیأت‌های تخصصی دیوان':k);
-async function api(u){const r=await fetch(API+u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function api(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(API+u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین حالا در دسترس نیست؛ اتصال به سرور داده‌ها برقرار نشد.
 <br>مقاله‌ها، کوییز و ابزارهای همین صفحه بدون مشکل کار می‌کنند. چند دقیقه دیگر دوباره تلاش کن یا از تلگرام لاوتیکا پیگیر باش: <a href="https://t.me/Lawtica" target="_blank" rel="noopener">@Lawtica</a></div>`;
 
 let tapX=innerWidth/2,tapY=innerHeight/2;
 addEventListener('pointerdown',e=>{tapX=e.clientX;tapY=e.clientY},true);
 function animateCards(root){const els=root.querySelectorAll('.card,.stat,.litem,.cat,.tool,.qcard');els.forEach((el,i)=>{el.style.animation='none';void el.offsetWidth;el.style.animation='cardIn .7s cubic-bezier(.2,.8,.25,1) both';el.style.animationDelay=Math.min(i*0.09,0.7)+'s'})}
-function show(v){const vw=$('#view');vw.style.setProperty('--tx',(tapX/innerWidth*100)+'%');vw.style.setProperty('--ty',(tapY/innerHeight*100)+'%');document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
- document.querySelector('.nav-links').classList.remove('open');
+let curView='';
+function show(v){curView=v;const vw=$('#view');vw.style.setProperty('--tx',(tapX/innerWidth*100)+'%');vw.style.setProperty('--ty',(tapY/innerHeight*100)+'%');document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
+ document.querySelector('.nav-links').classList.remove('open');document.body.classList.remove('menu-open');
  $('#hero').style.display=(v==='home')?'':'none';
- const view=$('#view');view.classList.remove('view-in');view.classList.add('view-out');
- setTimeout(()=>{({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
-  view.classList.remove('view-out');void view.offsetWidth;view.classList.add('view-in');animateCards(view);
-  window.scrollTo({top:0,behavior:'instant'})},180)}
+ const view=$('#view');
+ ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
+ view.classList.remove('view-in');void view.offsetWidth;view.classList.add('view-in');animateCards(view);
+ window.scrollTo({top:0,behavior:'instant'})}
 
 /* ---------- خانه ---------- */
 function articleCard(a){return `<article class="card"><span class="tag">${catName(a.category)}</span>
@@ -138,7 +141,7 @@ async function viewHome(){
   <article class="card"><div style="font-size:30px">🧰</div><h3><a href="#/tools" onclick="show('tools')">ابزار و چک‌لیست</a></h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
  </div></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
- ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');setTimeout(()=>filterArticles('${c.id}'),50)"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
+ ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');filterArticles('${c.id}')"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
  </div></section>
  <section><div class="sec-head"><h2>تازه‌ترین مقاله‌ها</h2>
  <a class="more" href="#/articles" onclick="show('articles')">همه مقاله‌ها ←</a></div>
@@ -156,7 +159,7 @@ function animateCount(el,target){const t0=performance.now(),dur=1400;
  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
   el.textContent=fa(Math.round(target*e).toLocaleString('en-US'));if(k<1)requestAnimationFrame(step)};
  requestAnimationFrame(step)}
-function quickQ(q){$('#hq').value=q;show('portal');setTimeout(()=>goSection('vahdat',{q}),60)}
+function quickQ(q){$('#hq').value=q;show('portal');goSection(q==='ابطال مصوبه'?'divan':'all',{q})}
 let tickTimer=null;
 async function loadPortalHome(){
  try{const d=await api('/api/home');portalOk=true;SECS=d.sections;
@@ -174,7 +177,7 @@ async function loadPortalHome(){
    tickTimer=setInterval(()=>{const items=document.querySelectorAll('.titem');if(!items.length)return;
     items[ti%items.length].classList.remove('on');ti++;items[ti%items.length].classList.add('on')},3600)}
   const pc=$('#portal-cards');if(pc)pc.innerHTML='<div class="grid">'+SECS.map(s=>
-   `<article class="card seccard" onclick="show('portal');setTimeout(()=>goSection('${s.key}'),50)">
+   `<article class="card seccard" onclick="show('portal');goSection('${s.key}')">
     <div class="ic">${s.icon}</div><div class="cnt">${fa(s.count.toLocaleString('en-US'))}</div>
     <h3>${s.name}</h3><p>${esc(s.desc)}</p>
     <span class="more">ورود به بخش ←</span></article>`).join('')+'</div>'+
@@ -192,7 +195,7 @@ async function loadPortalHome(){
 let artCat='all',artQ='';
 function viewArticles(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>مقاله‌ها</h2><p id="acount"></p></div>
- <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" oninput="artQ=this.value;drawArticles()"></form>
+ <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" value="${esc(artQ)}" oninput="artQ=this.value;drawArticles()"></form>
  <div class="filters" id="afilters"></div><div class="grid" id="agrid"></div></section>`;
  $('#afilters').innerHTML=`<button class="chip" data-cat="all" onclick="filterArticles('all')">همه</button>`+
   CATEGORIES.map(c=>`<button class="chip" data-cat="${c.id}" onclick="filterArticles('${c.id}')">${c.icon} ${c.name}</button>`).join('');
@@ -201,8 +204,9 @@ function viewArticles(){
 function filterArticles(c){artCat=c;drawArticles()}
 function drawArticles(){const g=$('#agrid');if(!g)return;
  document.querySelectorAll('#afilters .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===artCat));
+ const norm=t=>String(t).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
  const list=ARTICLES.filter(a=>(artCat==='all'||a.category===artCat)&&
-  (a.title+a.excerpt+catName(a.category)).includes(artQ.trim()));
+  norm(a.title+a.excerpt+catName(a.category)+a.situation+a.answer).includes(norm(artQ.trim())));
  g.innerHTML=list.length?list.map(articleCard).join(''):'<div class="empty">🔍 مقاله‌ای پیدا نشد.</div>';
  $('#acount').textContent=fa(list.length)+' مقاله'}
 function openArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;
@@ -224,22 +228,22 @@ async function viewPortal(){
  <nav class="tabs" id="ptabs"></nav><div id="pview">در حال بارگذاری…</div></section>`;
  if(!SECS.length){try{const d=await api('/api/home');SECS=d.sections;portalOk=true}catch(e){portalOk=false}}
  if(portalOk===false||!SECS.length){$('#pview').innerHTML=FALLBACK;return}
- if(cur.section==='home')cur.section='vahdat';
+ if(cur.section==='home')cur.section='all';
  renderPortal();
 }
-function ptabs(){$('#ptabs').innerHTML=SECS.map(s=>
+function ptabs(){const el=$('#ptabs');if(!el)return;el.innerHTML=`<button class="tab ${cur.section==='all'?'on':''}" onclick="goSection('all')">🔎 همه بخش‌ها</button>`+SECS.map(s=>
  `<button class="tab ${cur.section===s.key?'on':''}" onclick="goSection('${s.key}')">${s.icon} ${s.name} · ${fa(s.count)}</button>`).join('')+
  (cur.section==='divan'?`<button class="tab" onclick="goSection('divant')">⚖ هیأت‌های تخصصی دیوان</button>`:'')+
  (cur.section==='divant'?`<button class="tab on">⚖ هیأت‌های تخصصی دیوان</button>`:'')}
 function goSection(section,params={}){cur={section,cat:'',page:1,...params};renderPortal()}
 function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
- v.innerHTML=`<h3>${cur.section==='divant'?'آرای هیأت‌های تخصصی دیوان':secName(cur.section)}</h3>
+ v.innerHTML=`<h3>${cur.section==='all'?'جستجو در همه بخش‌ها':cur.section==='divant'?'آرای هیأت‌های تخصصی دیوان':secName(cur.section)}</h3>
  <form class="pform" id="sf"><input name="q" value="${esc(cur.q||'')}" placeholder="جستجو در این بخش…">
- <div class="prow"><select name="mode"><option value="all">همهٔ واژه‌ها</option><option value="exact">عبارت دقیق</option><option value="any">هر یک از واژه‌ها</option></select>
- <label class="hint"><input type="checkbox" name="titleonly" value="1" style="width:auto"> فقط در عنوان</label></div>
- <details><summary>جستجوی پیشرفته</summary><div class="prow" style="margin-top:10px">
- <input name="exclude" placeholder="بدون این واژه‌ها"><input name="number" placeholder="شماره سند/دادنامه">
- <input name="y1" placeholder="از سال" inputmode="numeric"><input name="y2" placeholder="تا سال" inputmode="numeric"></div></details>
+ <div class="prow"><select name="mode">${[['all','همهٔ واژه‌ها'],['exact','عبارت دقیق'],['any','هر یک از واژه‌ها']].map(([v,t])=>`<option value="${v}" ${cur.mode===v?'selected':''}>${t}</option>`).join('')}</select>
+ <label class="hint"><input type="checkbox" name="titleonly" value="1" style="width:auto" ${cur.titleonly?'checked':''}> فقط در عنوان</label></div>
+ <details ${(cur.exclude||cur.number||cur.y1||cur.y2)?'open':''}><summary>جستجوی پیشرفته</summary><div class="prow" style="margin-top:10px">
+ <input name="exclude" placeholder="بدون این واژه‌ها" value="${esc(cur.exclude||'')}"><input name="number" placeholder="شماره سند/دادنامه" value="${esc(cur.number||'')}">
+ <input name="y1" placeholder="از سال" inputmode="numeric" value="${esc(cur.y1||'')}"><input name="y2" placeholder="تا سال" inputmode="numeric" value="${esc(cur.y2||'')}"></div></details>
  <button class="btn">جستجو</button>
  <div class="hint">💡 ی/ي، ک/ك، نیم‌فاصله و اعداد فارسی/انگلیسی یکسان دیده می‌شوند · آغاز هر واژه کافی است</div></form>
  <div class="filters" id="pcats"></div><div id="presults">در حال بارگذاری…</div>`;
@@ -252,30 +256,34 @@ function docCard(it){return `<article class="card">${it.badge?`<span class="badg
  <h3><a href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">${esc(it.title)}</a></h3>
  ${it.summary?`<p>${esc(it.summary.slice(0,220))}…</p>`:''}
  <a class="more" href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">مشاهدهٔ متن کامل ←</a></article>`}
-async function loadPortal(){const p=new URLSearchParams({section:cur.section,page:cur.page,cat:cur.cat||'',
+let portalReq=0;
+async function loadPortal(){const my=++portalReq;const p=new URLSearchParams({section:cur.section,page:cur.page,cat:cur.cat||'',
  q:cur.q||'',mode:cur.mode||'all',exclude:cur.exclude||'',number:cur.number||'',y1:cur.y1||'',y2:cur.y2||'',titleonly:cur.titleonly||''});
  try{const d=await api('/api/search?'+p);
+  if(my!==portalReq||!$('#presults'))return;
   $('#pcats').innerHTML=(d.cats||[]).map(c=>
-   `<button class="chip ${cur.cat===c.name?'on':''}" onclick="cur.cat=cur.cat==='${c.name}'?'':'${c.name}';cur.page=1;loadPortal()">${esc(c.name)} · ${fa(c.count)}</button>`).join('');
-  $('#presults').innerHTML=`<p><b>${fa(d.total)}</b> مورد (${fa(d.secs)} ثانیه)</p><div class="grid">`+
+   `<button class="chip ${cur.cat===c.name?'on':''}" data-cat="${esc(c.name)}">${esc(c.name)} · ${fa(c.count)}</button>`).join('');
+  $('#pcats').querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{cur.cat=cur.cat===ch.dataset.cat?'':ch.dataset.cat;cur.page=1;loadPortal()});
+  const pages=Math.max(1,Math.ceil(d.total/d.per));
+  $('#presults').innerHTML=`<p><b>${fa(d.total)}</b> مورد (${fa(d.secs)} ثانیه) · صفحه ${fa(cur.page)} از ${fa(pages)}</p><div class="grid">`+
    (d.items.map(docCard).join('')||'<p>نتیجه‌ای یافت نشد.</p>')+'</div>'+
-   `<p class="prow">${cur.page>1?`<a href="javascript:void(0)" onclick="cur.page--;loadPortal()">← قبلی</a>`:''}
-   ${cur.page*d.per<d.total?`<a href="javascript:void(0)" onclick="cur.page++;loadPortal()">بعدی →</a>`:''}</p>`;
- }catch(e){$('#presults').innerHTML=FALLBACK}}
+   `<p class="prow">${cur.page>1?`<a href="javascript:void(0)" onclick="cur.page--;loadPortal();scrollTo({top:0,behavior:'smooth'})">← قبلی</a>`:''}
+   ${cur.page<pages?`<a href="javascript:void(0)" onclick="cur.page++;loadPortal();scrollTo({top:0,behavior:'smooth'})">بعدی →</a>`:''}</p>`;
+ }catch(e){if(my===portalReq&&$('#presults'))$('#presults').innerHTML=FALLBACK}}
 async function openDoc(kind,id){
+ $('#detail').innerHTML='<p>در حال بارگذاری متن سند…</p>';openDrawer();
  try{const d=await api(`/api/item?kind=${kind}&id=${id}`);
   $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
   <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')} · 🗓 ${fa(d.date||'')}
   ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
   <div class="dbody">${esc(d.body)}</div>
-  <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow" target="_blank">نسخه منبع</a></p>`;
- }catch(e){$('#detail').innerHTML=FALLBACK}
- openDrawer()}
+  <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow noopener" target="_blank">نسخه منبع</a></p>`;
+ }catch(e){$('#detail').innerHTML=FALLBACK}}
 
 /* ---------- کوییز ---------- */
 function viewQuiz(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز حقوقی</h2><p>پنج سؤال تصادفی از بانک سؤال‌های لاوتیکا؛ هر بار سؤال‌های تازه.</p></div>
- <div class="progress"><div id="quiz-bar"></div></div><div id="quiz"></div></section>`;
+ <div class="progress"><i id="quiz-bar"></i></div><div id="quiz"></div></section>`;
  const QS=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);
  let i=0,score=0,locked=false;const box=$('#quiz'),bar=$('#quiz-bar');
  const draw=()=>{locked=false;
@@ -310,7 +318,7 @@ function viewTools(){
  <div class="tool-actions"><button class="btn small" data-copy="${t.id}">📋 کپی چک‌لیست</button>
  <button class="btn small ghost" onclick="window.print()">🖨 چاپ / ذخیره PDF</button>
  <button class="btn small ghost" data-reset="${t.id}">↺ از اول</button></div></div>`).join('')}</div></section>`;
- const wrap=$('#tools'),state=JSON.parse(localStorage.getItem('lawtica-tools')||'{}');
+ const wrap=$('#tools');let state={};try{state=JSON.parse(localStorage.getItem('lawtica-tools')||'{}')}catch(e){state={}}
  const paint=()=>wrap.querySelectorAll('.check li').forEach(li=>{
   const done=(state[li.dataset.tool]||[]).includes(+li.dataset.idx);
   li.classList.toggle('done',done);li.querySelector('.box').textContent=done?'✓':''});
@@ -322,8 +330,9 @@ function viewTools(){
    localStorage.setItem('lawtica-tools',JSON.stringify(state));paint();return}
   const copyId=e.target.dataset&&e.target.dataset.copy;
   if(copyId){const t=TOOLS.find(x=>x.id===copyId);
-   navigator.clipboard&&navigator.clipboard.writeText(`${t.title} — لاوتیکا\n`+t.items.map((it,n)=>`${n+1}. ${it}`).join('\n'));
-   e.target.textContent='✅ کپی شد';setTimeout(()=>e.target.textContent='📋 کپی چک‌لیست',1800)}
+   const txt=`${t.title} — لاوتیکا\n`+t.items.map((it,n)=>`${n+1}. ${it}`).join('\n');
+   const done=ok=>{e.target.textContent=ok?'✅ کپی شد':'⚠️ کپی نشد';setTimeout(()=>e.target.textContent='📋 کپی چک‌لیست',1800)};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false));else done(false)}
   const resetId=e.target.dataset&&e.target.dataset.reset;
   if(resetId){state[resetId]=[];localStorage.setItem('lawtica-tools',JSON.stringify(state));paint()}});
 }
@@ -341,8 +350,9 @@ const CPI={1360:0.234,1361:0.278,1362:0.319,1363:0.355,1364:0.379,1365:0.468,136
 const CPI_YEARS=Object.keys(CPI).map(Number).sort((a,b)=>a-b);
 const COIN_PRICE=251400000; /* سکه امامی، ۲۴ آذر ۱۴۰۵، نرخ اتحادیه طلا و جواهر */
 const DIYEH_1405=2100000000; /* دیه کامل ۱۴۰۵ ماه عادی، بخشنامه رئیس قوه قضاییه */
-const num=v=>{const n=parseFloat(String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[,٬\s]/g,''));return isNaN(n)?0:n};
-const money=n=>fa(Math.round(n).toLocaleString('en-US'))+' تومان';
+const num=v=>{const n=parseFloat(String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,٬\s]/g,''));return isNaN(n)?0:n};
+const money=n=>fa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' تومان';
+const faDec=n=>fa(String(n)).replace('.', '٫');
 const yearOpts=sel=>CPI_YEARS.map(y=>`<option value="${y}" ${y===sel?'selected':''}>${fa(y)}</option>`).join('');
 const DEADLINES=[
  {name:'تجدیدنظرخواهی',days:20,law:'ماده ۳۳۶ قانون آیین دادرسی مدنی؛ برای اشخاص مقیم خارج از کشور ۲ ماه'},
@@ -612,9 +622,9 @@ function calcHTML(){return `<div class="calc-grid">
  <option value="6">سقط جنین: مضغه (۶٪) ـ ماده ۷۱۶</option>
  <option value="8">سقط جنین: عظام (۸٪) ـ ماده ۷۱۶</option>
  <option value="10">جنین کامل پیش از دمیده شدن روح (یک‌دهم) ـ ماده ۷۱۶</option>
- <option value="100">جنین دارای روح، پسر (کامل) ـ ماده ۷۱۶</option>
- <option value="50">جنین دارای روح، دختر (نصف) ـ ماده ۷۱۶</option>
- <option value="75">جنین دارای روح، جنسیت مشتبه (سه‌چهارم) ـ ماده ۷۱۶</option>
+ <option value="100" data-nafs="1">جنین دارای روح، پسر (کامل) ـ ماده ۷۱۶</option>
+ <option value="50" data-nafs="1">جنین دارای روح، دختر (نصف) ـ ماده ۷۱۶</option>
+ <option value="75" data-nafs="1">جنین دارای روح، جنسیت مشتبه (سه‌چهارم) ـ ماده ۷۱۶</option>
  </optgroup>
  <optgroup label="ارش درصدی">
  <option value="arsh">ارش/دیه درصدی دلخواه (درصد را در کادر زیر وارد کن)</option>
@@ -622,6 +632,7 @@ function calcHTML(){return `<div class="calc-grid">
  </select>
  <div class="row2"><div><label>تعداد</label><input id="dy-count" type="number" min="1" value="1" inputmode="numeric"></div>
  <div><label>درصد دلخواه</label><input id="dy-pct" type="number" min="0" max="100" inputmode="numeric" placeholder="مثلاً ۱۰"></div></div>
+ <label>جنسیت مجنی‌علیه</label><select id="dy-gender"><option value="m">مرد</option><option value="f">زن</option></select>
  <label>ماه وقوع</label><select id="dy-month"><option value="normal">ماه عادی</option><option value="haram">ماه حرام (فقط قتل نفس)</option></select>
  <button class="btn" onclick="calcDiyeh()">محاسبه دیه</button><div id="dy-out"></div>
  <p class="note">⚠️ تغلیظ یک‌سومی ماه حرام فقط در قتل نفس است (ماده ۵۵۵)، نه جراحت اعضا. در تصادف، مابه‌التفاوت دیه زن تا سقف دیه مرد از صندوق تأمین خسارت‌های بدنی پرداخت می‌شود. در موارد «ارش» درصد را کارشناس و دادگاه تعیین می‌کنند و باید در کادر درصد دلخواه وارد شود. دیه زن و مرد در اعضا و منافع تا کمتر از ثلث دیه کامل مرد یکسان و از ثلث به بالا دیه زن نصف است (ماده ۵۶۰)؛ درصدهای فهرست بر مبنای دیه کامل مرد است. محاسبه تقریبی است.</p></div>
@@ -630,7 +641,7 @@ function calcHTML(){return `<div class="calc-grid">
  <p class="sub">خسارت تأخیر تأدیه وجه رایج با شاخص تورم بانک مرکزی (ماده ۵۲۲ آیین دادرسی مدنی و رأی وحدت رویه ۸۵۰).</p>
  <label>مبلغ اصل طلب (تومان)</label><input id="tt-amount" inputmode="numeric" placeholder="مثلاً ۱۰۰٬۰۰۰٬۰۰۰">
  <div class="row2"><div><label>سال سررسید/مطالبه</label><select id="tt-y1">${yearOpts(1400)}</select></div>
- <div><label>سال پرداخت</label><select id="tt-y2">${yearOpts(1404)}</select></div></div>
+ <div><label>سال پرداخت</label><select id="tt-y2">${yearOpts(1404)}<option value="1405">۱۴۰۵ (شاخص ۱۴۰۴)</option></select></div></div>
  <p class="note">شاخص سالانه بانک مرکزی (پایه ۱۳۹۵=۱۰۰) خودکار از جدول انتخاب می‌شود؛ جدول رسمی ۱۳۶۰ تا ۱۴۰۱ از نامه بانک مرکزی به قوه قضاییه است؛ شاخص ۱۴۰۲ تا ۱۴۰۴ میانگین دوازده شاخص ماهانه بازنشرشده است، چون نامه رسمی سالانه آن‌ها منتشر نشده است.</p>
  <button class="btn" onclick="calcTakhir()">محاسبه تأخیر تأدیه</button><div id="tt-out"></div>
  <p class="note">⚠️ محاسبه تقریبی و سالانه است؛ دادگاه ممکن است شاخص ماهانه را ملاک بگیرد و شرط‌های ماده ۵۲۲ (مطالبه و تمکن بدهکار) باید احراز شود.</p></div>
@@ -640,7 +651,7 @@ function calcErth(){
  const spouse=$('#er-spouse').value,sons=Math.max(0,num($('#er-sons').value)|0),
  daughters=Math.max(0,num($('#er-daughters').value)|0),
  father=$('#er-father').value==='1',mother=$('#er-mother').value==='1',
- amount=num($('#er-amount').value),kids=sons+daughters>0;
+ amount=Math.max(0,num($('#er-amount').value)),kids=sons+daughters>0;
  if(!kids&&spouse==='none'&&!father&&!mother){$('#er-out').innerHTML=resultBox('وارثی از این دسته‌ها وارد نشده است.');return}
  let sh={}; /* سهم‌ها به صورت کسر از کل */
  if(spouse==='wife')sh['زن (زوجه)']=kids?1/8:1/4;
@@ -663,42 +674,53 @@ function calcErth(){
    if(daughters===1)sh['دختر']=dShare;else sh[`هر دختر (${fa(daughters)} نفر)`]=dShare/daughters;}
  }else{
   const rest=1-spouseShare;
-  if(father&&mother){sh['مادر']=rest/3;sh['پدر']=rest*2/3}
+  if(spouse==='husband'&&!father&&!mother)sh['شوهر (زوج)']=1; /* ماده ۹۴۹ */
+  else if(father&&mother){sh['مادر']=rest/3;sh['پدر']=rest*2/3}
   else if(father)sh['پدر']=rest;
   else if(mother)sh['مادر']=rest;
  }
  const rows=Object.entries(sh).map(([name,frac])=>
-  `<tr><td>${name}</td><td>${fa((frac*100).toFixed(2))}٪</td><td>${amount?money(amount*frac):'—'}</td></tr>`).join('');
+  `<tr><td>${name}</td><td>${faDec((frac*100).toFixed(2))}٪</td><td>${amount?money(amount*frac):'—'}</td></tr>`).join('');
  $('#er-out').innerHTML=resultBox(`<table><tr><th>وارث</th><th>سهم</th><th>مبلغ از ترکه</th></tr>${rows}</table>
- ${amount?`<div>ترکه: <span class="big">${money(amount)}</span></div>`:'<div class="note">برای دیدن مبلغ هر نفر، مبلغ ترکه را وارد کن.</div>'}`)}
+ ${amount?`<div>ترکه: <span class="big">${money(amount)}</span></div>`:'<div class="note">برای دیدن مبلغ هر نفر، مبلغ ترکه را وارد کن.</div>'}
+ ${spouse==='wife'&&!kids&&!father&&!mother?'<div class="note">زن تنها یک‌چهارم می‌برد و باقی ترکه در حکم مال بلاوارث است (مواد ۹۴۹ و ۸۶۶ قانون مدنی).</div>':''}`)}
 function calcMehrieh(){
  if($('#mh-type').value==='coin'){
   const c=num($('#mh-count').value),p=num($('#mh-price').value);
+  if(c<=0||p<=0){$('#mh-out').innerHTML=resultBox('تعداد سکه و قیمت هر سکه را درست وارد کن.');return}
   $('#mh-out').innerHTML=resultBox(`مهریه ${fa(c)} سکه به نرخ روز:<br><span class="big">${money(c*p)}</span>
   <div class="note">${fa(c)} × ${money(p)}${c>110?'<br>تا ۱۱۰ سکه ضمانت اجرای قانون محکومیت‌های مالی دارد؛ مازاد فقط با اثبات ملائت زوج وصول می‌شود (ماده ۲۲ قانون حمایت خانواده).':''}</div>`);
  }else{
   const a=num($('#mh-amount').value),y1=+$('#mh-y1').value,y2=+$('#mh-y2').value;
-  const idxPay=CPI[y2-1]??CPI[1404],idxAqd=CPI[y1];
-  if(!a||!idxAqd){$('#mh-out').innerHTML=resultBox('مبلغ و سال عقد را درست وارد کن.');return}
-  $('#mh-out').innerHTML=resultBox(`مهریه نقدی به نرخ روز:<br><span class="big">${money(a*idxPay/idxAqd)}</span>
-  <div class="note">${money(a)} × شاخص ${fa(y2-1)} (${fa(idxPay)}) ÷ شاخص ${fa(y1)} (${fa(idxAqd)})</div>`)}}
+  if(a<=0){$('#mh-out').innerHTML=resultBox('مبلغ مهریه را درست وارد کن.');return}
+  if(y2<y1){$('#mh-out').innerHTML=resultBox('سال پرداخت نمی‌تواند قبل از سال عقد باشد.');return}
+  const idxPay=CPI[y2-1]??CPI[y1],idxAqd=CPI[y1];
+  const val=Math.max(a,a*idxPay/idxAqd);
+  $('#mh-out').innerHTML=resultBox(`مهریه نقدی به نرخ روز:<br><span class="big">${money(val)}</span>
+  <div class="note">${money(a)} × شاخص ${fa(y2-1)} (${faDec(idxPay)}) ÷ شاخص ${fa(y1)} (${faDec(idxAqd)})${val===a&&a*idxPay/idxAqd<a?'<br>نتیجه از اصل مهریه کمتر شد؛ کف مبلغ همان اصل مهریه است.':''}</div>`)}}
 function calcDiyeh(){
- const t=$('#dy-type').value,count=Math.max(1,num($('#dy-count').value)|0),
- pct=(t==='custom'||t==='arsh')?num($('#dy-pct').value):parseFloat(t),
- haram=$('#dy-month').value==='haram';
- const nafs=$('#dy-type').selectedOptions[0]?.dataset.nafs==='1';
+ const t=$('#dy-type').value,sel=$('#dy-type').selectedOptions[0];
+ const count=Math.min(50,Math.max(1,num($('#dy-count').value)|0));
+ let pct=(t==='custom'||t==='arsh')?num($('#dy-pct').value):parseFloat(t);
+ if((t==='arsh'||t==='custom')&&(pct<=0||pct>100)){$('#dy-out').innerHTML=resultBox('برای ارش، درصد را بین ۱ تا ۱۰۰ در کادر «درصد دلخواه» وارد کن؛ درصد ارش را کارشناس و دادگاه تعیین می‌کنند.');return}
+ const haram=$('#dy-month').value==='haram';
+ const nafs=sel?.dataset.nafs==='1';
  const base=haram&&nafs?DIYEH_1405*4/3:DIYEH_1405;
- const total=base*pct/100*count;
+ let total=base*pct/100*count,genderNote='';
+ const femaleSpecific=/زن|دختر|پستان|جنین/.test(sel?.textContent||'');
+ if($('#dy-gender').value==='f'&&!femaleSpecific&&pct>=100/3){total/=2;genderNote='<br>چون دیه عضو به ثلث دیه کامل مرد رسیده، دیه زن نصف شد (ماده ۵۶۰ قانون مجازات اسلامی).'}
  $('#dy-out').innerHTML=resultBox(`مبلغ دیه:<br><span class="big">${money(total)}</span>
- <div class="note">${fa(+pct.toFixed(4))}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${haram&&!nafs?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}</div>`)}
+ <div class="note">${faDec(+pct.toFixed(4))}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${genderNote}${haram&&!nafs?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}${haram&&nafs?'<br>تغلیظ ماه حرام وقتی است که هم رفتار مرتکب و هم فوت در ماه حرام باشد (ماده ۵۵۵).':''}</div>`)}
 function calcTakhir(){
  const a=num($('#tt-amount').value),y1=+$('#tt-y1').value,y2=+$('#tt-y2').value;
- if(!a){$('#tt-out').innerHTML=resultBox('مبلغ اصل طلب را وارد کن.');return}
- const total=a*CPI[y2]/CPI[y1];
+ if(a<=0){$('#tt-out').innerHTML=resultBox('مبلغ اصل طلب را درست وارد کن.');return}
+ if(y2<y1){$('#tt-out').innerHTML=resultBox('سال پرداخت نمی‌تواند قبل از سال سررسید باشد.');return}
+ const idx2=CPI[y2]??CPI[1404];
+ const total=a*idx2/CPI[y1];
  $('#tt-out').innerHTML=resultBox(`مبلغ به نرخ روز:<br><span class="big">${money(total)}</span>
  <table><tr><td>اصل طلب</td><td>${money(a)}</td></tr>
  <tr><td>خسارت تأخیر تأدیه</td><td>${money(total-a)}</td></tr></table>
- <div class="note">${money(a)} × شاخص ${fa(y2)} (${fa(CPI[y2])}) ÷ شاخص ${fa(y1)} (${fa(CPI[y1])})</div>`)}
+ <div class="note">${money(a)} × شاخص ${fa(y2>1404?1404:y2)} (${faDec(idx2)}) ÷ شاخص ${fa(y1)} (${faDec(CPI[y1])})${y2>1404?'<br>شاخص رسمی ۱۴۰۵ هنوز منتشر نشده و شاخص ۱۴۰۴ ملاک گرفته شد.':''}</div>`)}
 /* تبدیل تاریخ شمسی ↔ میلادی (الگوریتم jalaali) */
 function jalCal(jy){const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
  const div=(a,b)=>Math.floor(a/b),mod=(a,b)=>a-Math.floor(a/b)*b;
@@ -731,12 +753,19 @@ const JMONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرد
 function calcDeadline(){
  const d=num($('#dl-d').value)|0,m=+$('#dl-m').value,y=num($('#dl-y').value)|0,
  dl=DEADLINES[+$('#dl-type').value];
- if(!d||!y){$('#dl-out').innerHTML=resultBox('تاریخ ابلاغ را کامل وارد کن.');return}
+ const mdays=m<=6?31:m<=11?30:(jalCal(y).leap===0?30:29);
+ if(!d||!y||y<1300||y>1500||d<1||d>mdays){$('#dl-out').innerHTML=resultBox(`تاریخ ابلاغ معتبر نیست؛ ${JMONTHS[m-1]} ${fa(y||'')} ${fa(mdays)} روز دارد. تاریخ درست را وارد کن.`);return}
  if(!dl.days){$('#dl-out').innerHTML=resultBox(`<b>${dl.name}</b>: ${dl.law}`);return}
- const end=d2j(j2d(y,m,d)+dl.days);
+ let days=dl.days;
+ if(days===365&&jalCal(y).leap===0)days=366;
+ let endJdn=j2d(y,m,d)+days;
+ const dow=((endJdn+1)%7+7)%7; /* 0=یکشنبه ... 5=جمعه */
+ let friday=false;
+ if(dow===5){endJdn+=1;friday=true}
+ const end=d2j(endJdn);
  $('#dl-out').innerHTML=resultBox(`پایان مهلت ${dl.name}:<br>
  <span class="big">${fa(end.jd)} ${JMONTHS[end.jm-1]} ${fa(end.jy)}</span>
- <div class="note">ابلاغ ${fa(d)} ${JMONTHS[m-1]} ${fa(y)} + ${fa(dl.days)} روز (روز ابلاغ حساب نمی‌شود). ${dl.law}. اگر روز پایانی تعطیل رسمی بود، تا اولین روز کاری بعد مهلت داری.</div>`)}
+ <div class="note">ابلاغ ${fa(d)} ${JMONTHS[m-1]} ${fa(y)} + ${fa(days)} روز (روز ابلاغ حساب نمی‌شود). ${dl.law}.${friday?'<br>روز پایانی جمعه بود و مهلت تا شنبه، اولین روز کاری بعد، ادامه یافت (ماده ۴۴۵).':''} تعطیلات رسمی دیگر را جداگانه چک کن.</div>`)}
 
 /* ---------- آگهی استخدام حقوقی ---------- */
 const SAMPLE_JOBS=[
@@ -745,7 +774,7 @@ const SAMPLE_JOBS=[
  {title:'منشی حقوقی / مسئول دفتر',company:'مؤسسه حقوقی (نمونه)',city:'اصفهان',type:'نیمه‌وقت',desc:'مدیریت پرونده‌ها، هماهنگی جلسات و پیگیری ابلاغیه‌های ثنا.',contact:'از طریق تلگرام لاوتیکا',sample:true},
  {title:'مشاور حقوقی دورکار',company:'استارتاپ (نمونه)',city:'دورکار',type:'پروژه‌ای',desc:'پاسخ‌گویی حقوقی آنلاین و تنظیم قراردادهای همکاری برای کسب‌وکار اینترنتی.',contact:'از طریق تلگرام لاوتیکا',sample:true}];
 function viewJobs(){
- const mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]');
+ let mine=[];try{mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]')}catch(e){mine=[]}
  const jobs=[...mine,...SAMPLE_JOBS];
  $('#view').innerHTML=`<section><div class="sec-head"><h2>آگهی استخدام حقوقی</h2>
  <p>فرصت‌های شغلی مرتبط با حقوق؛ انتشار نهایی هر آگهی بعد از تأیید تیم لاوتیکاست.</p></div>
@@ -773,7 +802,7 @@ function submitJob(){
  desc:$('#job-desc').value.trim(),contact:$('#job-contact').value.trim()};
  if(!j.title||!j.company||!j.contact){
   $('#job-out').innerHTML=resultBox('عنوان شغل، کارفرما و راه تماس را کامل وارد کن.');return}
- const mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]');
+ let mine=[];try{mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]')}catch(e){mine=[]}
  mine.unshift(j);localStorage.setItem('lawtica-jobs',JSON.stringify(mine));
  const text=`📢 آگهی استخدام حقوقی\n\n🔹 ${j.title}\n🏢 کارفرما: ${j.company}\n📍 شهر: ${j.city}\n🕐 نوع همکاری: ${j.type}\n📝 ${j.desc}\n📩 تماس: ${j.contact}\n\n— ارسالی از سایت لاوتیکا`;
  const share='https://t.me/share/url?url='+encodeURIComponent('https://lawtica.github.io/lawtica/#/jobs')+'&text='+encodeURIComponent(text);
@@ -794,22 +823,25 @@ function viewChars(){
 }
 
 /* ---------- کشو و شروع ---------- */
-function openDrawer(){$('#drawer').classList.add('open');document.body.classList.add('drawer-open');document.querySelector('.dpanel').scrollTop=0}
-function closeDrawer(){$('#drawer').classList.remove('open');document.body.classList.remove('drawer-open')}
+function openDrawer(){$('#drawer').classList.add('open');document.body.classList.add('drawer-open');document.body.style.overflow='hidden';document.querySelector('.dpanel').scrollTop=0}
+function closeDrawer(){$('#drawer').classList.remove('open');document.body.classList.remove('drawer-open');document.body.style.overflow=''}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();document.querySelector('.nav-links').classList.remove('open');document.body.classList.remove('menu-open')}});
 $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
 $('#heroForm').onsubmit=e=>{e.preventDefault();
  const s=$('#hsec').value,q=$('#hq').value;
- show('portal');setTimeout(()=>goSection(s==='all'?'vahdat':s,{q}),60)};
+ show('portal');goSection(s,{q})};
 $('#year').textContent=new Date().toLocaleDateString('fa-IR',{year:'numeric'}).replace(/[^۰-۹]/g,'');
-(function(){const h=location.hash;
- if(h.startsWith('#/articles'))show('articles');
- else if(h.startsWith('#/portal')){show('portal');
-  const m=h.match(/^#\/portal\/(\w+)/);if(m)setTimeout(()=>goSection(m[1]),80)}
- else if(h.startsWith('#/quiz'))show('quiz');
- else if(h.startsWith('#/tools'))show('tools');
- else if(h.startsWith('#/jobs'))show('jobs');
- else if(h.startsWith('#/characters'))show('characters');
- else show('home')})();
+function routeFromHash(){const h=location.hash;
+ if(h.startsWith('#/articles')){if(curView!=='articles')show('articles')}
+ else if(h.startsWith('#/portal')){const m=h.match(/^#\/portal\/(\w+)/);
+  if(curView!=='portal')show('portal');if(m)goSection(m[1])}
+ else if(h.startsWith('#/quiz')){if(curView!=='quiz')show('quiz')}
+ else if(h.startsWith('#/tools')){if(curView!=='tools')show('tools')}
+ else if(h.startsWith('#/jobs')){if(curView!=='jobs')show('jobs')}
+ else if(h.startsWith('#/characters')||h==='#characters'){if(curView!=='characters')show('characters')}
+ else if(curView!=='home')show('home')}
+addEventListener('hashchange',routeFromHash);
+routeFromHash();
 </script>
 <script>
 document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.stat');if(!c)return;
@@ -827,7 +859,10 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 </script>
 
 <script>
-const APP_VERSION='1.1',APP_CODE=2;
+const APP_VERSION='1.2',APP_CODE=3;
+fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
+if(/LawticaApp|iPhone|iPad/.test(navigator.userAgent)){const b=document.querySelector('.app-banner');if(b)b.style.display='none'}
+if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
 document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
 async function checkAppUpdate(e){e.preventDefault();document.querySelector('.nav-links').classList.remove('open');
  try{const r=await fetch('https://lawtica.github.io/lawtica/version.json?t='+Date.now());const v=await r.json();
