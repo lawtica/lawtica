@@ -600,3 +600,18 @@ html[data-theme="light"] .burger{color:#2A2350}
 body.drawer-open .dock{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(24px)}
 .dock{transition:opacity .3s ease,transform .3s ease}
 @media(max-width:820px){.dpanel{padding-bottom:40px}}
+
+/* App download banner */
+.app-banner{display:flex;align-items:center;gap:14px;margin:22px auto 4px;max-width:680px;padding:16px 20px;border-radius:24px;text-decoration:none;color:#EDEDED;
+ background:linear-gradient(135deg,rgba(120,92,228,.55),rgba(120,92,228,.18) 55%,rgba(255,255,255,.06));
+ -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+ border:1px solid rgba(190,170,255,.55);box-shadow:0 18px 44px rgba(80,50,200,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:.3s}
+.app-banner:hover{transform:translateY(-3px);box-shadow:0 24px 54px rgba(80,50,200,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.app-ic{font-size:34px;animation:appfloat 2.6s ease-in-out infinite}
+@keyframes appfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.app-tx{flex:1;text-align:right;display:flex;flex-direction:column;gap:2px}
+.app-tx b{font-size:1.12rem}
+.app-tx small{opacity:.85;font-size:.86rem}
+.app-btn{background:#EDEDED;color:#2A2350;font-weight:800;padding:10px 18px;border-radius:16px;white-space:nowrap}
+html[data-theme="light"] .app-banner{color:#241d4d}
+@media(max-width:560px){.app-tx b{font-size:1rem}.app-btn{padding:9px 13px}}
