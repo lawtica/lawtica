@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216d">
+<link rel="stylesheet" href="css/style.css?v=20261216e">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -111,7 +111,9 @@ async function api(u){const r=await fetch(API+u);if(!r.ok)throw new Error(r.stat
 const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین حالا در دسترس نیست؛ اتصال به سرور داده‌ها برقرار نشد.
 <br>مقاله‌ها، کوییز و ابزارهای همین صفحه بدون مشکل کار می‌کنند. چند دقیقه دیگر دوباره تلاش کن یا از تلگرام لاوتیکا پیگیر باش: <a href="https://t.me/Lawtica" target="_blank" rel="noopener">@Lawtica</a></div>`;
 
-function show(v){document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
+let tapX=innerWidth/2,tapY=innerHeight/2;
+addEventListener('pointerdown',e=>{tapX=e.clientX;tapY=e.clientY},true);
+function show(v){const vw=$('#view');vw.style.setProperty('--tx',(tapX/innerWidth*100)+'%');vw.style.setProperty('--ty',(tapY/innerHeight*100)+'%');document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
  document.querySelector('.nav-links').classList.remove('open');
  $('#hero').style.display=(v==='home')?'':'none';
  const view=$('#view');view.classList.remove('view-in');view.classList.add('view-out');

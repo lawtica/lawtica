@@ -630,3 +630,11 @@ html[data-theme="light"] .app-banner{color:#241d4d}
 @keyframes sweep{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-120% 0}}
 .dock a span,.nav-links a{transition:transform .35s cubic-bezier(.2,.8,.25,1.6)}
 .dock a:active span{transform:translateY(-7px) scale(1.35) rotate(-8deg)}
+
+/* Signature transition v2: circular light reveal from tap point */
+.view-in{animation:lawticaReveal .75s cubic-bezier(.2,.8,.25,1)}
+@keyframes lawticaReveal{
+ 0%{opacity:0;clip-path:circle(0% at var(--tx,50%) var(--ty,50%));transform:scale(.97);filter:blur(8px) saturate(1.6)}
+ 45%{opacity:1;filter:blur(0) saturate(1.25)}
+ 100%{opacity:1;clip-path:circle(150% at var(--tx,50%) var(--ty,50%));transform:none;filter:none}}
+#view.view-in::after{animation:sweep .85s ease}
