@@ -90,6 +90,7 @@
     <div class="menu-group">
       <h3 class="menu-group-title">مرجع و پژوهش</h3>
       <a class="menu-item" style="--i:1" href="#/portal" data-v="portal" onclick="show('portal')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="menu-tx"><b>مرجع حقوقی</b><small>قوانین، وحدت رویه، مشورتی، نشست‌ها و دیوان</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('divan')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="menu-tx"><b>آرای دیوان عدالت</b><small>هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/research" data-v="research" onclick="show('research')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-research"/></svg></span><span class="menu-tx"><b>میز پژوهش</b><small>ارتباط اسناد، مقایسه و پرونده منابع</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:3" href="#/articles" data-v="articles" onclick="show('articles')"><span class="menu-ic c-amber"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="menu-tx"><b>مقاله‌ها</b><small>آموزش ساده و مستند حقوقی روزمره</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
     </div>
@@ -229,6 +230,7 @@ async function viewHome(){
   <article class="card home-card" onclick="show('help')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span><h3>مشکل حقوقی داری؟</h3><p>۲۲ موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست</p></article>
   <article class="card home-card" onclick="show('articles')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>مقاله‌ها</h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
   <article class="card home-card" onclick="show('portal')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><h3>مرجع حقوقی</h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
+  <article class="card home-card" onclick="show('portal');goSection('divan')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><h3>آرای دیوان عدالت</h3><p>رأی هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری با جستجوی کامل</p></article>
   <article class="card home-card" onclick="show('quiz')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>کوییز حقوقی</h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
   <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
   <article class="card home-card" onclick="show('characters')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>شخصیت‌های لاوتیکا</h3><p>عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی</p></article>
@@ -259,8 +261,10 @@ async function loadPortalHome(){
  try{const d=await api('/api/home');portalOk=true;SECS=d.sections;
   $('#hsec').innerHTML='<option value="all">همه بخش‌ها</option>'+SECS.map(s=>`<option value="${s.key}">${s.name}</option>`).join('');
   const st=$('#stats');
+  const divanSec=SECS.find(s=>s.key==='divan');
+  const statSecs=[...(divanSec?[divanSec]:[]),...SECS.filter(s=>s.key!=='divan')].slice(0,4);
   st.innerHTML=`<div class="stat"><b data-n="${d.total}">۰</b><span>سند حقوقی</span></div>`+
-   SECS.slice(0,4).map(s=>`<div class="stat"><b data-n="${s.count}">۰</b><span>${s.name}</span></div>`).join('');
+   statSecs.map(s=>`<div class="stat" style="cursor:pointer" onclick="show('portal');goSection('${s.key}')"><b data-n="${s.count}">۰</b><span>${s.name}</span></div>`).join('');
   st.querySelectorAll('b[data-n]').forEach(b=>animateCount(b,+b.dataset.n));
   const latest=(d.latest||[]).slice(0,8);
   if(latest.length){$('#ticker').style.display='flex';
