@@ -70,7 +70,8 @@ function renderArticlesPage() {
 function renderArticlePage() {
   const wrap = $('#article'); if (!wrap) return;
   const id = new URLSearchParams(location.search).get('id');
-  const a = ARTICLES.find(x => x.id === id) || ARTICLES[0];
+  const a = ARTICLES.find(x => x.id === id);
+  if (!a) { wrap.innerHTML = '<div class="empty">🔍 این مقاله پیدا نشد. <a href="index.html#/articles">همه مقاله‌ها ←</a></div>'; return; }
   document.title = `${a.title} | لاوتیکا`;
   const meta = $('meta[name="description"]'); if (meta) meta.content = a.excerpt;
   wrap.innerHTML = `

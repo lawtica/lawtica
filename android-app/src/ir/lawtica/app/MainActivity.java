@@ -14,6 +14,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
 import android.webkit.ValueCallback;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -50,15 +51,18 @@ public class MainActivity extends Activity {
         offlineBar.setTextColor(Color.WHITE);
         offlineBar.setTextSize(13);
         offlineBar.setGravity(Gravity.CENTER);
-        offlineBar.setPadding(24, 18, 24, 18);
+        float dp = getResources().getDisplayMetrics().density;
+        offlineBar.setPadding((int)(16*dp), (int)(10*dp), (int)(16*dp), (int)(10*dp));
         offlineBar.setBackgroundColor(Color.parseColor("#785CE4"));
         offlineBar.setVisibility(View.GONE);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2);
         lp.gravity = Gravity.BOTTOM;
+        lp.bottomMargin = (int)(92 * getResources().getDisplayMetrics().density); // above the site dock
         root.addView(offlineBar, lp);
 
         setContentView(root);
 
+        web.setBackgroundColor(Color.parseColor("#101C2C"));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -67,13 +71,15 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
         // Bundled pages (file://) must be able to call the live legal-reference API.
-        s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(true); // file:// page -> https API (CORS also set server-side)
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setSupportZoom(false);
-        s.setBuiltInZoomControls(false);
-        s.setUserAgentString(s.getUserAgentString() + " LawticaApp/1.1");
+        s.setSupportZoom(true);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setUserAgentString(s.getUserAgentString() + " LawticaApp/1.2");
+        web.setWebChromeClient(new WebChromeClient()); // enables alert/confirm (app update dialog)
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -111,8 +117,8 @@ public class MainActivity extends Activity {
         File cacheFile = new File(getCacheDir(), "api_" + md5(url));
         try {
             HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-            c.setConnectTimeout(8000);
-            c.setReadTimeout(15000);
+            c.setConnectTimeout(5000);
+            c.setReadTimeout(8000);
             c.setRequestProperty("Accept", "application/json");
             int code = c.getResponseCode();
             InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
@@ -136,7 +142,10 @@ public class MainActivity extends Activity {
                             headers, new ByteArrayInputStream(body));
                 } catch (Exception ignored) { }
             }
-            return null; // let the page show its own Persian fallback notice
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Access-Control-Allow-Origin", "*");
+            return new WebResourceResponse("application/json", "utf-8", 503, "Offline",
+                    headers, new ByteArrayInputStream(new byte[]{123,125}));
         }
     }
 
@@ -186,7 +195,9 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         // Close the document drawer first, then walk web history, then exit.
         web.evaluateJavascript(
-            "(function(){var d=document.getElementById('drawer');" +
+            "(function(){var n=document.querySelector('.nav-links');" +
+            "if(n&&n.classList.contains('open')){n.classList.remove('open');document.body.classList.remove('menu-open');return 'drawer'}" +
+            "var d=document.getElementById('drawer');" +
             "if(d&&d.classList.contains('open')){closeDrawer();return 'drawer'}return ''})()",
             new ValueCallback<String>() {
                 public void onReceiveValue(String value) {
