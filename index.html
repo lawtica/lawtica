@@ -77,7 +77,8 @@
     <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
     <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
     <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
-    <a href="download/lawtica.apk" download id="menuApp">🎮 بازی دادگاه لاوتیکا (در اپ)</a>
+    <a href="#/game" data-v="game" onclick="show('game')">🎮 بازی دادگاه لاوتیکا</a>
+    <a href="download/lawtica.apk" download id="menuApp">📱 دانلود اپ اندروید</a>
     <a href="#" onclick="checkAppUpdate(event)">🔄 بروزرسانی اپ <small id="appVerLabel"></small></a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز" onclick="toggleTheme()">🌙</button>
@@ -104,10 +105,10 @@
       <span class="app-tx"><b id="appVer">اپ اندروید لاوتیکا رسید!</b><small>مرجع حقوقی، مقاله و ابزارها همیشه توی جیبت؛ حتی آفلاین</small></span>
       <span class="app-btn">دانلود اپ</span>
     </a>
-    <a class="app-banner" href="download/lawtica.apk" download style="background:linear-gradient(135deg,#f5c542,#785CE4 60%,#3b2a8f);border:1px solid rgba(255,230,160,.75);box-shadow:0 20px 50px rgba(120,92,228,.55);padding:20px">
+    <a class="app-banner" id="gameBanner" href="#/game" onclick="show('game')" style="background:linear-gradient(135deg,#f5c542,#785CE4 60%,#3b2a8f);border:1px solid rgba(255,230,160,.75);box-shadow:0 20px 50px rgba(120,92,228,.55);padding:20px">
       <span class="app-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span></span>
-      <span class="app-tx"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا فقط در اپ!</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت؛ اپ را دانلود کن و همین حالا بازی کن</small></span>
-      <span class="app-btn" style="background:#101C2C;color:#f5c542">دانلود و بازی</span>
+      <span class="app-tx"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت؛ همین حالا در مرورگر بازی کن</small></span>
+      <span class="app-btn" style="background:#101C2C;color:#f5c542">شروع بازی</span>
     </a>
     <div id="iosGuide" style="display:none;margin:18px auto 4px;max-width:680px;padding:18px 20px;border-radius:24px;background:linear-gradient(135deg,rgba(120,92,228,.5),rgba(16,28,44,.85));border:1px solid rgba(190,170,255,.55);box-shadow:0 18px 44px rgba(80,50,200,.4);text-align:right">
       <b style="font-size:1.12rem">🍎 لاوتیکا رو مثل اپ روی آیفونت نصب کن</b>
@@ -124,7 +125,7 @@
  <a href="#/portal" onclick="show('portal')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span></span>مرجع</a>
  <a href="#/quiz" onclick="show('quiz')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span></span>کوییز</a>
  <a href="#/tools" onclick="show('tools')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span></span>ابزار</a>
- <a href="#/articles" onclick="show('articles')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-news"/></svg></span></span>مقاله</a>
+ <a href="#/game" onclick="show('game')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span></span>بازی</a>
 </nav>
 
 
@@ -187,7 +188,7 @@ async function viewHome(){
   <article class="card home-card" onclick="show('quiz')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>کوییز حقوقی</h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
   <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
   <article class="card home-card" onclick="show('characters')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>شخصیت‌های لاوتیکا</h3><p>عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی</p></article>
-  <article class="card home-card" onclick="location.href='download/lawtica.apk'"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span><h3>بازی دادگاه لاوتیکا</h3><p>پرونده و نقش شانسی و چند پایان متفاوت؛ فقط در اپ اندروید</p></article>
+  <article class="card home-card" onclick="show('game')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span><h3>بازی دادگاه لاوتیکا</h3><p>پرونده و نقش شانسی و چند پایان متفاوت؛ در سایت و اپ بازی کن</p></article>
  </div></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
  ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');filterArticles('${c.id}')"><div class="icon">${catIcon(c.id)}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
@@ -904,6 +905,7 @@ function routeFromHash(){const h=location.hash;
  else if(h.startsWith('#/quiz')){if(curView!=='quiz')show('quiz')}
  else if(h.startsWith('#/tools')){if(curView!=='tools')show('tools')}
  else if(h.startsWith('#/jobs')){if(curView!=='jobs')show('jobs')}
+ else if(h.startsWith('#/game')){if(curView!=='game')show('game')}
  else if(h.startsWith('#/characters')||h==='#characters'){if(curView!=='characters')show('characters')}
  else if(curView!=='home')show('home')}
 addEventListener('hashchange',routeFromHash);
@@ -925,17 +927,17 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 </script>
 
 <script>
-const APP_VERSION='1.4',APP_CODE=5;
+const APP_VERSION='1.6',APP_CODE=7;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
 if(/LawticaApp/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
-if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner,#menuApp').forEach(b=>{b.removeAttribute('download');b.href='#';b.addEventListener('click',e=>{e.preventDefault();const u='https://lawtica.github.io/lawtica/download/lawtica.apk';if(navigator.share)navigator.share({title:'اپ لاوتیکا',text:'اپ اندروید لاوتیکا و بازی دادگاه لاوتیکا',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('لینک اپ کپی شد؛ برای دوست اندرویدی‌ات بفرست')}})});const gb=document.querySelectorAll('.app-btn');gb.forEach(x=>x.textContent='اشتراک‌گذاری')}
+if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner:not(#gameBanner),#menuApp').forEach(b=>{b.removeAttribute('download');b.href='#';b.addEventListener('click',e=>{e.preventDefault();const u='https://lawtica.github.io/lawtica/download/lawtica.apk';if(navigator.share)navigator.share({title:'اپ لاوتیکا',text:'اپ اندروید لاوتیکا و بازی دادگاه لاوتیکا',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('لینک اپ کپی شد؛ برای دوست اندرویدی‌ات بفرست')}})});const gb=document.querySelectorAll('.app-banner:not(#gameBanner) .app-btn');gb.forEach(x=>x.textContent='اشتراک‌گذاری')}
 if(/LawticaApp/.test(navigator.userAgent)){const m=document.getElementById('menuApp');if(m)m.style.display='none'}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
- document.querySelectorAll('.app-banner .app-btn').forEach(b=>b.textContent='اشتراک‌گذاری');
+ document.querySelectorAll('.app-banner:not(#gameBanner) .app-btn').forEach(b=>b.textContent='اشتراک‌گذاری');
  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href$="lawtica.apk"]');if(!a)return;ev.preventDefault();ev.stopImmediatePropagation();
   var url='https://lawtica.github.io/lawtica/download/lawtica.apk';
-  if(navigator.share){navigator.share({title:'بازی دادگاه لاوتیکا',text:'🎮 بازی دادگاه لاوتیکا فقط در اپ اندروید لاوتیکاست؛ دانلود کن و بازی کن:',url:url}).catch(function(){})}
-  else alert('بازی دادگاه لاوتیکا فعلاً فقط در اپ اندروید است؛ روی آیفون نصب نمی‌شود. لینک دانلود را برای دوست اندرویدی‌ات بفرست:\n'+url);
+  if(navigator.share){navigator.share({title:'بازی دادگاه لاوتیکا',text:'اپ اندروید لاوتیکا را دانلود کن:',url:url}).catch(function(){})}
+  else alert('اپ اندروید روی آیفون نصب نمی‌شود؛ لینک دانلود را برای دوست اندرویدی‌ات بفرست:\n'+url);
  },true);
 }
 if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
@@ -965,5 +967,6 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
+<script src="js/game.js"></script>
 </body>
 </html>
