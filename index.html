@@ -2,13 +2,19 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لاوتیکا | آگاهی حقوقی با لاوتیکا</title>
 <meta name="description" content="لاوتیکا؛ مقاله‌های حقوقی ساده، مرجع آرای وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان عدالت و اخبار حقوقی — همه در یک صفحه.">
 <meta property="og:title" content="لاوتیکا | آگاهی حقوقی با لاوتیکا">
 <meta property="og:description" content="مقاله، مرجع حقوقی، کوییز و ابزار؛ همه‌چیز داخل همین یک صفحه.">
 <meta property="og:image" content="https://lawtica.github.io/lawtica/assets/logo.jpg">
 <meta name="theme-color" content="#101C2C">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لاوتیکا">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://lawtica.github.io/lawtica/">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
@@ -79,6 +85,11 @@
       <span class="app-tx"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا فقط در اپ!</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت؛ اپ را دانلود کن و همین حالا بازی کن</small></span>
       <span class="app-btn" style="background:#101C2C;color:#f5c542">دانلود و بازی</span>
     </a>
+    <div id="iosGuide" style="display:none;margin:18px auto 4px;max-width:680px;padding:18px 20px;border-radius:24px;background:linear-gradient(135deg,rgba(120,92,228,.5),rgba(16,28,44,.85));border:1px solid rgba(190,170,255,.55);box-shadow:0 18px 44px rgba(80,50,200,.4);text-align:right">
+      <b style="font-size:1.12rem">🍎 لاوتیکا رو مثل اپ روی آیفونت نصب کن</b>
+      <p style="margin:8px 0 4px;line-height:2">۱) دکمه اشتراک‌گذاری <span aria-label="اشتراک‌گذاری">⎙</span> پایین سافاری رو بزن<br>۲) «افزودن به صفحه اصلی» (Add to Home Screen) رو انتخاب کن<br>۳) «افزودن» (Add) رو بزن؛ آیکون لاوتیکا میاد روی صفحه اصلی و تمام‌صفحه مثل اپ باز می‌شه، حتی آفلاین.</p>
+      <button onclick="document.getElementById('iosGuide').style.display='none';try{localStorage.setItem('lawtica-ios-guide','done')}catch(e){}" style="margin-top:8px;background:#EDEDED;color:#2A2350;border:0;padding:9px 18px;border-radius:14px;font-family:inherit;font-weight:800;cursor:pointer">فهمیدم</button>
+    </div>
     <div class="ticker" id="ticker" style="display:none"><div class="tlabel"><i></i> تازه‌ترین اسناد</div><div class="titems" id="titems"></div></div>
     <div class="stats" id="stats"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
@@ -910,6 +921,16 @@ function ping(e){try{var r='';try{r=new URL(document.referrer).hostname}catch(_)
 fetch(B+'?e='+e+'&ref='+encodeURIComponent(r),{mode:'no-cors',keepalive:true}).catch(function(){})}catch(_){}}
 try{if(!sessionStorage.getItem('lw_v')){sessionStorage.setItem('lw_v','1');ping('view')}}catch(_){ping('view')}
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href$="lawtica.apk"]');if(a)ping('download')},true);
+})();
+</script>
+<script>
+/* Lawtica PWA: offline + iPhone install guide */
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+(function(){
+  var isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  var standalone=navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  var seen=false;try{seen=localStorage.getItem('lawtica-ios-guide')==='done'}catch(e){}
+  if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
 </body>
