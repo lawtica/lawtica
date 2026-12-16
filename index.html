@@ -309,7 +309,7 @@ function viewQuiz(){
 }
 
 /* ---------- ابزار ---------- */
-function viewTools(){
+function viewTools(){coinEdited=false;
  $('#view').innerHTML=`<section><div class="sec-head"><h2>ابزارهای حقوقی</h2><p>ماشین‌حساب‌های کاربردی؛ محاسبه تقریبی است و جای رأی دادگاه و مشاوره وکیل را نمی‌گیرد.</p></div>
  ${calcHTML()}
  <div class="sec-head"><h2>چک‌لیست‌ها</h2><p>تیک بزن، کپی کن یا چاپ بگیر.</p></div>
@@ -318,6 +318,7 @@ function viewTools(){
  <div class="tool-actions"><button class="btn small" data-copy="${t.id}">📋 کپی چک‌لیست</button>
  <button class="btn small ghost" onclick="window.print()">🖨 چاپ / ذخیره PDF</button>
  <button class="btn small ghost" data-reset="${t.id}">↺ از اول</button></div></div>`).join('')}</div></section>`;
+ loadCoinPrice();
  const wrap=$('#tools');let state={};try{state=JSON.parse(localStorage.getItem('lawtica-tools')||'{}')}catch(e){state={}}
  const paint=()=>wrap.querySelectorAll('.check li').forEach(li=>{
   const done=(state[li.dataset.tool]||[]).includes(+li.dataset.idx);
@@ -348,7 +349,23 @@ paintThemeBtn();
 /* ---------- ابزارهای حقوقی ---------- */
 const CPI={1360:0.234,1361:0.278,1362:0.319,1363:0.355,1364:0.379,1365:0.468,1366:0.597,1367:0.77,1368:0.903,1369:0.984,1370:1.189,1371:1.48,1372:1.814,1373:2.456,1374:3.665,1375:4.52,1376:5.298,1377:6.358,1378:7.516,1379:8.463,1380:9.427,1381:10.915,1382:12.624,1383:14.544,1384:16.048,1385:17.955,1386:21.265,1387:26.66,1388:29.527,1389:33.188,1390:40.321,1391:52.635,1392:70.916,1393:81.948,1394:91.714,1395:100,1396:109.65,1397:143.842,1398:203.15,1399:298.858,1400:437.042,1401:640.225,1402:974.933,1403:1324.008,1404:1961.683};
 const CPI_YEARS=Object.keys(CPI).map(Number).sort((a,b)=>a-b);
-const COIN_PRICE=251400000; /* سکه امامی، ۲۴ آذر ۱۴۰۵، نرخ اتحادیه طلا و جواهر */
+const COIN_PRICE=251400000; /* آخرین قیمت معتبر ذخیره‌شده: سکه امامی، ۲۴ آذر ۱۴۰۵، نرخ اتحادیه طلا و جواهر */
+let coinEdited=false;
+async function loadCoinPrice(){const inp=$('#mh-price'),note=$('#mh-price-note');if(!inp||!note)return;
+ const show=(price,ts,stale)=>{if(!coinEdited)inp.value=price.toLocaleString('en-US');
+  const d=ts?new Date(String(ts).replace(' ','T')+'+03:30'):null;
+  const when=d&&!isNaN(d)?d.toLocaleString('fa-IR',{timeZone:'Asia/Tehran',dateStyle:'medium',timeStyle:'short'}):'';
+  note.textContent='قیمت خودکار سکه امامی: '+money(price)+'؛ منبع: شبکه اطلاع‌رسانی طلا، سکه و ارز (tgju.org)'+(when?'، '+when:'')+(stale?' (آخرین قیمت ذخیره‌شده؛ منبع فعلاً در دسترس نیست)':'')+'. قابل ویرایش است.'};
+ let cached=null;try{cached=JSON.parse(localStorage.getItem('lawtica-coin')||'null')}catch(e){}
+ if(cached&&cached.price){show(cached.price,cached.ts,Date.now()-cached.at>=3*3600e3);
+  if(Date.now()-cached.at<3*3600e3)return}
+ for(const host of ['call2','call3','call1','call']){
+  try{const r=await fetch('https://'+host+'.tgju.org/ajax.json',{cache:'no-store'});if(!r.ok)continue;
+   const j=await r.json(),s=j&&j.current&&j.current.sekee;
+   const price=Math.round(parseFloat(String(s.p).replace(/,/g,''))/10);
+   if(price>5e7&&price<2e9){try{localStorage.setItem('lawtica-coin',JSON.stringify({price,ts:s.ts,at:Date.now()}))}catch(e){}
+    show(price,s.ts,false);return}}catch(e){}}
+ if(!cached)note.textContent='قیمت خودکار فعلاً در دسترس نیست؛ آخرین قیمت معتبر: '+money(COIN_PRICE)+'، نرخ اتحادیه طلا و جواهر در ۲۴ آذر ۱۴۰۵. قابل ویرایش است.'}
 const DIYEH_1405=2100000000; /* دیه کامل ۱۴۰۵ ماه عادی، بخشنامه رئیس قوه قضاییه */
 const num=v=>{const n=parseFloat(String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,٬\s]/g,''));return isNaN(n)?0:n};
 const money=n=>fa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' تومان';
@@ -382,8 +399,8 @@ function calcHTML(){return `<div class="calc-grid">
  <label>نوع مهریه</label><select id="mh-type" onchange="$('#mh-coin').style.display=this.value==='coin'?'':'none';$('#mh-cash').style.display=this.value==='cash'?'':'none'">
  <option value="coin">سکه</option><option value="cash">وجه نقد قدیمی</option></select>
  <div id="mh-coin"><div class="row2"><div><label>تعداد سکه</label><input id="mh-count" type="number" min="0" value="110" inputmode="numeric"></div>
- <div><label>قیمت هر سکه امامی (تومان)</label><input id="mh-price" inputmode="numeric" value="${COIN_PRICE.toLocaleString('en-US')}"></div></div>
- <p class="note">قیمت پیش‌فرض: ${money(COIN_PRICE)}، نرخ اتحادیه طلا و جواهر در ۲۴ آذر ۱۴۰۵؛ قابل ویرایش است.</p></div>
+ <div><label>قیمت هر سکه امامی (تومان)</label><input id="mh-price" inputmode="numeric" oninput="coinEdited=true" value="${COIN_PRICE.toLocaleString('en-US')}"></div></div>
+ <p class="note" id="mh-price-note">در حال گرفتن قیمت روز سکه امامی… آخرین قیمت معتبر: ${money(COIN_PRICE)}، نرخ اتحادیه طلا و جواهر در ۲۴ آذر ۱۴۰۵؛ قابل ویرایش است.</p></div>
  <div id="mh-cash" style="display:none"><label>مبلغ مهریه در عقدنامه (تومان)</label><input id="mh-amount" inputmode="numeric" placeholder="مثلاً ۵٬۰۰۰٬۰۰۰">
  <div class="row2"><div><label>سال عقد</label><select id="mh-y1">${yearOpts(1395)}</select></div>
  <div><label>سال مطالبه/پرداخت</label><select id="mh-y2">${yearOpts(1405)||''}<option value="1405" selected>۱۴۰۵</option></select></div></div>
