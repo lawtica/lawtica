@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216f">
+<link rel="stylesheet" href="css/style.css?v=20261216g">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -113,12 +113,13 @@ const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین
 
 let tapX=innerWidth/2,tapY=innerHeight/2;
 addEventListener('pointerdown',e=>{tapX=e.clientX;tapY=e.clientY},true);
+function animateCards(root){const els=root.querySelectorAll('.card,.stat,.litem,.cat,.tool,.qcard');els.forEach((el,i)=>{el.style.animation='none';void el.offsetWidth;el.style.animation='cardIn .7s cubic-bezier(.2,.8,.25,1) both';el.style.animationDelay=Math.min(i*0.09,0.7)+'s'})}
 function show(v){const vw=$('#view');vw.style.setProperty('--tx',(tapX/innerWidth*100)+'%');vw.style.setProperty('--ty',(tapY/innerHeight*100)+'%');document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
  document.querySelector('.nav-links').classList.remove('open');
  $('#hero').style.display=(v==='home')?'':'none';
  const view=$('#view');view.classList.remove('view-in');view.classList.add('view-out');
  setTimeout(()=>{({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
-  view.classList.remove('view-out');view.classList.add('view-in');
+  view.classList.remove('view-out');void view.offsetWidth;view.classList.add('view-in');animateCards(view);
   window.scrollTo({top:0,behavior:'instant'})},180)}
 
 /* ---------- خانه ---------- */
