@@ -921,3 +921,23 @@ html[data-theme="light"] .help-block,html[data-theme="light"] .help-card{color:#
  body{padding-bottom:120px}
  footer{padding-bottom:90px}
 }
+
+/* ---------- نمونه‌فرم‌ها و قراردادها ---------- */
+.forms-sec .sec-head .form-ic{margin-bottom:10px}
+.form-ic{width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center}
+.form-ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.form-search{max-width:640px}
+.form-search input{font-size:16px;min-height:52px}
+#formsChips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+#formsChips .chip{cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+.chip-n{background:rgba(245,197,66,.18);color:#f5c542;border:1px solid rgba(245,197,66,.45);border-radius:999px;padding:1px 9px;font-size:.82em;font-weight:800}
+.chip.on .chip-n{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.5)}
+.form-card{cursor:pointer;text-align:right}
+.form-card .tag{display:inline-block;margin:10px 6px 0 0}
+.form-card h3{margin-top:10px}
+.form-body{font-size:15.5px;text-align:right}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.form-actions .btn{flex:1;justify-content:center;min-height:48px;min-width:140px}
+html[data-theme="light"] .chip-n{background:rgba(180,130,0,.12);color:#8a6200;border-color:rgba(180,130,0,.4)}
+html[data-theme="light"] .form-body{color:#16233A}
+@media(max-width:650px){.form-actions .btn{min-width:100%}}

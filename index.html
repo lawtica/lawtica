@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216s">
+<link rel="stylesheet" href="css/style.css?v=20261216t">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -69,6 +69,7 @@
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".7"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol>
+<symbol id="i-forms" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 12h6M9 16h4"/><path d="m15.5 19.5 3.8-3.8a1.6 1.6 0 0 1 2.3 2.3l-3.8 3.8-2.8.5z"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
 
@@ -105,6 +106,7 @@
     <div class="menu-group">
       <h3 class="menu-group-title">ابزارها</h3>
       <a class="menu-item" style="--i:8" href="#/tools" data-v="tools" onclick="show('tools')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span class="menu-tx"><b>ابزار و چک‌لیست</b><small>ماشین‌حساب‌ها و چک‌لیست کاربردی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:8" href="#/forms" data-v="forms" onclick="show('forms')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><span class="menu-tx"><b>نمونه‌فرم‌ها و قراردادها</b><small>دادخواست، شکواییه، اظهارنامه و قرارداد آماده دانلود</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
     </div>
     <div class="menu-group">
       <h3 class="menu-group-title">اپ لاوتیکا</h3>
@@ -235,6 +237,7 @@ async function viewHome(){
   <article class="card home-card" onclick="show('portal');goSection('qavanin')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><h3>قانون، آیین‌نامه و بخشنامه</h3><p>متن خود قوانین و مقررات؛ جستجو کن و ماده موردنظرت را پیدا کن</p></article>
   <article class="card home-card" onclick="show('quiz')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>کوییز حقوقی</h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
   <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
+  <article class="card home-card" onclick="show('forms')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><h3>نمونه‌فرم‌ها و قراردادها</h3><p>دادخواست، شکواییه، اظهارنامه، وکالت‌نامه و قرارداد آماده؛ رایگان دانلود کن</p></article>
   <article class="card home-card" onclick="show('characters')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>شخصیت‌های لاوتیکا</h3><p>عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی</p></article>
   <article class="card home-card" onclick="show('game')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span><h3>بازی دادگاه لاوتیکا</h3><p>پرونده و نقش شانسی و چند پایان متفاوت؛ در سایت و اپ بازی کن</p></article>
  </div></section>
@@ -1021,5 +1024,6 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 <script src="js/features.js?v=20261216b"></script>
 <script src="js/game.js"></script>
 <script src="js/help.js?v=20261216b"></script>
+<script src="js/forms.js?v=20261216a"></script>
 </body>
 </html>
