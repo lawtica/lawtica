@@ -638,3 +638,16 @@ html[data-theme="light"] .app-banner{color:#241d4d}
  45%{opacity:1;filter:blur(0) saturate(1.25)}
  100%{opacity:1;clip-path:circle(150% at var(--tx,50%) var(--ty,50%));transform:none;filter:none}}
 #view.view-in::after{animation:sweep .85s ease}
+
+/* 1ghazi-style card entrance: staggered flip-rise + tap ring */
+.view-in .card,.view-in .stat,.view-in .litem,.view-in .cat{animation:cardIn .65s cubic-bezier(.2,.8,.25,1) both}
+.view-in .card:nth-child(1),.view-in .stat:nth-child(1){animation-delay:.02s}
+.view-in .card:nth-child(2),.view-in .stat:nth-child(2){animation-delay:.09s}
+.view-in .card:nth-child(3),.view-in .stat:nth-child(3){animation-delay:.16s}
+.view-in .card:nth-child(4),.view-in .stat:nth-child(4){animation-delay:.23s}
+.view-in .card:nth-child(5){animation-delay:.30s}
+.view-in .card:nth-child(6){animation-delay:.37s}
+.view-in .card:nth-child(7){animation-delay:.44s}
+.view-in .card:nth-child(8){animation-delay:.51s}
+@keyframes cardIn{0%{opacity:0;transform:perspective(700px) rotateX(14deg) translateY(36px) scale(.96)}60%{opacity:1}100%{opacity:1;transform:none}}
+.card:active,.stat:active{transform:scale(.97);border-color:rgba(190,170,255,.8);box-shadow:0 0 0 2px rgba(155,133,255,.55),0 18px 44px rgba(80,50,200,.5)}
