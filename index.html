@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216batch1">
+<link rel="stylesheet" href="css/style.css?v=20261216batch2">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -93,8 +93,13 @@
     <div class="menu-group">
       <h3 class="menu-group-title">مرجع و پژوهش</h3>
       <a class="menu-item" style="--i:1" href="#/portal" data-v="portal" onclick="show('portal')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="menu-tx"><b>مرجع حقوقی</b><small>قوانین، وحدت رویه، مشورتی، نشست‌ها و دیوان</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
-      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('divan')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="menu-tx"><b>آرای دیوان عدالت</b><small>هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
-      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('qavanin')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><span class="menu-tx"><b>قانون، آیین‌نامه و بخشنامه</b><small>متن قوانین و مقررات با جستجوی کامل</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('divan')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="menu-tx"><b>آرای دیوان عدالت</b><span class="menu-cnt" data-sec-count="divan"></span><small>هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('qavanin')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><span class="menu-tx"><b>قانون، آیین‌نامه و بخشنامه</b><span class="menu-cnt" data-sec-count="qavanin"></span><small>متن قوانین و مقررات با جستجوی کامل</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('vahdat')"><span class="menu-ic c-violet"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="menu-tx"><b>آرای وحدت رویه</b><span class="menu-cnt" data-sec-count="vahdat"></span><small>هیأت عمومی دیوان عالی کشور؛ لازم‌الاتباع برای دادگاه‌ها</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('mashverati')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-research"/></svg></span><span class="menu-tx"><b>نظریات مشورتی</b><span class="menu-cnt" data-sec-count="mashverati"></span><small>اداره کل حقوقی قوه قضاییه</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('neshast')"><span class="menu-ic c-amber"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="menu-tx"><b>نشست‌های قضایی</b><span class="menu-cnt" data-sec-count="neshast"></span><small>نظر اکثریت و اقلیت قضات در مسائل حقوقی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('dadgah')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="menu-tx"><b>آرای دادگاه‌ها</b><span class="menu-cnt" data-sec-count="dadgah"></span><small>آرای شعب دادگاه‌ها از سامانه ملی آرای قضایی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('akhbar')"><span class="menu-ic c-pink"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="menu-tx"><b>اخبار حقوقی</b><span class="menu-cnt" data-sec-count="akhbar"></span><small>خبرهای حقوقی و قضایی روز</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/research" data-v="research" onclick="show('research')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-research"/></svg></span><span class="menu-tx"><b>میز پژوهش</b><small>ارتباط اسناد، مقایسه و پرونده منابع</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:3" href="#/articles" data-v="articles" onclick="show('articles')"><span class="menu-ic c-amber"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="menu-tx"><b>مقاله‌ها</b><small>آموزش ساده و مستند حقوقی روزمره</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
     </div>
@@ -190,7 +195,8 @@
   <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع متن‌های مرجع: روزنامه رسمی و مراجع رسمی.</p>
 </div></footer>
 
-<script src="js/articles.js?v=20261216m"></script>
+<script src="js/articles.js?v=20261216batch2"></script>
+<script src="js/content2.js?v=20261216batch2"></script>
 <script>
 const API='https://mossicdn.wxyz.cc:8880/portal';
 const $=s=>document.querySelector(s);
@@ -274,7 +280,8 @@ async function loadPortalHome(){
   const st=$('#stats');
   const divanSec=SECS.find(s=>s.key==='divan');
   const qavSec=SECS.find(s=>s.key==='qavanin');
-  const statSecs=[...(divanSec?[divanSec]:[]),...(qavSec?[qavSec]:[]),...SECS.filter(s=>s.key!=='divan'&&s.key!=='qavanin')].slice(0,5);
+  const statSecs=[...(divanSec?[divanSec]:[]),...(qavSec?[qavSec]:[]),...SECS.filter(s=>s.key!=='divan'&&s.key!=='qavanin')];
+  document.querySelectorAll('[data-sec-count]').forEach(el=>{const s=SECS.find(x=>x.key===el.dataset.secCount);if(s)el.textContent=fa(s.count.toLocaleString('en-US'))});
   st.innerHTML=`<div class="stat"><b data-n="${d.total}">۰</b><span>سند حقوقی</span></div>`+
    statSecs.map(s=>`<div class="stat" style="cursor:pointer" onclick="show('portal');goSection('${s.key}')"><b data-n="${s.count}">۰</b><span>${s.name}</span></div>`).join('');
   st.querySelectorAll('b[data-n]').forEach(b=>animateCount(b,+b.dataset.n));
@@ -1027,12 +1034,12 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261216c"></script>
+<script src="js/features.js?v=20261216batch2"></script>
 <script src="js/game.js"></script>
 <script src="js/help.js?v=20261216batch1"></script>
 <script src="js/forms.js?v=20261216batch1"></script>
 <script src="js/risk.js?v=20261216a"></script>
 <script src="js/planner.js?v=20261216a"></script>
-<script src="js/calculators.js?v=20261216a"></script>
+<script src="js/calculators.js?v=20261216batch2"></script>
 </body>
 </html>

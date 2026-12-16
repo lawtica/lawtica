@@ -107,6 +107,31 @@ window.calcTransferTax=function(){
  $('#tx-out').innerHTML=resultBox(`مالیات نقل‌وانتقال:<br><span class="big">${money(tax)}</span>${how(rows)}
   <div class="note">${note}</div>`)};
 
+
+/* ---------- ۵) خسارت تأخیر تأدیه چک ---------- */
+window.calcChequeDelay=function(){
+ const a=num($('#cd-amount').value),y1=+$('#cd-y1').value,y2=+$('#cd-y2').value;
+ if(a<=0){$('#cd-out').innerHTML=resultBox('مبلغ چک را درست وارد کن.');return}
+ if(y2<y1){$('#cd-out').innerHTML=resultBox('سال وصول نمی‌تواند قبل از سال سررسید چک باشد.');return}
+ const idx2=CPI[y2]??CPI[1404],total=a*idx2/CPI[y1];
+ $('#cd-out').innerHTML=resultBox(
+  `اصل چک + خسارت تأخیر تأدیه:<br><span class="big">${money(total)}</span>
+   ${how([['اصل مبلغ چک',money(a)],['خسارت تأخیر تأدیه از سررسید تا وصول',money(total-a)],
+    [`محاسبه: ${money(a)} × شاخص ${fa(y2>1404?1404:y2)} (${faDec(idx2)}) ÷ شاخص ${fa(y1)} (${faDec(CPI[y1])})`,money(total)]])}
+   <div class="note">برخلاف طلب عادی، خسارت تأخیر چک از تاریخ سررسید چک محاسبه می‌شود، نه از تاریخ مطالبه. شاخص سالانه تقریبی است و دادگاه شاخص ماهانه بانک مرکزی را ملاک می‌گیرد.${y2>1404?'<br>شاخص رسمی ۱۴۰۵ هنوز منتشر نشده و شاخص ۱۴۰۴ ملاک گرفته شد.':''}</div>`)};
+
+/* ---------- ۶) جریمه دیرکرد اقساط وام بانکی ---------- */
+window.calcLoanLate=function(){
+ const p=num($('#ll-amount').value),rate=num($('#ll-rate').value),days=num($('#ll-days').value);
+ if(p<=0||rate<=0||days<=0){$('#ll-out').innerHTML=resultBox('مبلغ قسط معوق، نرخ سود سالانه و روزهای تأخیر را درست وارد کن.');return}
+ const penaltyRate=rate+6,fee=p*penaltyRate/100*days/365;
+ $('#ll-out').innerHTML=resultBox(
+  `جریمه دیرکرد تقریبی:<br><span class="big">${money(fee)}</span>
+   ${how([['مبلغ قسط معوق',money(p)],[`نرخ وجه التزام: نرخ سود ${faDec(rate)}٪ + ۶ واحد درصد`,faDec(penaltyRate)+'٪ سالانه'],
+    [`محاسبه: ${money(p)} × ${faDec(penaltyRate)}٪ × ${fa(days)} روز ÷ ۳۶۵`,money(fee)],
+    ['مجموع قابل پرداخت برای این قسط',money(p+fee)]])}
+   <div class="note">وجه التزام تأخیر تأدیه در عقود مبادله‌ای بانکی طبق مصوبات بانک مرکزی حداکثر نرخ سود قرارداد به‌علاوه ۶ واحد درصد است؛ نرخ دقیق قرارداد و روش محاسبه بانک خود را بررسی کنید. محاسبه تقریبی است.</div>`)};
+
 /* ---------- کارت‌ها ---------- */
 function newCalcs(){return `
 <div class="calc"><h3><svg aria-hidden="true"><use href="#i-brief"/></svg> حق‌الوکاله و تمبر وکالت</h3>
@@ -163,7 +188,25 @@ function newCalcs(){return `
  <div><label>سال ساخت (شمسی)</label><input id="tx-car-year" type="number" min="1350" max="1405" value="1402" inputmode="numeric"></div></div></div>
  <button class="btn" onclick="calcTransferTax()">محاسبه مالیات نقل‌وانتقال</button><div id="tx-out"></div>
  <p class="note">مبنای قانونی: ماده ۵۹ قانون مالیات‌های مستقیم (ملک ۵٪ ارزش معاملاتی و حق واگذاری محل ۲٪ وجوه دریافتی؛ حداقل مأخذ سرقفلی ۲۵ برابر ارزش معاملاتی طبق ماده ۴ قانون الزام به ثبت رسمی معاملات اموال غیرمنقول) و ماده ۳۰ قانون مالیات بر ارزش افزوده مصوب ۱۴۰۰ برای خودرو (۱٪ داخلی و ۲٪ وارداتی؛ مأخذ تا شش سال پس از تولید هر سال ۱۰٪ کم می‌شود و از سال ششم ۴۰٪ مأخذ اولیه است؛ مأخذهای ۱۴۰۵ در جدول سازمان امور مالیاتی اعلام شده‌اند). محاسبه تقریبی است؛ ${CHECKED}.</p>
- ${refLink('مالیات نقل و انتقال')}</div>`}
+ ${refLink('مالیات نقل و انتقال')}</div>
+<div class="calc"><h3>🧾 خسارت تأخیر تأدیه چک</h3>
+ <p class="sub">خسارت تأخیر چک از تاریخ سررسید چک تا روز وصول، بر اساس شاخص تورم بانک مرکزی محاسبه می‌شود.</p>
+ <label>مبلغ چک (تومان)</label><input id="cd-amount" inputmode="numeric" placeholder="مثلاً ۱۰۰٬۰۰۰٬۰۰۰">
+ <div class="row2"><div><label>سال سررسید چک</label><select id="cd-y1">${CPI_YEARS.map(y=>`<option value="${y}"${y===1402?' selected':''}>${fa(y)}</option>`).join('')}</select></div>
+ <div><label>سال وصول</label><select id="cd-y2">${CPI_YEARS.concat([1405]).map(y=>`<option value="${y}"${y===1405?' selected':''}>${fa(y)}</option>`).join('')}</select></div></div>
+ <button class="btn" onclick="calcChequeDelay()">محاسبه خسارت تأخیر چک</button><div id="cd-out"></div>
+ <p class="note">مبنای قانونی: تبصره الحاقی ماده ۲ قانون صدور چک (مصوب ۱۳۷۶) و ماده ۵۲۲ قانون آیین دادرسی مدنی؛ خسارت از تاریخ چک تا زمان وصول بر مبنای نرخ تورم اعلامی بانک مرکزی است. محاسبه با شاخص سالانه و تقریبی است؛ ${CHECKED}.</p>
+ ${refLink('خسارت تأخیر تأدیه چک')}</div>
+
+<div class="calc"><h3>🏦 جریمه دیرکرد اقساط وام</h3>
+ <p class="sub">وجه التزام دیرکرد قسط وام بانکی؛ حداکثر نرخ سود قرارداد به‌علاوه ۶ واحد درصد.</p>
+ <label>مبلغ قسط معوق (تومان)</label><input id="ll-amount" inputmode="numeric" placeholder="مثلاً ۱۰٬۰۰۰٬۰۰۰">
+ <div class="row2"><div><label>نرخ سود سالانه وام (٪)</label><input id="ll-rate" type="number" min="0" step="0.5" value="23" inputmode="decimal"></div>
+ <div><label>روزهای تأخیر</label><input id="ll-days" type="number" min="0" value="30" inputmode="numeric"></div></div>
+ <button class="btn" onclick="calcLoanLate()">محاسبه جریمه دیرکرد</button><div id="ll-out"></div>
+ <p class="note">مبنای قانونی: مصوبات شورای پول و اعتبار و بانک مرکزی درباره وجه التزام تأخیر تأدیه در عقود مبادله‌ای (نرخ سود + حداکثر ۶ واحد درصد). در عقود مشارکتی و قراردادهای خاص، متن قرارداد ملاک است. محاسبه تقریبی است؛ ${CHECKED}.</p>
+ ${refLink('وجه التزام تأخیر تأدیه وام')}</div>
+`}
 
 const origTools2=window.viewTools;
 window.viewTools=function(){origTools2();

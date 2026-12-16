@@ -1251,3 +1251,15 @@ html[data-theme="light"] .help-card::after,html[data-theme="light"] .form-card::
  #formsChips .chip{flex:0 0 auto}.help-card,.form-card{border-radius:20px}}
 @media(prefers-reduced-motion:reduce){.help-card,.form-card,.help-card .help-ic,.form-card .form-ic,#formsChips .chip{transition:none}
  .help-card:hover,.form-card:hover{transform:none}}
+
+/* Batch 2 polish: reference menu counts + card motion (reduced-motion handled globally) */
+.menu-cnt{display:inline-block;vertical-align:middle;margin-inline-start:8px;padding:1px 9px;border-radius:999px;
+ font-size:.72rem;font-weight:800;color:var(--purple2,#785CE4);
+ background:linear-gradient(145deg,rgba(120,92,228,.20),rgba(120,92,228,.08));
+ border:1px solid rgba(120,92,228,.38)}
+.menu-cnt:empty{display:none}
+.tool,.calc{transition:transform .3s cubic-bezier(.2,.8,.25,1),box-shadow .3s}
+.tool:hover,.calc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(16,28,44,.20)}
+.seccard .cnt{background:linear-gradient(120deg,var(--purple2,#785CE4),#b79cff);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (prefers-reduced-motion:reduce){.tool,.calc{transition:none}.tool:hover,.calc:hover{transform:none}}
