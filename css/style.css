@@ -903,3 +903,21 @@ html[data-theme="light"] .lx-ic{background:linear-gradient(145deg,rgba(245,197,6
 .help-warn{background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.55);border-radius:16px;padding:16px 18px;line-height:2;margin:22px 0;text-align:right}
 html[data-theme="light"] .help-warn{background:#fff7dd;color:#5c4a00}
 html[data-theme="light"] .help-block,html[data-theme="light"] .help-card{color:#1c2440}
+
+/* Desktop floating dock 2026-12-16: same glass dock on PC, centered bottom */
+@media(min-width:821px){
+ .dock{display:flex;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:70;gap:4px;
+  padding:10px 14px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+ .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 18px;border-radius:20px;
+  font-size:12px;font-weight:700;color:#EDEDED;transition:.25s}
+ .dock a:hover{background:rgba(120,92,228,.35);transform:translateY(-3px)}
+ .dock a:active{background:rgba(120,92,228,.45)}
+ .dock a:active span{transform:translateY(-5px) scale(1.25) rotate(-6deg)}
+ html[data-theme="light"] .dock{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
+  border-color:rgba(90,70,180,.3);box-shadow:0 18px 44px rgba(90,60,200,.25),inset 0 1px 0 rgba(255,255,255,.8)}
+ html[data-theme="light"] .dock a{color:#2A2350}
+ body{padding-bottom:120px}
+ footer{padding-bottom:90px}
+}
