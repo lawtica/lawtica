@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216n">
+<link rel="stylesheet" href="css/style.css?v=20261216o">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -66,24 +66,51 @@
 <symbol id="i-research" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></symbol>
 <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><path d="M7 11h6M7 15h4"/></symbol>
 <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4h11a2 2 0 0 1 2 2v2H10"/><path d="M8 4a3 3 0 1 0 0 6h11v7a3 3 0 1 1-3-3H8"/><path d="M12 11h5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
 
 <div class="stars"></div>
 <header><div class="container nav">
   <a class="brand" href="#/" onclick="show('home')"><img src="assets/logo.jpg" alt="لوگوی لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
-  <button class="burger" aria-label="منو" aria-expanded="false" aria-controls="mainnav" onclick="const n=document.querySelector('.nav-links');const o=n.classList.toggle('open');document.body.classList.toggle('menu-open',o);this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
-  <nav class="nav-links" id="mainnav">
-    <a href="#/" data-v="home" onclick="show('home')">خانه</a>
-    <a href="#/articles" data-v="articles" onclick="show('articles')">مقاله‌ها</a>
-    <a href="#/portal" data-v="portal" onclick="show('portal')">مرجع حقوقی</a>
-    <a href="#/research" data-v="research" onclick="show('research')">میز پژوهش</a>
-    <a href="#/flash" data-v="flash" onclick="show('flash')">فلش‌کارت</a>
-    <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
-    <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
-    <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
-    <a href="#/game" data-v="game" onclick="show('game')">🎮 بازی دادگاه لاوتیکا</a>
-    <a href="download/lawtica.apk" download id="menuApp">📱 دانلود اپ اندروید</a>
-    <a href="#" onclick="checkAppUpdate(event)">🔄 بروزرسانی اپ <small id="appVerLabel"></small></a>
+  <button class="burger" aria-label="منو" aria-expanded="false" aria-controls="mainnav" onclick="toggleMenu(this)">☰</button>
+  <nav class="nav-links" id="mainnav" aria-label="منوی اصلی">
+    <form class="menu-search" onsubmit="return menuSearch(event)" role="search">
+      <span class="menu-search-ic"><svg aria-hidden="true"><use href="#i-research"/></svg></span>
+      <input id="menuQ" type="search" placeholder="در لاوتیکا جستجو کن… مثلاً مهریه" aria-label="جستجو در لاوتیکا">
+      <button type="submit">جستجو</button>
+    </form>
+    <div class="menu-group">
+      <h3 class="menu-group-title">شروع</h3>
+      <a class="menu-item" style="--i:0" href="#/" data-v="home" onclick="show('home')"><span class="menu-ic c-violet"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span class="menu-tx"><b>خانه</b><small>صفحه اصلی و تازه‌ترین‌های لاوتیکا</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+    </div>
+    <div class="menu-group">
+      <h3 class="menu-group-title">مرجع و پژوهش</h3>
+      <a class="menu-item" style="--i:1" href="#/portal" data-v="portal" onclick="show('portal')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="menu-tx"><b>مرجع حقوقی</b><small>قوانین، وحدت رویه، مشورتی، نشست‌ها و دیوان</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/research" data-v="research" onclick="show('research')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-research"/></svg></span><span class="menu-tx"><b>میز پژوهش</b><small>ارتباط اسناد، مقایسه و پرونده منابع</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:3" href="#/articles" data-v="articles" onclick="show('articles')"><span class="menu-ic c-amber"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="menu-tx"><b>مقاله‌ها</b><small>آموزش ساده و مستند حقوقی روزمره</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+    </div>
+    <div class="menu-group">
+      <h3 class="menu-group-title">یادگیری و سرگرمی</h3>
+      <a class="menu-item" style="--i:4" href="#/flash" data-v="flash" onclick="show('flash')"><span class="menu-ic c-pink"><svg aria-hidden="true"><use href="#i-cards"/></svg></span><span class="menu-tx"><b>فلش‌کارت</b><small>مرور ماده‌های مهم با روش لایتنر</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:5" href="#/quiz" data-v="quiz" onclick="show('quiz')"><span class="menu-ic c-green"><svg aria-hidden="true"><use href="#i-target"/></svg></span><span class="menu-tx"><b>کوییز حقوقی</b><small>خودت را با سؤال‌های واقعی بسنج</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:6" href="#/game" data-v="game" onclick="show('game')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-game"/></svg></span><span class="menu-tx"><b>بازی دادگاه لاوتیکا</b><small>پرونده شانسی، نقش شانسی و چند پایان</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:7" href="#/characters" data-v="characters" onclick="show('characters')"><span class="menu-ic c-violet"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="menu-tx"><b>شخصیت‌ها</b><small>قانون با قصه آدم‌های لاوتیکا</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+    </div>
+    <div class="menu-group">
+      <h3 class="menu-group-title">ابزارها</h3>
+      <a class="menu-item" style="--i:8" href="#/tools" data-v="tools" onclick="show('tools')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span class="menu-tx"><b>ابزار و چک‌لیست</b><small>ماشین‌حساب‌های حقوقی و چک‌لیست کاربردی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+    </div>
+    <div class="menu-group">
+      <h3 class="menu-group-title">اپ لاوتیکا</h3>
+      <a class="menu-item" style="--i:9" href="download/lawtica.apk" download id="menuApp"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span class="menu-tx"><b>دانلود اپ اندروید</b><small>مرجع، مقاله و ابزارها همیشه توی جیبت</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:10" href="#" onclick="checkAppUpdate(event)"><span class="menu-ic c-amber"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="menu-tx"><b>بروزرسانی اپ <span id="appVerLabel"></span></b><small>آخرین نسخه اپ را بررسی کن</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+    </div>
+    <div class="menu-foot">
+      <a class="menu-social" href="https://t.me/Lawtica" target="_blank" rel="noopener"><img src="assets/telegram.svg" alt="" width="26" height="26"><span>تلگرام <span dir="ltr">@Lawtica</span></span></a>
+      <a class="menu-social" href="https://instagram.com/lawtica.ir" target="_blank" rel="noopener"><img src="assets/instagram.svg?v=2" alt="" width="26" height="26"><span>اینستاگرام <span dir="ltr">@lawtica.ir</span></span></a>
+      <button class="menu-theme" type="button" onclick="toggleTheme()" aria-label="تغییر حالت شب و روز"><span id="menuThemeLabel">🌙 حالت شب</span></button>
+    </div>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز" onclick="toggleTheme()">🌙</button>
   <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام</a>
@@ -91,7 +118,7 @@
 
 <main><div class="container">
   <section class="hero" id="hero">
-    <img class="logo-big" src="assets/logo-rounded.png?v=3" alt="لاوتیکا" style="border-radius:34px;box-shadow:none">
+    <img class="logo-big" src="assets/logo-rounded.png?v=3" alt="لاوتیکا">
     <div><span class="eyebrow"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span> آگاهی حقوقی با لاوتیکا</span></div>
     <h1>مسئله حقوقی داری؟<br><span class="grad">اول یاد بگیر، بعد اقدام کن</span></h1>
     <p class="lead">مقاله‌های ساده، مرجع آرای وحدت رویه و دیوان، نظریات مشورتی، نشست‌های قضایی، قوانین و اخبار حقوقی؛ همه داخل همین یک صفحه.</p>
@@ -163,9 +190,13 @@ const FALLBACK=`<div class="fallback">⚠️ بخش مرجع حقوقی همین
 let tapX=innerWidth/2,tapY=innerHeight/2;
 addEventListener('pointerdown',e=>{tapX=e.clientX;tapY=e.clientY},true);
 function animateCards(root){const els=root.querySelectorAll('.card,.stat,.litem,.cat,.tool,.qcard');els.forEach((el,i)=>{el.style.animation='none';void el.offsetWidth;el.style.animation='cardIn .7s cubic-bezier(.2,.8,.25,1) both';el.style.animationDelay=Math.min(i*0.09,0.7)+'s'})}
+
+function toggleMenu(btn){const n=document.querySelector('.nav-links');const o=n.classList.toggle('open');document.body.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕':'☰';if(o)n.scrollTop=0}
+function closeMenu(){const n=document.querySelector('.nav-links');if(n)n.classList.remove('open');document.body.classList.remove('menu-open');const b=document.querySelector('.burger');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰'}}
+function menuSearch(e){e.preventDefault();const q=($('#menuQ').value||'').trim();closeMenu();show('portal');goSection('all',{q});return false}
 let curView='';
 function show(v){curView=v;const vw=$('#view');vw.style.setProperty('--tx',(tapX/innerWidth*100)+'%');vw.style.setProperty('--ty',(tapY/innerHeight*100)+'%');document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
- document.querySelector('.nav-links').classList.remove('open');document.body.classList.remove('menu-open');
+ closeMenu();
  $('#hero').style.display=(v==='home')?'':'none';
  const view=$('#view');
  ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
@@ -393,7 +424,7 @@ function viewTools(){coinEdited=false;
 }
 
 /* ---------- حالت شب و روز ---------- */
-function paintThemeBtn(){const b=$('#themeBtn');if(b)b.textContent=document.documentElement.dataset.theme==='light'?'☀️':'🌙'}
+function paintThemeBtn(){const light=document.documentElement.dataset.theme==='light';const b=$('#themeBtn');if(b)b.textContent=light?'☀️':'🌙';const m=$('#menuThemeLabel');if(m)m.textContent=light?'☀️ حالت روز':'🌙 حالت شب'}
 function toggleTheme(){const light=document.documentElement.dataset.theme!=='light';
  if(light)document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;
  try{localStorage.setItem('lawtica-theme',light?'light':'dark')}catch(e){}
@@ -896,7 +927,7 @@ function viewChars(){
 /* ---------- کشو و شروع ---------- */
 function openDrawer(){$('#drawer').classList.add('open');document.body.classList.add('drawer-open');document.body.style.overflow='hidden';document.querySelector('.dpanel').scrollTop=0}
 function closeDrawer(){$('#drawer').classList.remove('open');document.body.classList.remove('drawer-open');document.body.style.overflow=''}
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();document.querySelector('.nav-links').classList.remove('open');document.body.classList.remove('menu-open')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeMenu()}});
 $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
 $('#heroForm').onsubmit=e=>{e.preventDefault();
  const s=$('#hsec').value,q=$('#hq').value;
@@ -931,7 +962,7 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 </script>
 
 <script>
-const APP_VERSION='1.7',APP_CODE=8;
+const APP_VERSION='1.8',APP_CODE=9;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
 if(/LawticaApp/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
 if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner:not(#gameBanner),#menuApp').forEach(b=>{b.removeAttribute('download');b.href='#';b.addEventListener('click',e=>{e.preventDefault();const u='https://lawtica.github.io/lawtica/download/lawtica.apk';if(navigator.share)navigator.share({title:'اپ لاوتیکا',text:'اپ اندروید لاوتیکا و بازی دادگاه لاوتیکا',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('لینک اپ کپی شد؛ برای دوست اندرویدی‌ات بفرست')}})});const gb=document.querySelectorAll('.app-banner:not(#gameBanner) .app-btn');gb.forEach(x=>x.textContent='اشتراک‌گذاری')}
@@ -946,7 +977,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
 }
 if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
 document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
-async function checkAppUpdate(e){e.preventDefault();document.querySelector('.nav-links').classList.remove('open');
+async function checkAppUpdate(e){e.preventDefault();closeMenu();
  try{const r=await fetch('https://lawtica.github.io/lawtica/version.json?t='+Date.now());const v=await r.json();
   if(v.versionCode>APP_CODE){if(confirm('نسخه جدید اپ لاوتیکا ('+v.versionName+') آماده است. دانلود شود؟\n'+(v.notes||'')))location.href=v.apkUrl;}
   else alert('اپ شما به‌روز است ✅ نسخه فعلی: '+APP_VERSION);}
