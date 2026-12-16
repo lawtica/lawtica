@@ -551,10 +551,279 @@ const catName=id=>(FORM_CATS.find(c=>c.id===id)||{}).name||id;
 const catIcon=id=>{const c=FORM_CATS.find(x=>x.id===id)||{};return `<span class="menu-ic ${c.color||'c-violet'} form-ic"><svg aria-hidden="true"><use href="#i-${c.icon||'file'}"/></svg></span>`};
 const norm=s=>String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').toLowerCase();
 let formCat='all',formQ='';
+/* ---------- فرم‌ساز هدایت‌شده لاوتیکا (guided wizard) ----------
+   سؤال‌ها یکی‌یکی و به زبان ساده پرسیده می‌شوند؛ پاسخ هر سؤال در جای خالی
+   (……) متن همان نمونه می‌نشیند. slots یعنی شماره جای خالی‌ها در متن قالب. */
+const WIZ_DISCLAIMER='نمونه عمومی است؛ قبل از امضا/ثبت با وکیل بررسی کن';
+const wq=(k,q,help,o)=>Object.assign({k,q,help,type:'text',req:true,slots:[]},o||{});
+const personQs=(p,role,slots,o)=>{
+ o=o||{};
+ return [
+  wq(p+'Name','نام و نام خانوادگی '+role+' چیست؟',o.nameHelp||'دقیقاً همان‌طور که در کارت ملی نوشته شده بنویس.',{slots:slots.name,ph:'مثلاً: علی رضایی'}),
+  wq(p+'Father','نام پدر '+role+' چیست؟','در سندهای رسمی معمولاً نام پدر هم نوشته می‌شود تا اشتباه گرفته نشود. اگر نمی‌دانی، ردش کن.',{req:false,slots:[slots.father],ph:'مثلاً: محمد'}),
+  wq(p+'National','شماره ملی '+role+' چیست؟','شماره ۱۰ رقمی روی کارت ملی است. اگر نداری یا نمی‌خواهی بنویسی، ردش کن؛ بعداً دستی کاملش می‌کنی.',{req:false,type:'national',slots:[slots.national],ph:'۱۰ رقم، بدون خط تیره'}),
+  wq(p+'Addr','نشانی '+role+' کجاست؟',o.addrHelp||'شهر، خیابان و پلاک را بنویس؛ برای ابلاغ رسمی (رسیدن نامه دادگاه یا دفترخانه) لازم است.',{type:'textarea',slots:slots.addr==null?[]:[slots.addr],ph:'مثلاً: تهران، خیابان ولیعصر، کوچه …، پلاک …'})
+ ];};
+const dateQ=(k,q,help,slots,req)=>wq(k,q,help,{type:'date',slots,req:req!==false,ph:'مثلاً: ۱۴۰۵/۰۹/۲۵'});
+const todayQ=slot=>dateQ('today','تاریخ امروز (تاریخ تنظیم این متن) چیست؟','تاریخی که این متن را آماده می‌کنی؛ اگر نمی‌خواهی الان بنویسی، ردش کن.',[slot],false);
+const WIZARDS={
+'dadkhast-chek':{intro:'دادخواست یعنی نوشته رسمی‌ای که با آن از دادگاه می‌خواهی طرف مقابل را به پرداخت محکوم کند. قدم‌به‌قدم پرش می‌کنیم.',qs:[
+ ...personQs('me','خواهان (خودت؛ کسی که پول چک را می‌خواهد)',{name:[0,16],father:1,national:2,addr:3}),
+ ...personQs('other','خوانده (کسی که چک را صادر کرده و باید پول را بدهد)',{name:[4],father:5,national:6,addr:7},{addrHelp:'نشانی خوانده برای ابلاغ دادخواست لازم است؛ همان نشانی‌ای که از او داری بنویس.'}),
+ wq('lawyer','وکیل یا نماینده داری؟ نامش چیست؟','اگر خودت دادخواست را ثبت می‌کنی، این سؤال را رد کن.',{req:false,slots:[8],ph:'نام وکیل'}),
+ wq('amount','مبلغ چک چقدر است؟ (به تومان)','همان مبلغی که روی چک نوشته شده؛ فقط عدد بنویس.',{type:'amount',slots:[9],ph:'مثلاً: ۵۰۰۰۰۰۰۰'}),
+ wq('chequeNo','شماره چک چیست؟','شماره‌ای که بالای چک چاپ شده است.',{slots:[10],ph:'مثلاً: ۱۲۳۴۵۶'}),
+ wq('bank','چک عهده کدام بانک است؟','نام بانکی که چک روی آن صادر شده (روی خود چک نوشته شده).',{slots:[11],ph:'مثلاً: بانک ملت'}),
+ wq('branch','شعبه بانک کدام است؟','نام یا کد شعبه روی چک آمده؛ اگر پیدا نکردی ردش کن.',{req:false,slots:[12],ph:'مثلاً: شعبه مرکزی'}),
+ dateQ('due','تاریخ سررسید چک چه روزی بود؟','سررسید یعنی تاریخی که روی چک نوشته شده و از آن روز می‌توانستی پول را بگیری. خسارت تأخیر از همین تاریخ حساب می‌شود.',[13]),
+ wq('city','دادخواست را در دادگاه کدام شهر ثبت می‌کنی؟','معمولاً دادگاه محل اقامت خوانده یا محل بانک؛ شهر را بنویس.',{slots:[14],ph:'مثلاً: تهران'}),
+ wq('reason','چک چرا برگشت خورد؟','دلیلش در «گواهی عدم پرداخت» بانک نوشته شده؛ همان را انتخاب کن. این گواهی را باید ضمیمه دادخواست کنی.',{type:'select',slots:[15],options:['کسری موجودی','مسدود بودن حساب','مطابقت نداشتن امضا با نمونه بانک','دستور عدم پرداخت صاحب حساب','سایر دلایل مندرج در گواهی عدم پرداخت']}),
+ todayQ(17)
+]},
+'dadkhast-mehrieh':{intro:'مهریه عندالمطالبه را هر وقت بخواهی می‌توانی مطالبه کنی؛ برای گرفتنش لازم نیست طلاق بگیری. قدم‌به‌قدم پرش می‌کنیم.',qs:[
+ ...personQs('me','خواهان (خودت، زوجه)',{name:[0,14],father:1,national:2,addr:3}),
+ ...personQs('other','خوانده (همسرت، زوج)',{name:[4],father:5,national:6,addr:7},{addrHelp:'نشانی همسرت برای ابلاغ دادخواست لازم است.'}),
+ wq('mehrType','مهریه‌ات سکه است یا مبلغ نقدی؟','همان‌طور که در سند ازدواج نوشته شده انتخاب کن.',{type:'select',options:['سکه','مبلغ نقدی','هر دو']}),
+ wq('coins','مهریه چند سکه است؟','تعداد سکه تمام بهار آزادیِ نوشته‌شده در سند ازدواج؛ فقط عدد بنویس.',{type:'number',slots:[8],ph:'مثلاً: ۱۱۰',showIf:{k:'mehrType',in:['سکه','هر دو']}}),
+ wq('amount','مبلغ نقدی مهریه چقدر است؟ (به تومان)','مبلغ نوشته‌شده در سند ازدواج؛ فقط عدد بنویس.',{type:'amount',slots:[9],ph:'مثلاً: ۵۰۰۰۰۰۰۰',showIf:{k:'mehrType',in:['مبلغ نقدی','هر دو']}}),
+ wq('certNo','شماره سند ازدواج چیست؟','روی سند ازدواج نوشته شده؛ اگر الان دم دستت نیست ردش کن و بعداً کاملش کن.',{req:false,slots:[10],ph:'شماره سند ازدواج'}),
+ wq('daftar','سند ازدواج در کدام دفترخانه ثبت شده؟','نام یا شماره دفترخانه ازدواج؛ اگر نمی‌دانی ردش کن.',{req:false,slots:[11],ph:'مثلاً: دفترخانه شماره ۱۲ تهران'}),
+ wq('city','دادخواست را در دادگاه خانواده کدام شهر ثبت می‌کنی؟','دادگاه خانواده محل اقامت خودت یا همسرت؛ شهر را بنویس.',{slots:[12],ph:'مثلاً: تهران'}),
+ dateQ('marriageDate','تاریخ عقدتان چه روزی بود؟','تاریخ ثبت عقد در سند ازدواج.',[13]),
+ todayQ(15)
+]},
+'ezhar-motalebe':{intro:'اظهارنامه یعنی مطالبه رسمی و ثبت‌شده پول، پیش از دادگاه؛ از دفتر خدمات قضایی فرستاده می‌شود و تاریخ ابلاغش مهم است.',qs:[
+ ...personQs('me','اظهارکننده (خودت؛ کسی که طلبکار است)',{name:[0,13],father:1,national:2,addr:3}),
+ ...personQs('other','مخاطب (کسی که به تو بدهکار است)',{name:[4],father:5,national:6,addr:7},{addrHelp:'اظهارنامه به همین نشانی ابلاغ می‌شود؛ نشانی درست بدهکار را بنویس.'}),
+ wq('basis','طلبت بر اساس چه سندی است؟','مدرکی که نشان می‌دهد طرف مقابل به تو بدهکار است.',{type:'select',slots:[8],options:['قرارداد','رسید','چک','سند بدهی','فاکتور']}),
+ dateQ('basisDate','تاریخ آن سند چه روزی است؟','تاریخی که قرارداد/رسید/چک تنظیم یا صادر شده.',[9]),
+ wq('amount','مبلغ طلب چقدر است؟ (به تومان)','فقط عدد بنویس؛ مبلغی که باید به تو پرداخت شود.',{type:'amount',slots:[10],ph:'مثلاً: ۲۰۰۰۰۰۰۰'}),
+ dateQ('due','تاریخ سررسید پرداخت چه روزی بود؟','سررسید یعنی آخرین روزی که قرار بود پول پرداخت شود و گذشته است.',[11]),
+ wq('deadline','چند روز به او مهلت می‌دهی تا پرداخت کند؟','مهلت از روز ابلاغ اظهارنامه حساب می‌شود؛ معمولاً ۱۰ روز می‌نویسند.',{type:'number',slots:[12],ph:'مثلاً: ۱۰',min:1,max:365}),
+ todayQ(14)
+]},
+'ejare-maskuni':{intro:'موجر یعنی صاحب‌خانه و مستأجر یعنی کسی که خانه را اجاره می‌کند. قرارداد را قدم‌به‌قدم با هم می‌نویسیم.',qs:[
+ ...personQs('landlord','موجر (صاحب‌خانه)',{name:[0,21],father:1,national:2,addr:3}),
+ ...personQs('tenant','مستأجر (کسی که خانه را اجاره می‌کند)',{name:[4,22],father:5,national:6,addr:7}),
+ wq('propAddr','خانه مورد اجاره کجاست؟','نشانی کامل خانه: شهر، خیابان، کوچه، پلاک، طبقه و واحد.',{type:'textarea',slots:[8],ph:'مثلاً: تهران، …، پلاک …، طبقه …، واحد …'}),
+ wq('area','متراژ خانه حدوداً چقدر است؟ (مترمربع)','فقط عدد بنویس؛ اگر دقیق نمی‌دانی حدودی بنویس یا ردش کن.',{req:false,type:'number',slots:[9],ph:'مثلاً: ۸۵'}),
+ wq('rooms','خانه چند اتاق خواب دارد؟','فقط عدد بنویس؛ اگر نمی‌خواهی ردش کن.',{req:false,type:'number',slots:[10],ph:'مثلاً: ۲'}),
+ wq('facilities','متعلقات خانه چیست؟','چیزهایی که همراه خانه تحویل می‌شود؛ مثل پارکینگ، انباری، کولر، پکیج. اگر چیزی نیست ردش کن.',{req:false,slots:[11],ph:'مثلاً: پارکینگ و انباری'}),
+ dateQ('start','اجاره از چه تاریخی شروع می‌شود؟','روز اول مدت اجاره.',[12]),
+ dateQ('end','اجاره تا چه تاریخی ادامه دارد؟','روز آخر مدت اجاره؛ مستأجر باید تا این روز تخلیه کند.',[13]),
+ wq('months','مدت اجاره چند ماه است؟','فقط عدد بنویس؛ معمولاً ۱۲ ماه.',{type:'number',slots:[14],ph:'مثلاً: ۱۲',min:1,max:600}),
+ wq('rent','اجاره ماهانه چقدر است؟ (به تومان)','فقط عدد بنویس.',{type:'amount',slots:[15],ph:'مثلاً: ۱۵۰۰۰۰۰۰'}),
+ wq('payDay','اجاره هر ماه حداکثر تا روز چندم پرداخت شود؟','عدد روز ماه؛ مثلاً ۵ یعنی تا پنجم هر ماه.',{type:'number',slots:[16],ph:'مثلاً: ۵',min:1,max:31}),
+ wq('deposit','مبلغ ودیعه (رهن) چقدر است؟ (به تومان)','ودیعه پولی است که نزد صاحب‌خانه می‌ماند و پایان اجاره برمی‌گردد. اگر ودیعه‌ای نیست ردش کن.',{req:false,type:'amount',slots:[17],ph:'مثلاً: ۳۰۰۰۰۰۰۰۰'}),
+ dateQ('delivery','خانه چه تاریخی تحویل مستأجر می‌شود؟','روزی که کلید تحویل داده می‌شود؛ اگر همان روز شروع اجاره است همان تاریخ را بنویس. می‌توانی ردش کنی.',[18],false),
+ wq('penalty','برای هر روز تأخیر در تخلیه، چقدر وجه التزام باشد؟ (به تومان)','وجه التزام یعنی مبلغ توافقی جریمه تأخیر. اگر نمی‌خواهی بنویسی ردش کن.',{req:false,type:'amount',slots:[19],ph:'مثلاً: ۵۰۰۰۰۰'}),
+ wq('overdue','اگر اجاره چند روز دیر شد، صاحب‌خانه حق فسخ داشته باشد؟','فسخ یعنی برهم‌زدن قرارداد. مثلاً ۱۵ روز. اگر نمی‌خواهی ردش کن.',{req:false,type:'number',slots:[20],ph:'مثلاً: ۱۵',min:1,max:365}),
+ wq('w1','نام شاهد اول چیست؟','قرارداد اجاره با امضای دو شاهد، برای تخلیه سند لازم‌الاجرا می‌شود. اگر شاهدی نداری ردش کن.',{req:false,slots:[23],ph:'نام و نام خانوادگی شاهد'}),
+ wq('w2','نام شاهد دوم چیست؟','شاهد دوم هم قرارداد را امضا می‌کند. اگر نداری ردش کن.',{req:false,slots:[24],ph:'نام و نام خانوادگی شاهد'})
+]},
+'mobaye-khodro':{intro:'مبایعه‌نامه یعنی نوشته خرید و فروش تا وقتی سند قطعی و تعویض پلاک انجام شود. قدم‌به‌قدم پرش می‌کنیم.',qs:[
+ ...personQs('seller','فروشنده خودرو',{name:[0,23],father:1,national:2,addr:3}),
+ ...personQs('buyer','خریدار خودرو',{name:[4,24],father:5,national:6,addr:7}),
+ wq('car','خودرو چیست؟','نام و تیپ خودرو؛ مثل پژو ۲۰۷ اتوماتیک.',{slots:[8],ph:'مثلاً: پژو ۲۰۷'}),
+ wq('model','مدل خودرو چه سالی است؟','سال مدل روی برگ سبز نوشته شده.',{slots:[9],ph:'مثلاً: ۱۴۰۲'}),
+ wq('color','رنگ خودرو چیست؟','رنگ ثبت‌شده در برگ سبز.',{slots:[10],ph:'مثلاً: سفید'}),
+ wq('plate','شماره پلاک چیست؟','همان‌طور که روی پلاک است بنویس.',{slots:[11],ph:'مثلاً: ۱۲ ب ۳۴۵ ایران ۶۷'}),
+ wq('engine','شماره موتور چیست؟','روی برگ سبز و بدنه موتور آمده؛ اگر الان نداری ردش کن و قبل از امضا کاملش کن.',{req:false,slots:[12],ph:'شماره موتور'}),
+ wq('chassis','شماره شاسی چیست؟','روی برگ سبز آمده؛ اگر الان نداری ردش کن و قبل از امضا کاملش کن.',{req:false,slots:[13],ph:'شماره شاسی'}),
+ wq('green','شماره سند/برگ سبز چیست؟','شماره برگ سبز خودرو؛ اگر دم دستت نیست ردش کن.',{req:false,slots:[14],ph:'شماره برگ سبز'}),
+ wq('total','قیمت کل خودرو چقدر است؟ (به تومان)','ثمن معامله یعنی همان قیمت کل؛ فقط عدد بنویس.',{type:'amount',slots:[15],ph:'مثلاً: ۸۰۰۰۰۰۰۰۰'}),
+ wq('paid','الان هم‌زمان با امضا چقدر پرداخت می‌شود؟ (به تومان)','مبلغی که خریدار همین حالا می‌دهد؛ فقط عدد بنویس.',{type:'amount',slots:[16],ph:'مثلاً: ۵۰۰۰۰۰۰۰۰'}),
+ wq('rest','مانده قیمت که هنگام سند و تعویض پلاک پرداخت می‌شود چقدر است؟ (به تومان)','قیمت کل منهای مبلغ پرداختی امروز؛ فقط عدد بنویس.',{type:'amount',slots:[17],ph:'مثلاً: ۳۰۰۰۰۰۰۰۰'}),
+ dateQ('delivery','خودرو چه تاریخی تحویل خریدار می‌شود؟','روزی که ماشین و کلید تحویل داده می‌شود.',[18]),
+ dateQ('transferDate','تاریخ تعویض پلاک و تنظیم سند قطعی چه روزی است؟','تاریخ قطعی بنویس؛ تا تعویض پلاک نشده، جریمه‌ها به نام فروشنده ثبت می‌شود.',[19]),
+ wq('transferPlace','تعویض پلاک/سند کجا انجام می‌شود؟','نام مرکز تعویض پلاک یا دفترخانه و شهرش.',{slots:[20],ph:'مثلاً: مرکز تعویض پلاک میثم، تهران'}),
+ wq('costs','هزینه‌های نقل‌وانتقال بر عهده کیست؟','هزینه تعویض پلاک و سند را چه کسی می‌دهد؟',{type:'select',slots:[21],options:['خریدار','فروشنده','طرفین به‌صورت مساوی']}),
+ wq('penalty','برای هر روز تأخیر در انجام تعهد، چقدر وجه التزام باشد؟ (به تومان)','وجه التزام یعنی مبلغ توافقی جریمه تأخیر. اگر نمی‌خواهی ردش کن.',{req:false,type:'amount',slots:[22],ph:'مثلاً: ۱۰۰۰۰۰۰'}),
+ wq('w1','نام شاهد اول چیست؟','شاهد معامله را امضا می‌کند؛ اگر نداری ردش کن.',{req:false,slots:[25],ph:'نام و نام خانوادگی شاهد'}),
+ wq('w2','نام شاهد دوم چیست؟','اگر شاهد دوم نداری ردش کن.',{req:false,slots:[26],ph:'نام و نام خانوادگی شاهد'})
+]},
+'shekvaiye-kolahbardari':{intro:'شکواییه یعنی نوشته شکایت کیفری به دادسرا. کلاهبرداری یعنی کسی با فریب و دروغ مال تو را برده باشد؛ ماجرا را دقیق و ساده تعریف می‌کنیم.',qs:[
+ ...personQs('me','شاکی (خودت؛ کسی که مالش را برده‌اند)',{name:[0,13],father:1,national:2,addr:null}),
+ wq('phone','شماره تلفن همراهت چیست؟','برای تماس دادسرا و ابلاغ لازم است؛ ۱۱ رقم و با ۰۹ شروع می‌شود.',{type:'tel',ph:'مثلاً: ۰۹۱۲۳۴۵۶۷۸۹'}),
+ ...personQs('other','مشتکی‌عنه (کسی که از او شکایت داری)',{name:[4],father:5,national:6,addr:null},{nameHelp:'نام کسی که فریبت داده؛ اگر نام کاملش را نمی‌دانی همان‌قدر که می‌دانی بنویس.'}).filter(x=>x.k!=='otherAddr'&&x.k!=='otherNational'),
+ wq('otherInfo','شماره ملی یا نشانی مشتکی‌عنه را داری؟','هر اطلاعی برای پیدا کردنش داری بنویس؛ اگر هیچ‌کدام را نداری ردش کن.',{req:false,type:'textarea',slots:[6],ph:'شماره ملی یا نشانی او'}),
+ wq('city','شکایت را در دادسرای کدام شهر ثبت می‌کنی؟','معمولاً دادسرای محل وقوع جرم یا محل اقامت خودت؛ شهر را بنویس.',{slots:[7],ph:'مثلاً: تهران'}),
+ dateQ('incident','این اتفاق چه تاریخی افتاد؟','روزی که مال/پول را به او دادی یا فریب خوردی.',[8]),
+ wq('claim','او چه ادعای دروغی کرد که اعتماد کردی؟','ساده و دقیق تعریف کن؛ مثلاً گفت ماشین را زیر قیمت می‌فروشد یا سود قطعی می‌دهد.',{type:'textarea',slots:[9],ph:'ادعای فریبنده او را بنویس…'}),
+ wq('fake','چه مدرک یا وعده فریبنده‌ای نشان داد؟','مثلاً رسید جعلی، کارت شناسایی جعلی، پیام و وعده سود. اگر چیزی نشان نداد، بنویس «وعده‌های شفاهی».',{type:'textarea',slots:[10],ph:'مدارک/وعده‌های فریبنده…'}),
+ wq('taken','چه مبلغ یا مالی از تو گرفت؟','دقیق بنویس؛ مثلاً «مبلغ ۲۰۰ میلیون تومان» یا «یک دستگاه خودروی …».',{slots:[11],ph:'مثلاً: مبلغ ۲۰۰۰۰۰۰۰۰ تومان'}),
+ wq('evidence','مدرک دیگری هم داری؟','علاوه بر رسید واریز و پیام‌ها؛ مثلاً فیلم دوربین یا نام شاهدها. اگر نداری ردش کن.',{req:false,type:'textarea',slots:[12],ph:'مدارک دیگر…'}),
+ todayQ(14)
+],combine:{3:{keys:['meAddr','phone'],sep:' ـ تلفن: '}}}
+};
+const WIZ_ORDER=['dadkhast-chek','dadkhast-mehrieh','ezhar-motalebe','ejare-maskuni','mobaye-khodro','shekvaiye-kolahbardari'];
+const wizSupported=id=>!!WIZARDS[id];
+let wizState=null;
+const wizDigits=s=>String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const wizNum=s=>wizDigits(s).replace(/[\s,٬،]/g,'').replace(/تومان/g,'');
+function wizValidate(q,val){
+ const v=String(val||'').trim();
+ if(!v)return q.req?'این سؤال لازم است؛ جوابش را بنویس تا ادامه بدهیم.':'';
+ if(q.type==='national'&&!/^\d{10}$/.test(wizDigits(v).replace(/[\s-]/g,'')))return 'شماره ملی باید دقیقاً ۱۰ رقم باشد.';
+ if(q.type==='tel'&&!/^0\d{10}$/.test(wizDigits(v).replace(/[\s-]/g,'')))return 'شماره تلفن باید ۱۱ رقم باشد و با صفر شروع شود؛ مثل ۰۹۱۲۳۴۵۶۷۸۹.';
+ if(q.type==='amount'||q.type==='number'){
+  const n=wizNum(v);
+  if(!/^\d+$/.test(n)||+n<=0)return 'فقط عددِ بزرگ‌تر از صفر بنویس.';
+  if(q.min!=null&&+n<q.min)return 'این عدد باید دست‌کم '+fa(q.min)+' باشد.';
+  if(q.max!=null&&+n>q.max)return 'این عدد باید حداکثر '+fa(q.max)+' باشد.';
+ }
+ if(q.type==='date'){
+  const m=wizDigits(v).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if(!m||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31)return 'تاریخ را این‌طور بنویس: ۱۴۰۵/۰۹/۲۵';
+ }
+ if(q.type==='select'&&q.options&&!q.options.includes(v))return 'یکی از گزینه‌ها را انتخاب کن.';
+ return '';
+}
+function wizFormat(q,val){
+ const v=String(val||'').trim();if(!v)return '';
+ if(q.type==='amount'||q.type==='number')return fa(wizNum(v).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'));
+ if(q.type==='date'){const m=wizDigits(v).match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);return m?fa(m[1]+'/'+m[2].padStart(2,'0')+'/'+m[3].padStart(2,'0')):v}
+ if(q.type==='national'||q.type==='tel')return fa(wizDigits(v).replace(/[\s-]/g,''));
+ return v;
+}
+function wizVisible(w){return w.qs.filter(q=>!q.showIf||(q.showIf.in||[]).includes(wizState.answers[q.showIf.k]))}
+function wizFilledText(){
+ const f=FORMS.find(x=>x.id===wizState.id),w=WIZARDS[wizState.id];
+ const parts=f.text.split('……'),vals={};
+ wizVisible(w).forEach(q=>{const v=wizFormat(q,wizState.answers[q.k]);if(v)q.slots.forEach(s=>vals[s]=v)});
+ if(w.combine)Object.keys(w.combine).forEach(slot=>{
+  const c=w.combine[slot],joined=c.keys.map(k=>{
+   const q=w.qs.find(x=>x.k===k);return q?wizFormat(q,wizState.answers[k]):'';
+  }).filter(Boolean).join(c.sep);
+  if(joined)vals[slot]=joined;
+ });
+ return parts.map((p,i)=>p+(i<parts.length-1?(vals[i]||'……'):'')).join('');
+}
+function wizFullText(){
+ const f=FORMS.find(x=>x.id===wizState.id);
+ return f.title+'\n'+'='.repeat(24)+'\n\n'+wizFilledText()+'\n\nنکته مهم: '+f.note+'\n⚠️ '+WIZ_DISCLAIMER+'.\n— لاوتیکا | آگاهی حقوقی با لاوتیکا';
+}
+window.startWizard=function(id){
+ if(!wizSupported(id))return;
+ if(window.closeDrawer)closeDrawer();
+ wizState={id,step:0,answers:{},done:false};
+ curView='forms';$('#hero').style.display='none';
+ renderWizard();
+};
+function renderWizard(){
+ const f=FORMS.find(x=>x.id===wizState.id),w=WIZARDS[wizState.id],qs=wizVisible(w);
+ if(wizState.done)return renderWizardResult(f);
+ const q=qs[Math.min(wizState.step,qs.length-1)],idx=qs.indexOf(q),pct=Math.round((idx+1)/qs.length*100);
+ const val=esc(wizState.answers[q.k]||'');
+ let field='';
+ if(q.type==='textarea')field=`<textarea id="wizInput" rows="4" placeholder="${esc(q.ph||'')}" aria-label="${esc(q.q)}">${val}</textarea>`;
+ else if(q.type==='select')field=`<select id="wizInput" aria-label="${esc(q.q)}"><option value="">انتخاب کن…</option>${q.options.map(o=>`<option value="${esc(o)}"${wizState.answers[q.k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ else{
+  const mode=q.type==='tel'?'tel':(q.type==='amount'||q.type==='number'||q.type==='national'||q.type==='date')?'numeric':'text';
+  field=`<input id="wizInput" type="text" inputmode="${mode}" autocomplete="off" placeholder="${esc(q.ph||'')}" value="${val}" aria-label="${esc(q.q)}">`;
+ }
+ $('#view').innerHTML=`<section class="forms-sec wizard-sec">
+ <div class="wizard-card">
+  <span class="badge">فرم‌ساز هدایت‌شده لاوتیکا</span>
+  <h2>${f.title}</h2>
+  ${idx===0?`<p class="wizard-intro">${w.intro}</p>`:''}
+  <div class="wizard-progress" aria-label="پیشرفت"><div class="wizard-bar"><span style="width:${pct}%"></span></div>
+  <small>سؤال ${fa(idx+1)} از ${fa(qs.length)}${q.req?'':' · این سؤال اختیاری است'}</small></div>
+  <form onsubmit="return wizNext(event)">
+   <label class="wizard-q" for="wizInput">${q.q}</label>
+   <p class="wizard-help">${q.help}</p>
+   ${field}
+   <p class="wizard-error" id="wizError" role="alert" hidden></p>
+   <div class="wizard-nav">
+    <button type="button" class="btn small ghost" onclick="wizBack()">${idx===0?'بازگشت به نمونه‌فرم‌ها':'قبلی'}</button>
+    ${q.req?'':'<button type="button" class="btn small ghost" onclick="wizSkip()">رد کن</button>'}
+    <button type="submit" class="btn small">${idx===qs.length-1?'ساختن متن نهایی':'بعدی'}</button>
+   </div>
+  </form>
+  <p class="hint">⚠️ ${WIZ_DISCLAIMER}.</p>
+ </div></section>`;
+ window.scrollTo({top:0,behavior:'instant'});
+ setTimeout(()=>{const el=document.getElementById('wizInput');if(el&&q.type!=='select')el.focus({preventScroll:true})},60);
+}
+function wizSave(){
+ const el=document.getElementById('wizInput');if(!el)return null;
+ const qs=wizVisible(WIZARDS[wizState.id]),q=qs[Math.min(wizState.step,qs.length-1)];
+ wizState.answers[q.k]=el.value;return q;
+}
+window.wizNext=function(e){
+ if(e)e.preventDefault();
+ const q=wizSave();if(!q)return false;
+ const err=wizValidate(q,wizState.answers[q.k]);
+ if(err){
+  const box=document.getElementById('wizError'),el=document.getElementById('wizInput');
+  if(box){box.textContent=err;box.hidden=false}
+  if(el){el.setAttribute('aria-invalid','true');el.focus()}
+  return false;
+ }
+ const qs=wizVisible(WIZARDS[wizState.id]),idx=qs.indexOf(q);
+ if(idx>=qs.length-1){wizState.done=true;renderWizard()}
+ else{wizState.step=idx+1;renderWizard()}
+ return false;
+};
+window.wizSkip=function(){
+ const q=wizSave();if(!q)return;
+ wizState.answers[q.k]='';
+ const qs=wizVisible(WIZARDS[wizState.id]),idx=qs.indexOf(q);
+ if(idx>=qs.length-1){wizState.done=true;renderWizard()}
+ else{wizState.step=idx+1;renderWizard()}
+};
+window.wizBack=function(){
+ wizSave();
+ if(wizState.step<=0){viewForms();window.scrollTo({top:0,behavior:'instant'});return}
+ wizState.step--;renderWizard();
+};
+window.wizEdit=function(){wizState.done=false;wizState.step=wizVisible(WIZARDS[wizState.id]).length-1;renderWizard()};
+window.wizRestart=function(){startWizard(wizState.id)};
+function renderWizardResult(f){
+ $('#view').innerHTML=`<section class="forms-sec wizard-sec">
+ <div class="wizard-card">
+  <span class="badge">فرم‌ساز هدایت‌شده لاوتیکا</span>
+  <h2>${f.title} آماده شد</h2>
+  <p class="wizard-intro">پاسخ‌هایت در متن نمونه نشست. جای خالی‌های «……» یعنی سؤال اختیاری را رد کرده‌ای؛ قبل از امضا/ثبت کاملشان کن.</p>
+  <div class="law-box" style="margin:14px 0"><b>نکته مهم:</b> ${f.note}</div>
+  <div class="dbody form-body">${esc(wizFilledText())}</div>
+  <p class="hint">⚠️ ${WIZ_DISCLAIMER}.</p>
+  <div class="form-actions">
+   <button class="btn small" onclick="copyWizard(this)">کپی متن</button>
+   <button class="btn small ghost" onclick="downloadWizard()">دانلود فایل متنی</button>
+   <button class="btn small ghost" onclick="printWizard()">چاپ / PDF</button>
+  </div>
+  <div class="wizard-nav">
+   <button type="button" class="btn small ghost" onclick="wizEdit()">ویرایش پاسخ‌ها</button>
+   <button type="button" class="btn small ghost" onclick="wizRestart()">از اول</button>
+   <button type="button" class="btn small ghost" onclick="viewForms()">بازگشت به نمونه‌فرم‌ها</button>
+  </div>
+ </div></section>`;
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function wizCopyText(text,btn){
+ const done=()=>{if(btn){const t=btn.textContent;btn.textContent='کپی شد ✓';setTimeout(()=>btn.textContent=t,1800)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallback())}
+ else fallback();
+ function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert('کپی خودکار نشد؛ متن را دستی انتخاب و کپی کن.')}ta.remove()}
+}
+window.copyWizard=function(btn){wizCopyText(wizFullText(),btn)};
+window.downloadWizard=function(){
+ const blob=new Blob(['\ufeff'+wizFullText()],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lawtica-'+wizState.id+'-filled.txt';
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400);
+};
+window.printWizard=function(){
+ const f=FORMS.find(x=>x.id===wizState.id);
+ const w=window.open('','_blank');
+ if(!w){alert('پنجره چاپ باز نشد؛ دانلود فایل متنی را بزن و از آن چاپ بگیر.');return}
+ w.document.write('<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>'+esc(f.title)+' | لاوتیکا</title><style>body{font-family:Tahoma,sans-serif;line-height:2.1;padding:32px;color:#111}h1{font-size:20px;text-align:center}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}.note{border:1px solid #999;padding:12px;border-radius:8px;margin-top:20px;font-size:13px}</style></head><body><h1>'+esc(f.title)+'</h1><pre>'+esc(wizFilledText())+'</pre><div class="note"><b>نکته مهم:</b> '+esc(f.note)+'<br>⚠️ '+WIZ_DISCLAIMER+'.<br>لاوتیکا | آگاهی حقوقی با لاوتیکا</div><script>window.onload=function(){window.print()}<\\/script></body></html>');
+ w.document.close();
+};
 function drawForms(){
  const list=FORMS.filter(f=>(formCat==='all'||f.cat===formCat)&&(!formQ||norm(f.title+' '+f.kw+' '+f.use+' '+catName(f.cat)).includes(norm(formQ))));
  const g=document.getElementById('formsGrid');if(!g)return;
- g.innerHTML=list.length?list.map(f=>`<article class="card home-card form-card" onclick="openForm('${f.id}')">${catIcon(f.cat)}<span class="tag">${catName(f.cat)}</span><h3>${f.title}</h3><p>${f.use}</p><span class="more">مشاهده و دانلود رایگان ←</span></article>`).join('')
+ g.innerHTML=list.length?list.map(f=>`<article class="card home-card form-card" onclick="openForm('${f.id}')">${catIcon(f.cat)}<span class="tag">${catName(f.cat)}</span><h3>${f.title}</h3><p>${f.use}</p><span class="more">مشاهده و دانلود رایگان ←</span>${wizSupported(f.id)?`<button type="button" class="btn small guided-btn" onclick="event.stopPropagation();startWizard('${f.id}')"><svg aria-hidden="true"><use href="#i-help"/></svg>با راهنما پرش کن</button>`:''}</article>`).join('')
  :'<div class="fallback">نمونه‌ای با این جستجو پیدا نشد؛ کلمه دیگری امتحان کن یا دسته «همه» را انتخاب کن.</div>';
  document.querySelectorAll('#formsChips .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===formCat));
 }
@@ -564,6 +833,12 @@ window.viewForms=function(){
  $('#view').innerHTML=`<section class="forms-sec"><div class="sec-head"><span class="menu-ic c-gold form-ic"><svg aria-hidden="true"><use href="#i-forms"/></svg></span>
  <h2>همه نمونه‌فرم‌ها و قراردادها</h2>
  <p>${fa(FORMS.length)} نمونه‌فرم، دادخواست و قرارداد آماده؛ دانلود متنی و چاپ رایگان. جای خالی‌ها را پر کن و قبل از امضا با وکیل بررسی کن.</p></div>
+ <div class="wizard-hero">
+  <span class="menu-ic c-violet form-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span>
+  <div class="wizard-hero-tx"><h3>فرم‌ساز هدایت‌شده</h3>
+  <p>نمی‌دانی جای خالی‌ها را چطور پر کنی؟ سؤال‌ها را یکی‌یکی و به زبان ساده جواب بده؛ متن آماده کپی، دانلود و چاپ تحویل بگیر.</p></div>
+  <div class="wizard-hero-btns">${WIZ_ORDER.map(id=>{const f=FORMS.find(x=>x.id===id);return f?`<button type="button" class="btn small ghost" onclick="startWizard('${id}')">${f.title}</button>`:''}).join('')}</div>
+ </div>
  <form class="pform form-search" onsubmit="return false"><input id="formQ" type="search" placeholder="جستجو در نمونه‌فرم‌های لاوتیکا… مثلاً چک، اجاره، مهریه" value="${esc(formQ)}" oninput="formQ=this.value;drawForms()" aria-label="جستجو در نمونه‌فرم‌ها"></form>
  <div class="filters" id="formsChips">${chips.map(c=>`<button class="chip" data-cat="${c.id}" onclick="setFormCat('${c.id}')">${c.name} <b class="chip-n">${fa(c.n)}</b></button>`).join('')}</div>
  <div class="grid" id="formsGrid"></div>
@@ -578,7 +853,8 @@ window.openForm=function(id){
  <div class="dbody form-body">${esc(f.text)}</div>
  <p class="hint">⚠️ ${WARN}</p>
  <div class="form-actions">
-  <button class="btn small" onclick="copyForm('${f.id}',this)">کپی متن</button>
+  ${wizSupported(f.id)?`<button class="btn small" onclick="startWizard('${f.id}')"><svg aria-hidden="true"><use href="#i-help"/></svg>با راهنما پرش کن</button>`:''}
+  <button class="btn small${wizSupported(f.id)?' ghost':''}" onclick="copyForm('${f.id}',this)">کپی متن</button>
   <button class="btn small ghost" onclick="downloadForm('${f.id}')">دانلود فایل متنی</button>
   <button class="btn small ghost" onclick="printForm('${f.id}')">چاپ / PDF</button>
  </div>`;

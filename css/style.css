@@ -941,3 +941,52 @@ html[data-theme="light"] .help-block,html[data-theme="light"] .help-card{color:#
 html[data-theme="light"] .chip-n{background:rgba(180,130,0,.12);color:#8a6200;border-color:rgba(180,130,0,.4)}
 html[data-theme="light"] .form-body{color:#16233A}
 @media(max-width:650px){.form-actions .btn{min-width:100%}}
+
+/* ---------- فرم‌ساز هدایت‌شده لاوتیکا ---------- */
+.wizard-hero{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:6px 0 22px;padding:22px;border-radius:22px;
+ background:linear-gradient(150deg,rgba(120,92,228,.28),rgba(255,255,255,.06) 55%,rgba(245,197,66,.14));
+ border:1px solid rgba(155,133,255,.5);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);
+ -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);text-align:right}
+.wizard-hero-tx{flex:1 1 260px;min-width:0}
+.wizard-hero-tx h3{margin:0 0 6px;font-size:1.35rem}
+.wizard-hero-tx p{margin:0;line-height:2;color:var(--muted,#aeb8cc)}
+.wizard-hero-btns{display:flex;flex-wrap:wrap;gap:9px;flex:1 1 100%}
+.wizard-hero-btns .btn{min-height:46px;justify-content:center}
+.form-card .guided-btn{display:flex;width:100%;justify-content:center;min-height:46px;margin-top:14px}
+.guided-btn svg,.form-actions .btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wizard-sec{max-width:760px;margin:0 auto}
+.wizard-card{padding:28px 24px;border-radius:24px;text-align:right;
+ background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+ border:1px solid rgba(255,255,255,.24);box-shadow:0 22px 54px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3);
+ -webkit-backdrop-filter:blur(20px) saturate(165%);backdrop-filter:blur(20px) saturate(165%)}
+.wizard-card h2{margin:12px 0 8px}
+.wizard-intro{line-height:2.1;color:var(--muted,#aeb8cc);margin:0 0 14px}
+.wizard-progress{margin:18px 0 22px}
+.wizard-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.wizard-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f5c542,#785CE4);transition:width .35s ease}
+.wizard-progress small{display:block;margin-top:8px;color:var(--muted,#aeb8cc);font-weight:700}
+.wizard-q{display:block;font-size:1.28rem;font-weight:900;line-height:1.9;margin-bottom:6px}
+.wizard-help{line-height:2;color:var(--muted,#aeb8cc);margin:0 0 16px}
+.wizard-card input,.wizard-card select,.wizard-card textarea{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;
+ min-height:56px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.28);
+ background:rgba(13,22,34,.55);color:#EDEDED;line-height:1.9}
+.wizard-card textarea{resize:vertical}
+.wizard-card input:focus,.wizard-card select:focus,.wizard-card textarea:focus{outline:none;border-color:#9b85ff;box-shadow:0 0 0 4px rgba(120,92,228,.3)}
+.wizard-card [aria-invalid="true"]{border-color:#ff7a90!important;box-shadow:0 0 0 4px rgba(255,90,120,.22)}
+.wizard-error{margin:12px 0 0;padding:12px 16px;border-radius:12px;line-height:1.9;font-weight:700;
+ background:rgba(255,90,120,.14);border:1px solid rgba(255,122,144,.6);color:#ffb3c0}
+.wizard-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.wizard-nav .btn{flex:1;justify-content:center;min-height:52px;min-width:130px}
+html[data-theme="light"] .wizard-hero{background:linear-gradient(150deg,rgba(120,92,228,.18),rgba(255,255,255,.75) 55%,rgba(245,197,66,.2));border-color:rgba(90,70,180,.4);color:#16233A}
+html[data-theme="light"] .wizard-hero-tx p,html[data-theme="light"] .wizard-intro,
+html[data-theme="light"] .wizard-help,html[data-theme="light"] .wizard-progress small{color:#4A5A75}
+html[data-theme="light"] .wizard-card{background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(238,241,251,.65));border-color:rgba(90,70,180,.32);color:#16233A;box-shadow:0 18px 44px rgba(90,60,200,.18)}
+html[data-theme="light"] .wizard-card input,html[data-theme="light"] .wizard-card select,html[data-theme="light"] .wizard-card textarea{background:#fff;color:#16233A;border-color:rgba(90,70,180,.4)}
+html[data-theme="light"] .wizard-bar{background:rgba(90,70,180,.14);border-color:rgba(90,70,180,.25)}
+html[data-theme="light"] .wizard-error{background:#ffe9ee;color:#8a1030;border-color:rgba(200,30,70,.45)}
+@media(max-width:650px){
+ .wizard-card{padding:22px 16px;border-radius:20px}
+ .wizard-nav .btn{min-width:100%}
+ .wizard-hero-btns .btn{flex:1 1 100%}
+ .wizard-q{font-size:1.16rem}
+}
