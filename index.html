@@ -886,6 +886,14 @@ const APP_VERSION='1.4',APP_CODE=5;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
 if(/LawticaApp/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
 if(/LawticaApp/.test(navigator.userAgent)){const m=document.getElementById('menuApp');if(m)m.style.display='none'}
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+ document.querySelectorAll('.app-banner .app-btn').forEach(b=>b.textContent='اشتراک‌گذاری');
+ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href$="lawtica.apk"]');if(!a)return;ev.preventDefault();ev.stopImmediatePropagation();
+  var url='https://lawtica.github.io/lawtica/download/lawtica.apk';
+  if(navigator.share){navigator.share({title:'بازی دادگاه لاوتیکا',text:'🎮 بازی دادگاه لاوتیکا فقط در اپ اندروید لاوتیکاست؛ دانلود کن و بازی کن:',url:url}).catch(function(){})}
+  else alert('بازی دادگاه لاوتیکا فعلاً فقط در اپ اندروید است؛ روی آیفون نصب نمی‌شود. لینک دانلود را برای دوست اندرویدی‌ات بفرست:\n'+url);
+ },true);
+}
 if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
 document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
 async function checkAppUpdate(e){e.preventDefault();document.querySelector('.nav-links').classList.remove('open');
