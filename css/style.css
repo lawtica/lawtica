@@ -887,3 +887,19 @@ html[data-theme="light"] .lx-ic{background:linear-gradient(145deg,rgba(245,197,6
  html[data-theme="light"] body.menu-open header::before{background:#f4f0ff;
   box-shadow:0 14px 34px rgba(90,60,200,.18)}
 }
+
+/* «مشکل حقوقی داری؟» — everyday problems for ordinary people */
+.help-banner{background:linear-gradient(135deg,#0e7c86,#785CE4 65%,#3b2a8f);border:1px solid rgba(160,240,255,.6);box-shadow:0 20px 50px rgba(14,124,134,.45);padding:20px}
+.help-ic{width:56px;height:56px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+.help-ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.help-card{cursor:pointer;text-align:right}
+.help-detail .sec-head .help-ic{margin-bottom:6px}
+.help-block{text-align:right;margin:16px 0}
+.help-block h3{margin-top:0}
+.help-block p{line-height:2.1}
+.help-docs{line-height:2.2;padding-inline-start:20px}
+.help-deadline{border:1px solid rgba(245,197,66,.65)}
+.help-links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.help-warn{background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.55);border-radius:16px;padding:16px 18px;line-height:2;margin:22px 0;text-align:right}
+html[data-theme="light"] .help-warn{background:#fff7dd;color:#5c4a00}
+html[data-theme="light"] .help-block,html[data-theme="light"] .help-card{color:#1c2440}
