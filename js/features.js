@@ -297,13 +297,16 @@ window.calcNimOshr=function(){const a=num($('#ne-amount').value),st=$('#ne-state
  <div class="note">${why}. مبلغ پرداختی بدهکار با احتساب نیم‌عشر: ${money(a+fee)}</div>`)};
 window.calcCourtFee=function(){const a=num($('#hd-amount').value),st=$('#hd-stage').value;
  if(a<=0){$('#hd-out').innerHTML=resultBox('مبلغ خواسته را درست وارد کن.');return}
- let fee,why;
- if(st==='badvi'){const cap=20000000;fee=Math.min(a,cap)*0.025+Math.max(0,a-cap)*0.035;
-  why='بدوی پلکانی: تا ۲۰ میلیون تومان ۲٫۵٪ و مازاد ۳٫۵٪ (تعرفه ۱۴۰۵)'}
- else if(st==='tajdid'){fee=a*0.045;why='تجدیدنظر/واخواهی: ۴٫۵٪ مبلغ مورد اعتراض (تعرفه ۱۴۰۵)'}
- else{fee=a*0.055;why='فرجام/اعاده دادرسی/اعتراض ثالث: ۵٫۵٪ مبلغ مورد اعتراض (تعرفه ۱۴۰۵)'}
+ let fee,rows;
+ if(st==='badvi'){const cap=20000000,lo=Math.min(a,cap),hi=Math.max(0,a-cap);
+  fee=lo*0.025+hi*0.035;
+  rows=[['۲٫۵٪ × '+money(lo)+' (تا سقف ۲۰ میلیون تومان)',money(lo*0.025)]];
+  if(hi>0)rows.push(['۳٫۵٪ × '+money(hi)+' (مازاد بر ۲۰ میلیون تومان)',money(hi*0.035)])}
+ else if(st==='tajdid'){fee=a*0.045;rows=[['۴٫۵٪ × مبلغ مورد اعتراض '+money(a),money(fee)]]}
+ else{fee=a*0.055;rows=[['۵٫۵٪ × مبلغ مورد اعتراض '+money(a),money(fee)]]}
  $('#hd-out').innerHTML=resultBox(`هزینه دادرسی:<br><span class="big">${money(fee)}</span>
- <div class="note">${why}. مبلغ نهایی هنگام ثبت دادخواست اعلام می‌شود.</div>`)};
+ <div class="how"><b>چطور حساب شد؟</b><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+ <div class="note">تعرفه خدمات قضایی ۱۴۰۵ (جدول شماره ۱۶ قانون بودجه ۱۴۰۵)؛ دستمزد دفتر خدمات قضایی جداست و در ماشین‌حساب «تعرفه دفتر خدمات قضایی» همین صفحه آمده است. مبلغ نهایی هنگام ثبت دادخواست اعلام می‌شود.</div>`)};
 
 /* ---------- اتصال به صفحه ---------- */
 const origTools=window.viewTools;
