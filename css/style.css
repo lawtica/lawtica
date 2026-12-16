@@ -661,3 +661,9 @@ html[data-theme="light"] .app-banner{color:#241d4d}
 }
 html[data-theme="light"] .nav-links{background:linear-gradient(165deg,#efeaff,#ffffff)!important}
 html[data-theme="light"] .nav-links a{color:#241d4d}
+
+/* Full-screen menu like reference */
+@media(max-width:820px){
+ .nav-links{width:100vw!important;inset:0!important;padding:96px 28px 40px;gap:10px}
+ .nav-links a{font-size:20px;padding:16px 18px}
+}
