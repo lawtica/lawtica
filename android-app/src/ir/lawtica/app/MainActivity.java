@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
-        s.setUserAgentString(s.getUserAgentString() + " LawticaApp/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " LawticaApp/1.1");
 
         web.setWebViewClient(new WebViewClient() {
             @Override

@@ -45,6 +45,7 @@
     <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
     <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
     <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
+    <a href="#" onclick="checkAppUpdate(event)">🔄 بروزرسانی اپ <small id="appVerLabel"></small></a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز" onclick="toggleTheme()">🌙</button>
   <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener">✈️ تلگرام</a>
@@ -823,6 +824,16 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
  sp.className='ripple';sp.style.width=sp.style.height=d+'px';
  sp.style.left=(e.clientX-r.left-d/2)+'px';sp.style.top=(e.clientY-r.top-d/2)+'px';
  c.appendChild(sp);setTimeout(()=>sp.remove(),650)});
+</script>
+
+<script>
+const APP_VERSION='1.1',APP_CODE=2;
+document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
+async function checkAppUpdate(e){e.preventDefault();document.querySelector('.nav-links').classList.remove('open');
+ try{const r=await fetch('https://lawtica.github.io/lawtica/version.json?t='+Date.now());const v=await r.json();
+  if(v.versionCode>APP_CODE){if(confirm('نسخه جدید اپ لاوتیکا ('+v.versionName+') آماده است. دانلود شود؟\n'+(v.notes||'')))location.href=v.apkUrl;}
+  else alert('اپ شما به‌روز است ✅ نسخه فعلی: '+APP_VERSION);}
+ catch(err){alert('بررسی بروزرسانی نشد؛ اینترنت را چک کن و دوباره بزن.');}}
 </script>
 </body>
 </html>
