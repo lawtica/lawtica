@@ -21,6 +21,24 @@ if [ -n "$SITE" ]; then
   rm -rf assets/www && mkdir -p assets/www
   cp -r "$SITE/index.html" "$SITE/css" "$SITE/js" "$SITE/assets" assets/www/
 fi
+# Inject the app-only game (never on the website)
+if [ -f game/game.js ]; then
+  cp game/game.js assets/www/js/game.js
+  python3 - <<'PYEOF'
+import re
+p='assets/www/index.html';s=open(p).read()
+s=s.replace('<a href="#/characters" data-v="characters" onclick="show(\'characters\')">شخصیت‌ها</a>',
+ '<a href="#/characters" data-v="characters" onclick="show(\'characters\')">شخصیت‌ها</a>\n    <a href="#/game" data-v="game" onclick="show(\'game\')">🎮 بازی دادگاه لاوتیکا</a>')
+s=s.replace('<a href="#/articles" onclick="show(\'articles\')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-news"/></svg></span></span>مقاله</a>',
+ '<a href="#/game" onclick="show(\'game\')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span></span>بازی</a>')
+s=s.replace("onclick=\"location.href='download/lawtica.apk'\"", "onclick=\"show('game')\"")
+s=s.replace('فقط در اپ اندروید','همین حالا داخل اپ بازی کن')
+banner='<a href="#/game" onclick="show(\'game\')" style="display:flex;align-items:center;gap:14px;margin:22px auto 4px;max-width:680px;padding:20px;border-radius:26px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#f5c542,#785CE4 60%,#3b2a8f);box-shadow:0 20px 50px rgba(120,92,228,.55);border:1px solid rgba(255,230,160,.7)"><span class="lx-ic" style="width:58px;height:58px"><svg aria-hidden="true" style="width:32px;height:32px"><use href="#i-game"/></svg></span><span style="flex:1;text-align:right;display:flex;flex-direction:column;gap:3px"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا</b><small style="opacity:.92">پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت؛ همین حالا بازی کن!</small></span><span style="background:#101C2C;color:#f5c542;font-weight:900;padding:11px 18px;border-radius:16px;white-space:nowrap">شروع بازی</span></a>'
+s=s.replace('<div class="ticker"', banner+'<div class="ticker"',1)
+s=s.replace('</body>','<script src="js/game.js"></script>\n</body>')
+open(p,'w').write(s)
+PYEOF
+fi
 
 mkdir -p build/classes build/dex signing
 "$BT/aapt2" compile --dir res -o build/res.zip

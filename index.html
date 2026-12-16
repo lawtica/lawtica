@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216l">
+<link rel="stylesheet" href="css/style.css?v=20261216m">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -42,6 +42,30 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c542"/><stop offset=".55" stop-color="#c9b8ff"/><stop offset="1" stop-color="#785CE4"/></linearGradient>
+</defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7M9 12h5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/><circle cx="12" cy="4" r="1"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.7.8 2.8 2.5 2.8 5.1"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a5 5 0 0 1 5 5c0 2-1.6 3.5-3.4 3.5-1 0-1.9-.4-2.6-1.1L15.6 14H8.4L7 15.4C6.3 16.1 5.4 16.5 4.4 16.5 2.6 16.5 1 15 1 13a5 5 0 0 1 5-5z" transform="translate(0 .5) scale(.96)"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V21h12V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 13h6M7.5 17h4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h3a1 1 0 0 1 1 1v11M3 21h18"/><path d="M8.5 7h.01M11.5 7h.01M8.5 11h.01M11.5 11h.01M8.5 15h.01M11.5 15h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5v6c0 4.8-3 8-7 9.5C8 19.5 5 16.3 5 11.5v-6z"/><path d="M9 11.5l2 2 4-4.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2M3 13h18"/></symbol>
+<symbol id="i-gavel" viewBox="0 0 24 24"><path d="M13 4l7 7M10.5 2.5l7 7M8 7l7 7M5.5 9.5l7 7"/><path d="M11 13l-7.5 7.5a1.8 1.8 0 0 0 2.5 2.5L13.5 15.5"/><path d="M3 21h9"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14.5h4"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9"/><path d="M3 12l9-7 9 7z"/><circle cx="12" cy="9" r="1"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4h11a2 2 0 0 1 2 2v2H10"/><path d="M8 4a3 3 0 1 0 0 6h11v7a3 3 0 1 1-3-3H8"/><path d="M12 11h5"/></symbol>
+</svg>
+
 <div class="stars"></div>
 <header><div class="container nav">
   <a class="brand" href="#/" onclick="show('home')"><img src="assets/logo.jpg" alt="لوگوی لاوتیکا"><span>لاوتیکا<small>LAWTICA</small></span></a>
@@ -63,7 +87,7 @@
 <main><div class="container">
   <section class="hero" id="hero">
     <img class="logo-big" src="assets/logo-rounded.png?v=3" alt="لاوتیکا" style="border-radius:34px;box-shadow:none">
-    <div><span class="eyebrow">⚖️ آگاهی حقوقی با لاوتیکا</span></div>
+    <div><span class="eyebrow"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span> آگاهی حقوقی با لاوتیکا</span></div>
     <h1>مسئله حقوقی داری؟<br><span class="grad">اول یاد بگیر، بعد اقدام کن</span></h1>
     <p class="lead">مقاله‌های ساده، مرجع آرای وحدت رویه و دیوان، نظریات مشورتی، نشست‌های قضایی، قوانین و اخبار حقوقی؛ همه داخل همین یک صفحه.</p>
     <form class="pform" id="heroForm"><div class="prow">
@@ -76,12 +100,12 @@
       <button onclick="quickQ('ابطال مصوبه')">ابطال مصوبه</button><button onclick="quickQ('تخلیه مستأجر')">تخلیه مستأجر</button>
       <button onclick="quickQ('وحدت رویه')">وحدت رویه</button></div>
     <a class="app-banner" href="download/lawtica.apk" download>
-      <span class="app-ic">📱</span>
+      <span class="app-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span></span>
       <span class="app-tx"><b id="appVer">اپ اندروید لاوتیکا رسید!</b><small>مرجع حقوقی، مقاله و ابزارها همیشه توی جیبت؛ حتی آفلاین</small></span>
       <span class="app-btn">دانلود اپ</span>
     </a>
     <a class="app-banner" href="download/lawtica.apk" download style="background:linear-gradient(135deg,#f5c542,#785CE4 60%,#3b2a8f);border:1px solid rgba(255,230,160,.75);box-shadow:0 20px 50px rgba(120,92,228,.55);padding:20px">
-      <span class="app-ic" style="font-size:44px">🎮</span>
+      <span class="app-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span></span>
       <span class="app-tx"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا فقط در اپ!</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت؛ اپ را دانلود کن و همین حالا بازی کن</small></span>
       <span class="app-btn" style="background:#101C2C;color:#f5c542">دانلود و بازی</span>
     </a>
@@ -96,11 +120,11 @@
   <div id="view"></div>
 </div></main>
 <nav class="dock" aria-label="دسترسی سریع">
- <a href="#/" onclick="show('home')"><span>🏠</span>خانه</a>
- <a href="#/portal" onclick="show('portal')"><span>⚖️</span>مرجع</a>
- <a href="#/quiz" onclick="show('quiz')"><span>🎯</span>کوییز</a>
- <a href="#/tools" onclick="show('tools')"><span>🧮</span>ابزار</a>
- <a href="#/articles" onclick="show('articles')"><span>📰</span>مقاله</a>
+ <a href="#/" onclick="show('home')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-home"/></svg></span></span>خانه</a>
+ <a href="#/portal" onclick="show('portal')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span></span>مرجع</a>
+ <a href="#/quiz" onclick="show('quiz')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span></span>کوییز</a>
+ <a href="#/tools" onclick="show('tools')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span></span>ابزار</a>
+ <a href="#/articles" onclick="show('articles')"><span class="dock-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-news"/></svg></span></span>مقاله</a>
 </nav>
 
 
@@ -148,17 +172,25 @@ function articleCard(a){return `<article class="card"><span class="tag">${catNam
  <h3><a href="javascript:void(0)" onclick="openArticle('${a.id}')">${a.title}</a></h3><p>${a.excerpt}</p>
  <div class="meta"><span>📅 ${a.date}</span><span>⏱ ${a.read}</span>
  <a class="more" href="javascript:void(0)" onclick="openArticle('${a.id}')">خواندن ←</a></div></article>`}
+
+const CAT_ICONS={family:'heart',cheque:'receipt',property:'building',criminal:'shield',contract:'file',work:'brief'};
+const SEC_ICONS={vahdat:'scale',mashverati:'chat',neshast:'users',dadgah:'gavel',qavanin:'scroll',divan:'landmark',akhbar:'news'};
+function lxIcon(n){return `<span class="lx-ic"><svg aria-hidden="true"><use href="#i-${n}"/></svg></span>`}
+function catIcon(id){return lxIcon(CAT_ICONS[id]||'book')}
+function secIcon(k){return lxIcon(SEC_ICONS[k]||'scale')}
 async function viewHome(){
  $('#view').innerHTML=`
  <section><div class="sec-head"><h2>بخش‌های لاوتیکا</h2></div>
  <div class="grid">
-  <article class="card"><div style="font-size:30px">📚</div><h3><a href="#/articles" onclick="show('articles')">مقاله‌ها</a></h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
-  <article class="card"><div style="font-size:30px">⚖️</div><h3><a href="#/portal" onclick="show('portal')">مرجع حقوقی</a></h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
-  <article class="card"><div style="font-size:30px">🎯</div><h3><a href="#/quiz" onclick="show('quiz')">کوییز حقوقی</a></h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
-  <article class="card"><div style="font-size:30px">🧰</div><h3><a href="#/tools" onclick="show('tools')">ابزار و چک‌لیست</a></h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
+  <article class="card home-card" onclick="show('articles')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>مقاله‌ها</h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
+  <article class="card home-card" onclick="show('portal')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><h3>مرجع حقوقی</h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
+  <article class="card home-card" onclick="show('quiz')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>کوییز حقوقی</h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
+  <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
+  <article class="card home-card" onclick="show('characters')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>شخصیت‌های لاوتیکا</h3><p>عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی</p></article>
+  <article class="card home-card" onclick="location.href='download/lawtica.apk'"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span><h3>بازی دادگاه لاوتیکا</h3><p>پرونده و نقش شانسی و چند پایان متفاوت؛ فقط در اپ اندروید</p></article>
  </div></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
- ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');filterArticles('${c.id}')"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
+ ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');filterArticles('${c.id}')"><div class="icon">${catIcon(c.id)}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
  </div></section>
  <section><div class="sec-head"><h2>تازه‌ترین مقاله‌ها</h2>
  <a class="more" href="#/articles" onclick="show('articles')">همه مقاله‌ها ←</a></div>
@@ -195,7 +227,7 @@ async function loadPortalHome(){
     items[ti%items.length].classList.remove('on');ti++;items[ti%items.length].classList.add('on')},3600)}
   const pc=$('#portal-cards');if(pc)pc.innerHTML='<div class="grid">'+SECS.map(s=>
    `<article class="card seccard" onclick="show('portal');goSection('${s.key}')">
-    <div class="ic">${s.icon}</div><div class="cnt">${fa(s.count.toLocaleString('en-US'))}</div>
+    <div class="ic">${secIcon(s.key)}</div><div class="cnt">${fa(s.count.toLocaleString('en-US'))}</div>
     <h3>${s.name}</h3><p>${esc(s.desc)}</p>
     <span class="more">ورود به بخش ←</span></article>`).join('')+'</div>'+
    (latest.length?'<h3 style="margin:34px 0 16px">🆕 تازه‌ترین اسناد مرجع</h3><div class="latest">'+
