@@ -1224,3 +1224,30 @@ html[data-theme="light"] .pl-day.today{border-color:#d9a400}
 .calc .how table td:last-child{white-space:nowrap;font-weight:700}
 .calc .note a{color:var(--purple2);font-weight:700}
 @media(max-width:640px){.calc .how table td{font-size:.9rem}}
+
+/* ---------- Batch1 visual upgrade: forms + help (Lawtica glass, navy/purple) ---------- */
+.help-card,.form-card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s,border-color .35s}
+.help-card::before,.form-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;
+ background:linear-gradient(90deg,#785CE4,#f5c542,#0e7c86);opacity:.85}
+.help-card::after,.form-card::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+ top:-90px;left:-70px;background:radial-gradient(circle,rgba(120,92,228,.38),transparent 68%);pointer-events:none}
+@media(hover:hover){.help-card:hover,.form-card:hover{transform:translateY(-6px);
+ border-color:rgba(155,133,255,.75);box-shadow:0 24px 54px rgba(16,28,44,.5),0 0 0 1px rgba(245,197,66,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.help-card:hover .help-ic,.form-card:hover .form-ic{transform:translateY(-3px) scale(1.06) rotate(-3deg)}}
+.help-card .help-ic,.form-card .form-ic{transition:transform .35s;box-shadow:0 12px 26px rgba(16,28,44,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.help-card:active,.form-card:active{transform:scale(.985)}
+.help-card:focus-visible,.form-card:focus-visible{outline:3px solid #f5c542;outline-offset:3px}
+.help-search{margin:4px 0 18px}
+.help-search input{font-size:16px;min-height:52px;width:100%;box-sizing:border-box}
+#formsChips{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#formsChips::-webkit-scrollbar{display:none}
+#formsChips .chip{min-height:44px;transition:transform .25s,background .25s}
+#formsChips .chip:active{transform:scale(.96)}
+.help-block{border-inline-start:4px solid rgba(120,92,228,.65)}
+.help-deadline{border-inline-start:4px solid #f5c542}
+html[data-theme="light"] .help-card,html[data-theme="light"] .form-card{box-shadow:0 14px 34px rgba(90,60,200,.14)}
+html[data-theme="light"] .help-card::after,html[data-theme="light"] .form-card::after{background:radial-gradient(circle,rgba(120,92,228,.2),transparent 68%)}
+@media(max-width:650px){#formsChips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-4px;padding-inline:4px}
+ #formsChips .chip{flex:0 0 auto}.help-card,.form-card{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.help-card,.form-card,.help-card .help-ic,.form-card .form-ic,#formsChips .chip{transition:none}
+ .help-card:hover,.form-card:hover{transform:none}}
