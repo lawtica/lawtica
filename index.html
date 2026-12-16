@@ -47,6 +47,7 @@
     <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
     <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
     <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
+    <a href="download/lawtica.apk" download id="menuApp">📱 دانلود اپ اندروید</a>
     <a href="#" onclick="checkAppUpdate(event)">🔄 بروزرسانی اپ <small id="appVerLabel"></small></a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="تغییر حالت شب و روز" title="حالت شب / روز" onclick="toggleTheme()">🌙</button>
@@ -884,6 +885,7 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 const APP_VERSION='1.4',APP_CODE=5;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
 if(/LawticaApp|iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
+if(/LawticaApp/.test(navigator.userAgent)){const m=document.getElementById('menuApp');if(m)m.style.display='none'}
 if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
 document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
 async function checkAppUpdate(e){e.preventDefault();document.querySelector('.nav-links').classList.remove('open');
