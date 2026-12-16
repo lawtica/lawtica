@@ -1,11 +1,12 @@
 /* Lawtica PWA service worker — offline core, fresh when online */
-const CACHE = 'lawtica-pwa-v3';
+const CACHE = 'lawtica-pwa-v4';
 const CORE = [
   './',
   './index.html',
   './css/style.css',
   './js/articles.js',
   './js/game.js',
+  './js/features.js',
   './assets/logo.jpg',
   './assets/logo-rounded.png',
   './assets/apple-touch-icon.png',

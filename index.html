@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216k">
+<link rel="stylesheet" href="css/style.css?v=20261216n">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -63,6 +63,8 @@
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14.5h4"/></symbol>
 <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9"/><path d="M3 12l9-7 9 7z"/><circle cx="12" cy="9" r="1"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-research" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><path d="M7 11h6M7 15h4"/></symbol>
 <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 4h11a2 2 0 0 1 2 2v2H10"/><path d="M8 4a3 3 0 1 0 0 6h11v7a3 3 0 1 1-3-3H8"/><path d="M12 11h5"/></symbol>
 </svg>
 
@@ -74,6 +76,8 @@
     <a href="#/" data-v="home" onclick="show('home')">خانه</a>
     <a href="#/articles" data-v="articles" onclick="show('articles')">مقاله‌ها</a>
     <a href="#/portal" data-v="portal" onclick="show('portal')">مرجع حقوقی</a>
+    <a href="#/research" data-v="research" onclick="show('research')">میز پژوهش</a>
+    <a href="#/flash" data-v="flash" onclick="show('flash')">فلش‌کارت</a>
     <a href="#/quiz" data-v="quiz" onclick="show('quiz')">کوییز حقوقی</a>
     <a href="#/tools" data-v="tools" onclick="show('tools')">ابزار و چک‌لیست</a>
     <a href="#/characters" data-v="characters" onclick="show('characters')">شخصیت‌ها</a>
@@ -927,7 +931,7 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 </script>
 
 <script>
-const APP_VERSION='1.6',APP_CODE=7;
+const APP_VERSION='1.7',APP_CODE=8;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
 if(/LawticaApp/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
 if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner:not(#gameBanner),#menuApp').forEach(b=>{b.removeAttribute('download');b.href='#';b.addEventListener('click',e=>{e.preventDefault();const u='https://lawtica.github.io/lawtica/download/lawtica.apk';if(navigator.share)navigator.share({title:'اپ لاوتیکا',text:'اپ اندروید لاوتیکا و بازی دادگاه لاوتیکا',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('لینک اپ کپی شد؛ برای دوست اندرویدی‌ات بفرست')}})});const gb=document.querySelectorAll('.app-banner:not(#gameBanner) .app-btn');gb.forEach(x=>x.textContent='اشتراک‌گذاری')}
@@ -967,6 +971,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
+<script src="js/features.js?v=20261216a"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

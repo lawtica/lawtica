@@ -1,0 +1,340 @@
+/* Lawtica features: research desk, document tabs, Leitner flashcards, extra calculators.
+   Original implementation inspired by structure only; no third-party content copied. */
+(function(){
+'use strict';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const normFa=s=>String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const STOP=new Set('قانون ماده مواد رأی رای شماره تاریخ مصوب جلسه هیأت هیات عمومی خصوص مورد درباره قانوني مدنی کشور اسلامی جمهوری ایران مقررات آیین نامه بخشنامه ابلاغ تصویب اجرای موضوع'.split(' '));
+function keywords(text,n){const f={};normFa(text).replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g,' ').split(/\s+/).forEach(w=>{if(w.length>=4&&!STOP.has(w))f[w]=(f[w]||0)+1});
+ return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,n||6).map(x=>x[0])}
+async function searchDocs(q,section){const p=new URLSearchParams({section:section||'all',page:1,q:q||'',mode:'any'});
+ const d=await api('/api/search?'+p);return d.items||[]}
+function relType(base,it,shared){
+ const t=normFa(it.title+' '+(it.summary||''));
+ if(base.number&&t.includes(normFa(base.number)))return['ارجاع صریح','شماره سند مبنا در این سند آمده است'];
+ if(it.section==='qavanin')return['مستند قانونی','سند قانونی هم‌موضوع با سند مبناست'];
+ if(base.category&&it.category===base.category)return['هم‌موضوع','هر دو در دسته «'+it.category+'» قرار دارند'];
+ return['هم‌موضوع','واژه‌های کلیدی مشترک: '+shared.slice(0,3).join('، ')]}
+
+/* ---------- میز پژوهش ---------- */
+let research={base:null,rels:[],filter:'all'};
+function dossier(){return store.get('lawtica-dossier',[])}
+function saveDossier(d){store.set('lawtica-dossier',d)}
+window.addToDossier=function(kind,id,title,section){const d=dossier();
+ if(!d.some(x=>x.kind===kind&&x.id===id)){d.push({kind,id,title,section});saveDossier(d)}
+ alert('به «پرونده من» اضافه شد ✅');if(curView==='research')drawDossier()};
+window.removeFromDossier=function(kind,id){saveDossier(dossier().filter(x=>!(x.kind===kind&&x.id===id)));drawDossier()};
+window.viewResearch=function(params){
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>🔎 میز پژوهش حقوقی</h2>
+ <p>یک سند را مبنا کن؛ سندهای مرتبط با دلیل ارتباط پیدا می‌شوند. منابع را در «پرونده من» جمع کن، کنار هم مقایسه کن و لینک پژوهش را به اشتراک بگذار.</p></div>
+ <form class="pform" id="rs-form"><div class="prow"><input id="rs-q" placeholder="موضوع یا عنوان سند مبنا… مثلاً مهریه">
+ <button class="btn" style="flex:0 1 140px">پیدا کردن سند</button></div></form>
+ <div id="rs-results"></div><div id="rs-base"></div><div id="rs-rels"></div>
+ <div id="rs-dossier"></div><div id="rs-compare"></div></section>`;
+ $('#rs-form').onsubmit=async e=>{e.preventDefault();const q=$('#rs-q').value.trim();if(!q)return;
+  $('#rs-results').innerHTML='<p>در حال جستجو…</p>';
+  try{const items=await searchDocs(q);
+   $('#rs-results').innerHTML='<h3>سند مبنا را انتخاب کن</h3><div class="grid">'+
+    (items.slice(0,9).map(it=>`<article class="card"><span class="meta">${secName(it.section)} · ${esc(it.category||'')}</span>
+     <h3>${esc(it.title)}</h3><button class="btn small" onclick='setResearchBase(${JSON.stringify(it).replace(/'/g,"&#39;")})'>مبنای پژوهش شود</button></article>`).join('')||'<p>سندی پیدا نشد.</p>')+'</div>'}
+  catch(err){$('#rs-results').innerHTML=FALLBACK}};
+ drawDossier();
+ if(params&&params.dossier){const items=params.dossier.split(',').map(s=>{const[kind,id]=s.split(':');return{kind,id:+id,title:'سند '+id,section:''}});
+  saveDossier(items);drawDossier()}
+ if(params&&params.base){const[kind,id]=params.base.split(':');
+  api(`/api/item?kind=${kind}&id=${id}`).then(d=>setResearchBase({kind,id:+id,title:d.title,section:d.section,category:d.category,number:d.number,summary:(d.body||'').slice(0,300)})).catch(()=>{})}
+};
+window.setResearchBase=async function(it){research.base=it;research.filter='all';
+ $('#rs-results').innerHTML='';
+ $('#rs-base').innerHTML=`<div class="fallback" style="margin:16px 0"><b>سند مبنا:</b> ${esc(it.title)}
+ <div class="hint">${secName(it.section)} · ${esc(it.category||'')}</div>
+ <div class="prow" style="margin-top:10px"><button class="btn small" onclick="openDoc('${it.kind}',${it.id})">مشاهده متن</button>
+ <button class="btn small ghost" onclick="addToDossier('${it.kind}',${it.id},${JSON.stringify(it.title).replace(/"/g,'&quot;')},'${it.section}')">افزودن به پرونده من</button>
+ <button class="btn small ghost" onclick="shareResearch()">🔗 اشتراک لینک پژوهش</button></div></div>`;
+ $('#rs-rels').innerHTML='<p>در حال پیدا کردن ارتباط‌ها…</p>';
+ try{const kws=keywords(it.title+' '+(it.summary||''),6);
+  const found=new Map();
+  for(const kw of kws.slice(0,3)){const items=await searchDocs(kw);
+   items.forEach(x=>{if(x.kind===it.kind&&x.id===it.id)return;
+    const key=x.kind+':'+x.id;const cur=found.get(key)||{it:x,shared:[]};
+    if(!cur.shared.includes(kw))cur.shared.push(kw);found.set(key,cur)})}
+  research.rels=[...found.values()].map(r=>{const[type,reason]=relType(it,r.it,r.shared);
+   return{...r.it,type,reason,score:r.shared.length}}).sort((a,b)=>b.score-a.score).slice(0,24);
+  drawRels();
+ }catch(e){$('#rs-rels').innerHTML=FALLBACK}};
+function drawRels(){const types=['all','ارجاع صریح','مستند قانونی','هم‌موضوع'];
+ const list=research.rels.filter(r=>research.filter==='all'||r.type===research.filter);
+ $('#rs-rels').innerHTML=`<h3>ارتباط‌ها (${fa(list.length)})</h3>
+ <div class="filters">${types.map(t=>`<button class="chip ${research.filter===t?'on':''}" onclick="researchFilter('${t}')">${t==='all'?'همه ارتباط‌ها':t}</button>`).join('')}</div>
+ <div class="grid">${list.map(r=>`<article class="card"><span class="badge">${r.type}</span>
+  <span class="meta">${secName(r.section)} · ${esc(r.category||'')} · ${fa(r.date||'')}</span>
+  <h3><a href="javascript:void(0)" onclick="openDoc('${r.kind}',${r.id})">${esc(r.title)}</a></h3>
+  <p class="hint">دلیل ارتباط: ${esc(r.reason)}</p>
+  <div class="prow"><button class="btn small ghost" onclick="addToDossier('${r.kind}',${r.id},${JSON.stringify(r.title).replace(/"/g,'&quot;')},'${r.section}')">+ پرونده من</button>
+  <button class="btn small ghost" onclick='setResearchBase(${JSON.stringify(r).replace(/'/g,"&#39;")})'>مبنا شود</button></div></article>`).join('')||'<p>ارتباطی با این فیلتر نیست.</p>'}</div>
+ <p class="hint">ارتباط‌ها خودکار و بر پایه واژه‌های کلیدی و دسته‌بندی پیدا می‌شوند؛ نبودن یک سند در این فهرست یعنی ارتباطی نیست. متن رسمی را در سند منبع بررسی کن.</p>`}
+window.researchFilter=function(t){research.filter=t;drawRels()};
+window.shareResearch=function(){const d=dossier();
+ const url=location.origin+location.pathname+'#/research?'+
+  (research.base?('base='+research.base.kind+':'+research.base.id):'')+
+  (d.length?('&dossier='+d.map(x=>x.kind+':'+x.id).join(',')):'');
+ if(navigator.share)navigator.share({title:'میز پژوهش لاوتیکا',url}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert('لینک پژوهش کپی شد ✅'))};
+window.drawDossier=function(){const el=$('#rs-dossier');if(!el)return;const d=dossier();
+ el.innerHTML=`<h3 style="margin-top:34px">📁 پرونده من (${fa(d.length)} منبع)</h3>`+
+ (d.length?`<div class="grid">${d.map(x=>`<article class="card"><span class="meta">${secName(x.section)}</span>
+  <h3>${esc(x.title)}</h3><div class="prow">
+  <button class="btn small" onclick="openDoc('${x.kind}',${x.id})">مشاهده</button>
+  <button class="btn small ghost" onclick="removeFromDossier('${x.kind}',${x.id})">حذف</button></div></article>`).join('')}</div>
+  <div class="prow" style="margin-top:14px"><button class="btn" onclick="compareDossier()">⚖️ مقایسه کنار هم</button>
+  <button class="btn ghost" onclick="shareResearch()">🔗 اشتراک لینک پژوهش</button></div>`
+ :'<p class="hint">هنوز منبعی جمع نکرده‌ای؛ از ارتباط‌ها یا سند مبنا، «+ پرونده من» را بزن.</p>')};
+window.compareDossier=async function(){const d=dossier().slice(0,3);const el=$('#rs-compare');
+ if(d.length<2){alert('برای مقایسه دست‌کم دو منبع در پرونده من لازم است.');return}
+ el.innerHTML='<p>در حال آوردن متن‌ها…</p>';
+ try{const docs=await Promise.all(d.map(x=>api(`/api/item?kind=${x.kind}&id=${x.id}`)));
+  el.innerHTML='<h3 style="margin-top:30px">مقایسه کنار هم</h3><div class="compare-grid">'+
+   docs.map(doc=>`<div class="compare-col"><b>${esc(doc.title)}</b>
+    <div class="meta">${secName(doc.section)} · ${fa(doc.date||'')}</div>
+    <div class="dbody" style="max-height:420px;overflow:auto">${esc((doc.body||'').slice(0,4000))}</div></div>`).join('')+'</div>'}
+ catch(e){el.innerHTML=FALLBACK}};
+
+/* ---------- صفحه سند با تب‌ها ---------- */
+const GLOSSARY={'مهریه':'مالی که به سبب عقد نکاح، زن مالک آن می‌شود و مرد مکلف به پرداخت است.','محکوم‌به':'آنچه دادگاه به پرداخت یا انجام آن حکم داده است.','خواهان':'کسی که دعوا را در دادگاه طرح می‌کند.','خوانده':'کسی که دعوا علیه او طرح شده است.','دادنامه':'متن رأی دادگاه.','اجراییه':'برگه‌ای که برای اجرای حکم یا سند لازم‌الاجرا صادر می‌شود.','نیم‌عشر':'حق اجرای دولت، معادل پنج درصد مبلغ مورد اجرا.','وحدت رویه':'رأی هیأت عمومی دیوان عالی کشور برای یکسان‌سازی رویه دادگاه‌ها.','نظریه مشورتی':'پاسخ اداره کل حقوقی قوه قضاییه به پرسش حقوقی؛ جنبه ارشادی دارد.','نشست قضایی':'جلسه قضات برای بررسی یک مسئله حقوقی و اعلام نظر اکثریت و اقلیت.','تأمین خواسته':'توقیف اموال خوانده پیش از صدور حکم برای تضمین اجرای آن.','اعسار':'ناتوانی مالی از پرداخت محکوم‌به یا هزینه دادرسی.','تقسیط':'پرداخت بدهی یا محکوم‌به در قسط‌های معین.','فرجام‌خواهی':'درخواست رسیدگی دیوان عالی کشور به رأی از جهت انطباق با قانون.','تجدیدنظر':'رسیدگی دوباره دادگاه بالاتر به رأی دادگاه بدوی.','واخواهی':'اعتراض محکوم‌علیه غایب به حکم غیابی.','صلاحیت':'اختیار قانونی دادگاه برای رسیدگی به دعوا.','مرور زمان':'گذشت مدت قانونی که پس از آن دعوا یا تعقیب ممکن نیست.','سند رسمی':'سندی که نزد مأمور رسمی و در حدود صلاحیت او تنظیم شده است.','سند عادی':'سندی که رسمی نیست، مانند قولنامه دست‌نویس.','ضمان':'تعهد شخص ثالث به پرداخت دین دیگری.','حواله':'انتقال طلب از ذمه‌ای به ذمه دیگر.','کفالت':'تعهد حاضر کردن شخص معین نزد مرجع قضایی.','رهن':'وثیقه گذاشتن مال برای تضمین دین.','صلح':'قرارداد سازش و رفع اختلاف یا انتقال مال.','اجاره':'واگذاری منفعت مال در برابر اجاره‌بها برای مدت معین.','وصیت':'تصرف شخص در اموالش برای بعد از فوت.','ارث':'انتقال دارایی متوفی به وارثان به حکم قانون.','دیه':'مال معینی که به سبب جنایت بر نفس یا عضو پرداخت می‌شود.','ارش':'خسارت بدنی که میزان آن در قانون معین نشده و دادگاه تعیین می‌کند.','قصاص':'مجازات مقابله‌به‌مثل در جنایت عمدی بر نفس یا عضو.','تعزیر':'مجازاتی که نوع و میزان آن را قانون تعیین می‌کند.','حد':'مجازاتی که نوع و میزان آن در شرع معین شده است.'};
+let docState=null,docFont=100;
+function parseArticles(body){const re=/(?:^|\n)\s*(ماده\s*[۰-۹0-9]+(?:\s*مکرر)?)\s*[-–—:.)]?\s*/g;const out=[];let m,last=null;
+ while((m=re.exec(body))){if(last)out.push({label:last.label,text:body.slice(last.end,m.index).trim()});last={label:m[1].replace(/\s+/g,' '),end:re.lastIndex}}
+ if(last)out.push({label:last.label,text:body.slice(last.end).trim()});
+ return out.filter(a=>a.text.length>2)}
+const origOpenDoc=window.openDoc;
+window.openDoc=async function(kind,id){
+ $('#detail').innerHTML='<p>در حال بارگذاری متن سند…</p>';openDrawer();
+ try{const d=await api(`/api/item?kind=${kind}&id=${id}`);
+  docState={kind,id,d,articles:parseArticles(d.body||'')};
+  const cite=d.title+(d.number?'، شماره '+fa(d.number):'')+(d.date?'، '+fa(d.date):'')+' — مرجع حقوقی لاوتیکا';
+  $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
+  <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')} · 🗓 ${fa(d.date||'')}
+  ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
+  <div class="prow" style="margin:14px 0">
+   <button class="btn small ghost" onclick="copyCite()">📋 کپی ارجاع</button>
+   <button class="btn small ghost" onclick="printDoc()">🖨 چاپ سند</button>
+   <button class="btn small ghost" onclick="addToDossier('${kind}',${id},${JSON.stringify(d.title).replace(/"/g,'&quot;')},'${d.section}')">📁 پرونده من</button>
+   <button class="btn small ghost" onclick="docFontChange(10)">الف+</button>
+   <button class="btn small ghost" onclick="docFontChange(-10)">الف−</button>
+   ${docState.articles.length?`<span class="prow" style="flex:1"><input id="jump-art" inputmode="numeric" placeholder="شماره ماده" style="max-width:130px;padding:10px;border-radius:9px;border:1px solid #3a4d6e;background:#0d1622;color:#fff;font-family:inherit">
+   <button class="btn small" onclick="jumpArticle()">پرش به ماده</button></span>`:''}
+  </div>
+  <nav class="tabs" id="doc-tabs">${[['text','متن سند'],['toc','ساختار و فهرست مواد'],['rels','ارتباط‌ها'],['terms','اصطلاحات'],['related','اسناد مرتبط']].map(([k,t])=>`<button class="tab ${k==='text'?'on':''}" data-tab="${k}" onclick="docTab('${k}')">${t}</button>`).join('')}</nav>
+  <div id="doc-pane"></div>
+  <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow noopener" target="_blank">نسخه منبع</a> · ارجاع: ${esc(cite)}</p>`;
+  docState.cite=cite;docTab('text');
+ }catch(e){$('#detail').innerHTML=FALLBACK}};
+window.copyCite=function(){if(!docState)return;
+ if(navigator.clipboard)navigator.clipboard.writeText(docState.cite).then(()=>alert('ارجاع کپی شد ✅'))};
+window.docFontChange=function(d){docFont=Math.min(150,Math.max(80,docFont+d));
+ const p=$('#doc-pane');if(p)p.style.fontSize=docFont+'%'};
+window.printDoc=function(){if(!docState)return;const w=window.open('','_blank');
+ if(!w){window.print();return}
+ w.document.write('<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+esc(docState.d.title)+'</title><style>body{font-family:tahoma;line-height:2.1;padding:30px}h1{font-size:19px;line-height:1.9}</style></head><body><h1>'+esc(docState.d.title)+'</h1><p>'+esc(docState.cite)+'</p><pre style="white-space:pre-wrap;font-family:inherit">'+esc(docState.d.body||'')+'</pre></body></html>');
+ w.document.close();w.focus();w.print()};
+window.jumpArticle=function(){const n=normFa($('#jump-art').value).trim();if(!n)return;
+ docTab('text');setTimeout(()=>{const el=document.querySelector('[data-art="'+n+'"]');
+  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.style.outline='2px solid #f5c542';setTimeout(()=>el.style.outline='',2200)}
+  else alert('ماده '+fa(n)+' در متن این سند پیدا نشد.')},60)};
+window.docTab=async function(tab){if(!docState)return;
+ document.querySelectorAll('#doc-tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const pane=$('#doc-pane'),d=docState.d;pane.style.fontSize=docFont+'%';
+ if(tab==='text'){pane.innerHTML=docState.articles.length?
+  docState.articles.map(a=>{const n=normFa(a.label).replace(/\D/g,'');
+   return `<div class="dbody" data-art="${n}" style="margin:10px 0"><b style="color:#f5c542">${esc(a.label)}</b>\n${esc(a.text)}</div>`}).join('')
+  :`<div class="dbody">${esc(d.body||'')}</div>`}
+ else if(tab==='toc'){pane.innerHTML=docState.articles.length?
+  `<p>${fa(docState.articles.length)} ماده در این سند شناسایی شد:</p><div class="filters">`+
+  docState.articles.map(a=>{const n=normFa(a.label).replace(/\D/g,'');
+   return `<button class="chip" onclick="document.getElementById('jump-art').value='${n}';jumpArticle()">${esc(a.label)}</button>`}).join('')+'</div>'
+  :'<p class="hint">در متن این سند ماده‌بندی مشخصی شناسایی نشد؛ متن کامل در تب «متن سند» است.</p>'}
+ else if(tab==='terms'){const body=normFa(d.body||'');
+  const hits=Object.entries(GLOSSARY).map(([t,def])=>({t,def,c:body.split(normFa(t)).length-1})).filter(x=>x.c>0).sort((a,b)=>b.c-a.c);
+  pane.innerHTML=hits.length?hits.map(x=>`<div class="law-box"><b>${x.t}</b> <span class="hint">(${fa(x.c)} بار در سند)</span><br>${x.def}</div>`).join('')
+   :'<p class="hint">اصطلاح شناخته‌شده‌ای از واژه‌نامه لاوتیکا در این سند پیدا نشد.</p>'}
+ else if(tab==='rels'||tab==='related'){pane.innerHTML='<p>در حال پیدا کردن سندهای مرتبط…</p>';
+  try{const kws=keywords(d.title+' '+(d.body||'').slice(0,600),5);
+   const found=new Map();
+   for(const kw of kws.slice(0,3)){const items=await searchDocs(kw);
+    items.forEach(x=>{if(x.kind===docState.kind&&x.id===docState.id)return;
+     const key=x.kind+':'+x.id;const cur=found.get(key)||{it:x,shared:[]};
+     if(!cur.shared.includes(kw))cur.shared.push(kw);found.set(key,cur)})}
+   const list=[...found.values()].slice(0,12);
+   pane.innerHTML=list.length?'<div class="grid">'+list.map(r=>{const[type,reason]=relType(d,r.it,r.shared);
+    return `<article class="card"><span class="badge">${type}</span><span class="meta">${secName(r.it.section)}</span>
+     <h3><a href="javascript:void(0)" onclick="openDoc('${r.it.kind}',${r.it.id})">${esc(r.it.title)}</a></h3>
+     <p class="hint">دلیل ارتباط: ${esc(reason)}</p>
+     <button class="btn small ghost" onclick="addToDossier('${r.it.kind}',${r.it.id},${JSON.stringify(r.it.title).replace(/"/g,'&quot;')},'${r.it.section}')">+ پرونده من</button></article>`}).join('')+'</div>'
+    :'<p class="hint">سند مرتبطی پیدا نشد.</p>';
+   if(tab==='rels')pane.innerHTML+='<p class="hint">برای پژوهش کامل، این سند را در <a href="#/research" onclick="closeDrawer();show(\'research\')">میز پژوهش</a> مبنا کن.</p>';
+  }catch(e){pane.innerHTML=FALLBACK}}};
+
+/* ---------- فلش‌کارت لایتنر ---------- */
+const CARDS=[
+ ['ماده ۱۰ قانون مدنی','قراردادهای خصوصی نسبت به کسانی که آن را منعقد کرده‌اند، اگر مخالف صریح قانون نباشد، نافذ است.'],
+ ['ماده ۱۹۰ قانون مدنی','شرایط اساسی صحت معامله: قصد و رضای طرفین، اهلیت، موضوع معین و مشروعیت جهت معامله.'],
+ ['ماده ۲۱۹ قانون مدنی','عقودی که طبق قانون واقع شده‌اند بین متعاملین و قائم‌مقام آن‌ها لازم‌الاتباع‌اند؛ مگر با رضای طرفین اقاله یا به علت قانونی فسخ شوند.'],
+ ['ماده ۲۳۰ قانون مدنی','اگر در ضمن معامله شرط شده باشد که متخلف مبلغی به عنوان خسارت بپردازد، حاکم نمی‌تواند او را به بیشتر یا کمتر از آن محکوم کند.'],
+ ['ماده ۳۳۸ قانون مدنی','بیع عبارت است از تملیک عین به عوض معلوم.'],
+ ['ماده ۳۹۶ قانون مدنی','خیارات عبارت‌اند از: مجلس، حیوان، شرط، تأخیر ثمن، رؤیت و تخلف وصف، غبن، عیب، تدلیس، تبعض صفقه و تخلف شرط.'],
+ ['ماده ۷۷۱ قانون مدنی','رهن عقدی است که به موجب آن مدیون مالی را برای وثیقه به دائن می‌دهد.'],
+ ['ماده ۱۰۶۲ قانون مدنی','نکاح واقع می‌شود به ایجاب و قبول به الفاظی که صریحاً دلالت بر قصد ازدواج کند.'],
+ ['ماده ۱۰۸۲ قانون مدنی','به مجرد عقد، زن مالک مهر می‌شود و می‌تواند هر نوع تصرفی در آن بنماید؛ مهریه وجه رایج با شاخص تورم به نرخ روز محاسبه می‌شود.'],
+ ['ماده ۱۱۰۶ قانون مدنی','در عقد دائم نفقه زن به عهده شوهر است.'],
+ ['ماده ۱۱۳۳ قانون مدنی','مرد می‌تواند با رعایت شرایط مقرر در قانون حمایت خانواده، با مراجعه به دادگاه تقاضای طلاق همسرش را بنماید.'],
+ ['ماده ۱۱۶۹ قانون مدنی','حضانت طفل تا هفت‌سالگی با مادر و پس از آن با پدر است؛ بعد از هفت‌سالگی دادگاه با رعایت مصلحت طفل تصمیم می‌گیرد.'],
+ ['ماده ۲۲ قانون حمایت خانواده','هرگاه مهریه تا ۱۱۰ سکه باشد وصول آن مشمول مقررات قانون اجرای محکومیت‌های مالی است؛ مازاد فقط با اثبات ملائت زوج قابل وصول است.'],
+ ['ماده ۳۱۰ قانون تجارت','چک نوشته‌ای است که به موجب آن صادرکننده وجوهی را که نزد محال‌علیه دارد کلاً یا بعضاً مسترد یا به دیگری واگذار می‌نماید.'],
+ ['ماده ۳۱۵ قانون تجارت','مهلت ارائه چک به بانک در همان مکان صدور ۱۵ روز، مکان دیگر ۴۵ روز و خارج از کشور ۴ ماه از تاریخ صدور است.'],
+ ['ماده ۱ قانون تجارت','تاجر کسی است که شغل معمولی خود را معاملات تجاری قرار بدهد.'],
+ ['ماده ۳۳۶ آیین دادرسی مدنی','مهلت تجدیدنظرخواهی برای اشخاص مقیم ایران ۲۰ روز و مقیم خارج از کشور ۲ ماه از تاریخ ابلاغ است.'],
+ ['ماده ۵۲۲ آیین دادرسی مدنی','در دعاوی وجه رایج، با مطالبه طلبکار و تمکن مدیون، دادگاه خسارت تأخیر تأدیه را بر اساس شاخص تورم بانک مرکزی محاسبه می‌کند.'],
+ ['ماده ۱۵۸ قانون اجرای احکام مدنی','حق اجرا در دعاوی مالی پنج درصد محکوم‌به است؛ همان نیم‌عشر اجرایی.'],
+ ['ماده ۱۶۰ قانون اجرای احکام مدنی','اگر محکوم‌علیه ظرف ده روز از ابلاغ اجراییه حکم را اجرا کند حق اجرا گرفته نمی‌شود؛ در سازش طرفین نصف حق اجرا دریافت می‌شود.'],
+ ['ماده ۲۴ قانون کار','در صورت خاتمه قرارداد کار، کارفرما مکلف است به کارگر با سابقه یک سال یا بیشتر، برای هر سال سابقه یک ماه آخرین حقوق به عنوان مزایای پایان کار بپردازد.'],
+ ['ماده ۵۹ قانون کار','اضافه‌کاری با موافقت کارگر و پرداخت ۴۰ درصد اضافه بر مزد هر ساعت کار عادی مجاز است.'],
+ ['ماده ۷۴۵ قانون مجازات اسلامی','انتشار عکس یا فیلم خصوصی دیگران بدون رضایت، در صورت هتک حیثیت، جرم است و مجازات حبس و جزای نقدی دارد.'],
+ ['ماده ۴۷۱ آیین دادرسی کیفری','آرای وحدت رویه هیأت عمومی دیوان عالی کشور برای دادگاه‌ها در موارد مشابه لازم‌الاتباع است.']
+].map(([front,back],i)=>({id:i,front,back}));
+const BOX_DAYS=[0,1,3,7,15,30];
+function flashState(){return store.get('lawtica-flash',{})}
+function dueCards(){const st=flashState(),now=Date.now();
+ return CARDS.filter(c=>{const s=st[c.id];return !s||s.due<=now})}
+let flashQueue=[],flashIdx=0,flashFlipped=false;
+window.viewFlash=function(){
+ flashQueue=dueCards().sort(()=>Math.random()-.5);flashIdx=0;
+ const st=flashState();const boxes=[0,0,0,0,0,0];
+ CARDS.forEach(c=>boxes[(st[c.id]||{}).box||0]++);
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>🃏 فلش‌کارت مواد قانونی</h2>
+ <p>مرور لایتنر: کارت‌هایی که بلدی دیرتر برمی‌گردند، کارت‌های سخت زودتر. امروز ${fa(flashQueue.length)} کارت برای مرور داری.</p></div>
+ <div class="filters">${boxes.map((n,i)=>`<span class="chip">جعبه ${fa(i+1)}: ${fa(n)} کارت</span>`).join('')}</div>
+ <div id="flash-box"></div></section>`;
+ drawFlash()};
+function drawFlash(){const el=$('#flash-box');if(!el)return;flashFlipped=false;
+ if(flashIdx>=flashQueue.length){el.innerHTML=`<div class="qcard score"><h2>🎉 مرور امروز تمام شد!</h2>
+  <p>فردا کارت‌های سررسیدشده دوباره اینجا هستند.</p>
+  <button class="btn" onclick="viewFlash()">مرور دوباره</button></div>`;return}
+ const c=flashQueue[flashIdx];
+ el.innerHTML=`<div class="flashcard" onclick="flipFlash()">
+  <span class="qnum">کارت ${fa(flashIdx+1)} از ${fa(flashQueue.length)}</span>
+  <h2>${c.front}</h2><p class="hint" id="flash-hint">برای دیدن پاسخ روی کارت بزن</p>
+  <div id="flash-back" style="display:none"><p style="line-height:2.2;font-size:1.08rem">${c.back}</p></div></div>
+ <div class="prow" id="flash-actions" style="display:none;max-width:560px;margin:16px auto">
+  <button class="btn" onclick="gradeFlash(true)">✅ بلدم</button>
+  <button class="btn ghost" onclick="gradeFlash(false)">🔁 هنوز نه</button></div>`}
+window.flipFlash=function(){if(flashFlipped)return;flashFlipped=true;
+ $('#flash-back').style.display='';$('#flash-hint').style.display='none';
+ $('#flash-actions').style.display='flex'};
+window.gradeFlash=function(know){const c=flashQueue[flashIdx];const st=flashState();
+ const box=know?Math.min(5,((st[c.id]||{}).box||0)+1):0;
+ st[c.id]={box,due:Date.now()+BOX_DAYS[box]*864e5};store.set('lawtica-flash',st);
+ flashIdx++;drawFlash()};
+
+/* ---------- سه ماشین‌حساب جدید ---------- */
+function extraCalcs(){return `
+<div class="calc"><h3>👷 مطالبات کارگری</h3>
+ <p class="sub">حقوق معوقه، اضافه‌کاری، سنوات، عیدی و مرخصی استفاده‌نشده طبق قانون کار.</p>
+ <label>حقوق ماهانه (تومان)</label><input id="lb-salary" inputmode="numeric" placeholder="مثلاً ۱۵٬۰۰۰٬۰۰۰">
+ <div class="row2"><div><label>ماه‌های حقوق معوقه</label><input id="lb-months" type="number" min="0" step="0.5" value="0" inputmode="numeric"></div>
+ <div><label>ساعات اضافه‌کاری</label><input id="lb-ot" type="number" min="0" value="0" inputmode="numeric"></div></div>
+ <div class="row2"><div><label>سال‌های سابقه کار</label><input id="lb-years" type="number" min="0" step="0.5" value="0" inputmode="numeric"></div>
+ <div><label>روزهای مرخصی استفاده‌نشده</label><input id="lb-leave" type="number" min="0" value="0" inputmode="numeric"></div></div>
+ <label>عیدی پرداخت‌نشده (سال)</label><input id="lb-bonus" type="number" min="0" step="0.5" value="0" inputmode="numeric">
+ <button class="btn" onclick="calcLabor()">محاسبه مطالبات</button><div id="lb-out"></div>
+ <p class="note">مبناها: اضافه‌کاری با ۴۰٪ اضافه بر مزد ساعتی (ماده ۵۹ قانون کار)؛ سنوات یک ماه آخرین حقوق برای هر سال سابقه (ماده ۲۴)؛ عیدی معادل ۶۰ روز آخرین مزد با سقف ۹۰ روز حداقل مزد (قانون پرداخت عیدی)؛ مرخصی استحقاقی ۲۶ روز کاری در سال (ماده ۶۴). محاسبه تقریبی است و مزایا و حق بیمه جداگانه بررسی می‌شود.</p></div>
+
+<div class="calc"><h3>⚖️ نیم‌عشر اجرایی</h3>
+ <p class="sub">حق اجرای دولت در اجرای حکم دادگاه یا اجرای ثبت: پنج درصد مبلغ مورد اجرا.</p>
+ <label>مبلغ محکوم‌به / مورد اجرا (تومان)</label><input id="ne-amount" inputmode="numeric" placeholder="مثلاً ۱۰۰٬۰۰۰٬۰۰۰">
+ <label>وضعیت پرداخت</label><select id="ne-state">
+ <option value="late">بعد از ده روز از ابلاغ اجراییه</option>
+ <option value="early">ظرف ده روز از ابلاغ اجراییه پرداخت شد</option>
+ <option value="settle">سازش طرفین پس از اجراییه</option></select>
+ <button class="btn" onclick="calcNimOshr()">محاسبه نیم‌عشر</button><div id="ne-out"></div>
+ <p class="note">مبناها: ماده ۱۵۸ قانون اجرای احکام مدنی (پنج درصد محکوم‌به) و ماده ۱۶۰ همان قانون (پرداخت ظرف ده روز: بدون حق اجرا؛ سازش: نصف حق اجرا؛ محکوم‌به تا بیست هزار ریال: بدون حق اجرا). در اجرای ثبت نیز نرخ پنج درصد است. محاسبه تقریبی است.</p></div>
+
+<div class="calc"><h3>🏛 هزینه دادرسی دعاوی مالی</h3>
+ <p class="sub">بر اساس تعرفه خدمات قضایی ۱۴۰۵ (جدول شماره ۱۶ قانون بودجه ۱۴۰۵).</p>
+ <label>مبلغ خواسته / مورد اعتراض (تومان)</label><input id="hd-amount" inputmode="numeric" placeholder="مثلاً ۵۰۰٬۰۰۰٬۰۰۰">
+ <label>مرحله رسیدگی</label><select id="hd-stage">
+ <option value="badvi">بدوی</option>
+ <option value="tajdid">تجدیدنظر / واخواهی</option>
+ <option value="farjam">فرجام‌خواهی / اعاده دادرسی / اعتراض ثالث</option></select>
+ <button class="btn" onclick="calcCourtFee()">محاسبه هزینه دادرسی</button><div id="hd-out"></div>
+ <p class="note">نرخ‌ها: بدوی تا ۲۰ میلیون تومان ۲٫۵٪ و نسبت به مازاد ۳٫۵٪؛ تجدیدنظر و واخواهی ۴٫۵٪ مبلغ مورد اعتراض؛ فرجام، اعاده دادرسی و اعتراض ثالث ۵٫۵٪. هزینه‌های جانبی مثل کارشناسی و ابلاغ جدا است و مبلغ نهایی هنگام ثبت دادخواست اعلام می‌شود.</p></div>`}
+window.calcLabor=function(){const s=num($('#lb-salary').value);
+ if(s<=0){$('#lb-out').innerHTML=resultBox('حقوق ماهانه را درست وارد کن.');return}
+ const months=num($('#lb-months').value),ot=num($('#lb-ot').value),years=num($('#lb-years').value),
+ leave=num($('#lb-leave').value),bonus=num($('#lb-bonus').value);
+ const hourly=s/220,daily=s/30;
+ const rows=[['حقوق معوقه',s*months,''],['اضافه‌کاری (با ۴۰٪ اضافه)',hourly*1.4*ot,'ماده ۵۹ قانون کار'],
+ ['سنوات پایان کار',s*years,'ماده ۲۴ قانون کار'],['عیدی پرداخت‌نشده',s*2*bonus,'۶۰ روز مزد هر سال'],
+ ['مرخصی استفاده‌نشده',daily*leave,'ماده ۶۴ قانون کار']].filter(r=>r[1]>0);
+ const total=rows.reduce((a,r)=>a+r[1],0);
+ $('#lb-out').innerHTML=resultBox(rows.length?
+  `<table>${rows.map(r=>`<tr><td>${r[0]}${r[2]?' <span class="hint">('+r[2]+')</span>':''}</td><td>${money(r[1])}</td></tr>`).join('')}
+  <tr><td><b>جمع مطالبات</b></td><td><span class="big">${money(total)}</span></td></tr></table>
+  <div class="note">مزد ساعتی مبنا: ${money(hourly)} (حقوق ماهانه ÷ ۲۲۰ ساعت). سقف عیدی و مزایای رفاهی در این برآورد نیست.</div>`
+  :'دست‌کم یکی از موارد مطالبات را وارد کن.')};
+window.calcNimOshr=function(){const a=num($('#ne-amount').value),st=$('#ne-state').value;
+ if(a<=0){$('#ne-out').innerHTML=resultBox('مبلغ را درست وارد کن.');return}
+ let fee=a*0.05,why='پنج درصد مبلغ مورد اجرا (ماده ۱۵۸ قانون اجرای احکام مدنی)';
+ if(st==='early'){fee=0;why='پرداخت ظرف ده روز از ابلاغ اجراییه؛ حق اجرا گرفته نمی‌شود (ماده ۱۶۰)'}
+ if(st==='settle'){fee=a*0.025;why='سازش پس از اجراییه؛ نصف حق اجرا (ماده ۱۶۰)'}
+ if(a<=2000){fee=0;why='محکوم‌به بیست هزار ریال یا کمتر حق اجرا ندارد (ماده ۱۶۰)'}
+ $('#ne-out').innerHTML=resultBox(`نیم‌عشر اجرایی:<br><span class="big">${money(fee)}</span>
+ <div class="note">${why}. مبلغ پرداختی بدهکار با احتساب نیم‌عشر: ${money(a+fee)}</div>`)};
+window.calcCourtFee=function(){const a=num($('#hd-amount').value),st=$('#hd-stage').value;
+ if(a<=0){$('#hd-out').innerHTML=resultBox('مبلغ خواسته را درست وارد کن.');return}
+ let fee,why;
+ if(st==='badvi'){const cap=20000000;fee=Math.min(a,cap)*0.025+Math.max(0,a-cap)*0.035;
+  why='بدوی پلکانی: تا ۲۰ میلیون تومان ۲٫۵٪ و مازاد ۳٫۵٪ (تعرفه ۱۴۰۵)'}
+ else if(st==='tajdid'){fee=a*0.045;why='تجدیدنظر/واخواهی: ۴٫۵٪ مبلغ مورد اعتراض (تعرفه ۱۴۰۵)'}
+ else{fee=a*0.055;why='فرجام/اعاده دادرسی/اعتراض ثالث: ۵٫۵٪ مبلغ مورد اعتراض (تعرفه ۱۴۰۵)'}
+ $('#hd-out').innerHTML=resultBox(`هزینه دادرسی:<br><span class="big">${money(fee)}</span>
+ <div class="note">${why}. مبلغ نهایی هنگام ثبت دادخواست اعلام می‌شود.</div>`)};
+
+/* ---------- اتصال به صفحه ---------- */
+const origTools=window.viewTools;
+window.viewTools=function(){origTools();
+ const grid=document.querySelector('.calc-grid');
+ if(grid)grid.insertAdjacentHTML('beforeend',extraCalcs())};
+const origHome=window.viewHome;
+window.viewHome=async function(){await origHome();
+ const grid=document.querySelector('#view .grid');
+ if(grid){grid.insertAdjacentHTML('beforeend',
+ `<article class="card home-card" onclick="show('research')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-research"/></svg></span><h3>میز پژوهش حقوقی</h3><p>ارتباط سندها با دلیل ارتباط، پرونده من و مقایسه کنار هم</p></article>
+  <article class="card home-card" onclick="show('flash')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-cards"/></svg></span><h3>فلش‌کارت مواد قانونی</h3><p>مرور لایتنر ماده‌های مهم؛ امروز ${fa(dueCards().length)} کارت سررسید شده</p></article>`)}
+ const firstSection=document.querySelector('#view section');
+ if(firstSection){const c=CARDS[Math.floor(Math.random()*CARDS.length)];
+  firstSection.insertAdjacentHTML('afterend',
+  `<section><div class="sec-head"><h2>🃏 فلش‌کارت امروز</h2>
+   <a class="more" href="#/flash" onclick="show('flash')">مرور همه کارت‌ها ←</a></div>
+   <div class="flashcard" onclick="this.querySelector('.fb').style.display='';this.querySelector('.fh').style.display='none'">
+   <h2>${c.front}</h2><p class="hint fh">برای دیدن پاسخ روی کارت بزن</p>
+   <p class="fb" style="display:none;line-height:2.2">${c.back}</p></div></section>`)}
+};
+const origShow=window.show;
+window.show=function(v){
+ if(v==='research'||v==='flash'){curView=v;
+  document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
+  document.querySelector('.nav-links').classList.remove('open');document.body.classList.remove('menu-open');
+  $('#hero').style.display='none';
+  if(v==='research'){const q=location.hash.split('?')[1]||'';
+   viewResearch(Object.fromEntries(new URLSearchParams(q)))}
+  else viewFlash();
+  const view=$('#view');view.classList.remove('view-in');void view.offsetWidth;view.classList.add('view-in');
+  animateCards(view);window.scrollTo({top:0,behavior:'instant'});return}
+ origShow(v)};
+addEventListener('hashchange',()=>{
+ if(location.hash.startsWith('#/research'))show('research');
+ else if(location.hash.startsWith('#/flash'))show('flash')});
+if(location.hash.startsWith('#/research'))show('research');
+else if(location.hash.startsWith('#/flash'))show('flash');
+else if(curView==='home')show('home');
+})();

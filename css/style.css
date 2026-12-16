@@ -734,3 +734,12 @@ html[data-theme="light"] .dpanel .dbody{color:#241d4d}
 html[data-theme="light"] .lx-ic{background:linear-gradient(145deg,rgba(245,197,66,.35),rgba(120,92,228,.22) 55%,rgba(255,255,255,.65));
  border-color:rgba(120,92,228,.4);box-shadow:0 12px 26px rgba(90,60,200,.25),inset 0 1px 0 #fff}
 @media(max-width:560px){.lx-ic{width:56px;height:56px;border-radius:17px}.lx-ic svg{width:30px;height:30px}}
+
+/* Research desk, document tabs, flashcards */
+.flashcard{max-width:640px;margin:10px auto;padding:34px 26px;border-radius:26px;text-align:center;cursor:pointer;
+ background:linear-gradient(150deg,rgba(120,92,228,.45),rgba(16,28,44,.9));border:1px solid rgba(190,170,255,.55);
+ box-shadow:0 22px 50px rgba(80,50,200,.35);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.flashcard h2{line-height:1.9}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.compare-col{background:rgba(255,255,255,.05);border:1px solid rgba(190,170,255,.35);border-radius:18px;padding:16px}
+@media(max-width:560px){.flashcard{padding:24px 16px}.compare-grid{grid-template-columns:1fr}}
