@@ -73,6 +73,11 @@
       <span class="app-tx"><b id="appVer">اپ اندروید لاوتیکا رسید!</b><small>مرجع حقوقی، مقاله و ابزارها همیشه توی جیبت؛ حتی آفلاین</small></span>
       <span class="app-btn">دانلود اپ</span>
     </a>
+    <a class="app-banner" href="download/lawtica.apk" download style="background:linear-gradient(135deg,rgba(245,197,66,.35),rgba(120,92,228,.35))">
+      <span class="app-ic">🎮</span>
+      <span class="app-tx"><b>بازی دادگاه لاوتیکا فقط در اپ!</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و پایان‌های متفاوت</small></span>
+      <span class="app-btn">دانلود اپ</span>
+    </a>
     <div class="ticker" id="ticker" style="display:none"><div class="tlabel"><i></i> تازه‌ترین اسناد</div><div class="titems" id="titems"></div></div>
     <div class="stats" id="stats"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
@@ -876,9 +881,9 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 </script>
 
 <script>
-const APP_VERSION='1.2',APP_CODE=3;
+const APP_VERSION='1.3',APP_CODE=4;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
-if(/LawticaApp|iPhone|iPad/.test(navigator.userAgent)){const b=document.querySelector('.app-banner');if(b)b.style.display='none'}
+if(/LawticaApp|iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
 if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
 document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
 async function checkAppUpdate(e){e.preventDefault();document.querySelector('.nav-links').classList.remove('open');
