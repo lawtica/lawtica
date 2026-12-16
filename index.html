@@ -393,17 +393,237 @@ function calcHTML(){return `<div class="calc-grid">
 <div class="calc"><h3>🩸 دیه نرخ ۱۴۰۵</h3>
  <p class="sub">دیه کامل ۱۴۰۵: ماه عادی ${money(DIYEH_1405)} و قتل در ماه حرام ${money(DIYEH_1405*4/3)} (بخشنامه رئیس قوه قضاییه، ماده ۵۴۹ قانون مجازات اسلامی).</p>
  <label>نوع دیه</label><select id="dy-type">
- <option value="100">دیه کامل نفس (مرد)</option><option value="50">دیه کامل نفس (زن)</option>
- <option value="50">یک چشم / یک دست / یک پا / یک گوش (نصف)</option>
- <option value="100">هر دو چشم / هر دو دست / هر دو پا (کامل)</option>
- <option value="100">بینی (کامل)</option><option value="100">زبان (کامل)</option>
- <option value="5">هر دندان جلو (۵٪)</option><option value="2.5">هر دندان عقب (۲٫۵٪)</option>
- <option value="custom">درصد ارش/دیه دلخواه</option></select>
+ <optgroup label="نفس و مو">
+ <option value="100" data-nafs="1">دیه کامل نفس (مرد)</option>
+ <option value="50" data-nafs="1">دیه کامل نفس (زن)</option>
+ <option value="100">تمام موی سر مرد، اگر نروید (کامل) ـ ماده ۵۷۶</option>
+ <option value="arsh">تمام موی سر مرد، اگر دوباره بروید (ارش) ـ ماده ۵۷۶</option>
+ <option value="100">تمام ریش مرد، اگر نروید (کامل) ـ ماده ۵۷۶</option>
+ <option value="33.3333">تمام ریش مرد، اگر دوباره بروید (یک‌سوم) ـ ماده ۵۷۶</option>
+ <option value="50">تمام موی سر زن، اگر نروید (دیه کامل زن) ـ ماده ۵۷۷</option>
+ <option value="arsh">تمام موی سر زن، اگر دوباره بروید (مهرالمثل/ارش) ـ ماده ۵۷۷</option>
+ <option value="25">هر ابرو، اگر نروید (یک‌چهارم) ـ ماده ۵۸۱</option>
+ <option value="arsh">ابرو، اگر دوباره بروید (ارش) ـ ماده ۵۸۱</option>
+ <option value="arsh">موی پلک یا سایر موهای بدن با عیب (ارش) ـ ماده ۵۸۴</option>
+ </optgroup>
+ <optgroup label="چشم و پلک">
+ <option value="100">هر دو چشم بینا (کامل) ـ ماده ۵۸۷</option>
+ <option value="50">یک چشم بینا (نصف) ـ ماده ۵۸۷</option>
+ <option value="100">تنها چشم بینا، چشم دیگر نابینای مادرزادی/غیرجنایی (کامل) ـ ماده ۵۸۸</option>
+ <option value="16.6667">چشم نابینا (یک‌ششم) ـ ماده ۵۸۹</option>
+ <option value="100">مجموع چهار پلک دو چشم (کامل) ـ ماده ۵۹۰</option>
+ <option value="16.6667">هر پلک بالا (یک‌ششم) ـ ماده ۵۹۰</option>
+ <option value="25">هر پلک پایین (یک‌چهارم) ـ ماده ۵۹۰</option>
+ <option value="16.6667">شکافتن پلک بالا (یک‌ششم) ـ ماده ۵۹۱</option>
+ <option value="25">شکافتن پلک پایین (یک‌چهارم) ـ ماده ۵۹۱</option>
+ </optgroup>
+ <optgroup label="بینی">
+ <option value="100">تمام بینی یا نرمه بینی (کامل) ـ ماده ۵۹۲</option>
+ <option value="100">شکستن بینی با فساد و از بین رفتن آن (کامل) ـ ماده ۵۹۳</option>
+ <option value="10">شکستن بینی، اصلاح بدون عیب (یک‌دهم) ـ ماده ۵۹۳</option>
+ <option value="arsh">شکستن بینی، بهبود با عیب (ارش) ـ ماده ۵۹۳</option>
+ <option value="33.3333">هر پره بینی یا پرده میان دو سوراخ (یک‌سوم) ـ ماده ۵۹۴</option>
+ <option value="66.6667">فلج کردن بینی (دوسوم) ـ ماده ۵۹۵</option>
+ <option value="33.3333">از بین بردن بینی فلج (یک‌سوم) ـ ماده ۵۹۵</option>
+ <option value="33.3333">سوراخ کردن دو طرف بینی و پرده، بدون بهبود (یک‌سوم) ـ ماده ۵۹۶</option>
+ <option value="20">سوراخ کردن دو طرف بینی و پرده، با بهبود (یک‌پنجم) ـ ماده ۵۹۶</option>
+ <option value="11.1111">سوراخ کردن یک طرف بینی، بدون بهبود (یک‌نهم) ـ ماده ۵۹۷</option>
+ <option value="5">سوراخ کردن یک طرف بینی، با بهبود (یک‌بیستم) ـ ماده ۵۹۷</option>
+ <option value="22.2222">سوراخ کردن یک طرف بینی با پرده وسط، بدون بهبود (دونهم) ـ ماده ۵۹۷</option>
+ <option value="6.6667">سوراخ کردن یک طرف بینی با پرده وسط، با بهبود (یک‌پانزدهم) ـ ماده ۵۹۷</option>
+ <option value="33.3333">پاره کردن بینی، بدون بهبود (یک‌سوم) ـ ماده ۵۹۸</option>
+ <option value="10">پاره کردن بینی، با بهبود (یک‌دهم) ـ ماده ۵۹۸</option>
+ <option value="50">نوک بینی، محل چکیدن خون (نصف) ـ ماده ۵۹۹</option>
+ </optgroup>
+ <optgroup label="گوش، لب، زبان">
+ <option value="100">دو لاله گوش (کامل) ـ ماده ۶۰۰</option>
+ <option value="50">یک لاله گوش (نصف) ـ ماده ۶۰۰</option>
+ <option value="16.6667">نرمه هر گوش (یک‌ششم) ـ ماده ۶۰۰</option>
+ <option value="16.6667">پاره کردن لاله یک گوش (یک‌ششم) ـ ماده ۶۰۱</option>
+ <option value="11.1111">پاره کردن نرمه یک گوش (یک‌نهم) ـ ماده ۶۰۱</option>
+ <option value="arsh">پاره کردن لاله/نرمه گوش با بهبودی کامل (ارش) ـ ماده ۶۰۱</option>
+ <option value="33.3333">فلج کردن لاله یک گوش (دوسوم دیه آن) ـ ماده ۶۰۲</option>
+ <option value="16.6667">بریدن لاله گوش فلج (یک‌سوم دیه آن) ـ ماده ۶۰۲</option>
+ <option value="arsh">پاره کردن پرده گوش (ارش) ـ ماده ۶۰۵</option>
+ <option value="100">دو لب (کامل) ـ ماده ۶۰۷</option>
+ <option value="50">یک لب (نصف) ـ ماده ۶۰۷</option>
+ <option value="arsh">جمع شدن لب (ارش) ـ ماده ۶۰۸</option>
+ <option value="33.3333">فلج کردن یک لب (دوسوم دیه یک لب) ـ ماده ۶۰۹</option>
+ <option value="16.6667">از بین بردن لب فلج (یک‌سوم دیه یک لب) ـ ماده ۶۰۹</option>
+ <option value="33.3333">شکافتن هر دو لب با نمایان شدن دندان (یک‌سوم) ـ ماده ۶۱۰</option>
+ <option value="20">شکافتن هر دو لب، بهبود بدون عیب (یک‌پنجم) ـ ماده ۶۱۰</option>
+ <option value="16.6667">شکافتن یک لب (یک‌ششم) ـ ماده ۶۱۰</option>
+ <option value="10">شکافتن یک لب، بهبود بدون عیب (یک‌دهم) ـ ماده ۶۱۰</option>
+ <option value="100">تمام زبان گویا (کامل) ـ ماده ۶۱۱</option>
+ <option value="33.3333">تمام زبان لال (یک‌سوم) ـ ماده ۶۱۲</option>
+ <option value="100">تمام زبان کودک پیش از زمان سخن گفتن (کامل) ـ ماده ۶۱۴</option>
+ </optgroup>
+ <optgroup label="دندان، فک و گردن">
+ <option value="100">تمام ۲۸ دندان دائمی (کامل) ـ ماده ۶۱۶</option>
+ <option value="5">هر دندان جلو: پیش، چهارتایی، نیش (۵٪) ـ ماده ۶۱۶</option>
+ <option value="2.5">هر دندان عقب: ضاحک و آسیاب (۲٫۵٪) ـ ماده ۶۱۶</option>
+ <option value="arsh">دندان اضافی با نقص (ارش) ـ ماده ۶۱۷</option>
+ <option value="3.3333">سیاه شدن دندان جلو بدون افتادن (دوسوم دیه آن) ـ ماده ۶۱۹</option>
+ <option value="1.6667">سیاه شدن دندان عقب بدون افتادن (دوسوم دیه آن) ـ ماده ۶۱۹</option>
+ <option value="1.6667">کندن دندان جلوی از قبل سیاه‌شده (یک‌سوم دیه آن) ـ ماده ۶۱۹</option>
+ <option value="0.8333">کندن دندان عقب از قبل سیاه‌شده (یک‌سوم دیه آن) ـ ماده ۶۱۹</option>
+ <option value="1">هر دندان شیری (۱٪) ـ ماده ۶۲۳</option>
+ <option value="100">کج شدن گردن بر اثر شکستگی، بدون بهبودی (کامل) ـ ماده ۶۲۶</option>
+ <option value="arsh">شکستگی گردن بدون کجی (ارش) ـ ماده ۶۲۷</option>
+ <option value="arsh">جنایت بر گردن با اختلال بلع/جویدن/حرکت (ارش) ـ ماده ۶۲۸</option>
+ <option value="100">دو استخوان فک پایین (کامل) ـ ماده ۶۲۹</option>
+ <option value="50">هر استخوان فک پایین (نصف) ـ ماده ۶۲۹</option>
+ <option value="arsh">فک بالا، تمام یا قسمتی (ارش) ـ ماده ۶۳۲</option>
+ <option value="66.6667">فلج کردن فک پایین (دوسوم) ـ ماده ۶۳۴</option>
+ <option value="33.3333">قطع فک پایین فلج (یک‌سوم) ـ ماده ۶۳۴</option>
+ </optgroup>
+ <optgroup label="دست، پا، انگشت و ناخن">
+ <option value="50">یک دست از مچ با انگشتان کامل (نصف) ـ ماده ۶۳۵</option>
+ <option value="100">هر دو دست (کامل) ـ مواد ۶۳۵ و ۵۶۳</option>
+ <option value="50">تمام انگشتان یک دست (نصف) ـ ماده ۶۳۶</option>
+ <option value="arsh">کف دست بدون انگشت (ارش) ـ ماده ۶۳۷</option>
+ <option value="50">دست از آرنج یا از شانه (نصف) ـ ماده ۶۳۸</option>
+ <option value="10">هر انگشت اصلی دست (یک‌دهم) ـ ماده ۶۴۱</option>
+ <option value="3.3333">هر بند انگشت غیر شست (یک‌سوم دیه انگشت) ـ ماده ۶۴۲</option>
+ <option value="5">هر بند شست (نصف دیه شست) ـ ماده ۶۴۲</option>
+ <option value="3.3333">انگشت زائد (یک‌سوم انگشت اصلی) ـ ماده ۶۴۳</option>
+ <option value="33.3333">فلج کردن یک دست (دوسوم دیه دست) ـ ماده ۶۴۴</option>
+ <option value="16.6667">قطع دست فلج (یک‌سوم دیه دست) ـ ماده ۶۴۴</option>
+ <option value="6.6667">فلج کردن یک انگشت (دوسوم دیه انگشت) ـ ماده ۶۴۴</option>
+ <option value="3.3333">قطع انگشت فلج (یک‌سوم دیه انگشت) ـ ماده ۶۴۴</option>
+ <option value="1">ناخن، اگر نروید یا معیوب بروید (۱٪) ـ ماده ۶۴۵</option>
+ <option value="0.5">ناخن، اگر بدون عیب بروید (۰٫۵٪) ـ ماده ۶۴۵</option>
+ <option value="50">یک پا از مچ با انگشتان کامل (نصف) ـ ماده ۶۴۶</option>
+ <option value="100">هر دو پا (کامل) ـ مواد ۶۴۶ و ۵۶۳</option>
+ <option value="10">هر انگشت اصلی پا (یک‌دهم) ـ ماده ۶۴۶</option>
+ <option value="3.3333">هر بند انگشت پا غیر شست (یک‌سوم دیه انگشت) ـ ماده ۶۴۶</option>
+ <option value="5">هر بند شست پا (نصف دیه شست) ـ ماده ۶۴۶</option>
+ <option value="33.3333">فلج کردن یک پا (دوسوم دیه پا) ـ مواد ۶۴۴ و ۶۴۶</option>
+ <option value="16.6667">قطع پای فلج (یک‌سوم دیه پا) ـ مواد ۶۴۴ و ۶۴۶</option>
+ </optgroup>
+ <optgroup label="ستون فقرات، دنده، ترقوه و لگن">
+ <option value="100">شکستن ستون فقرات، درمان‌نشده یا خمیده (کامل) ـ ماده ۶۴۷</option>
+ <option value="100">شکستن ستون فقرات با از بین رفتن منفعت (کامل) ـ ماده ۶۴۷</option>
+ <option value="10">شکستن ستون فقرات، درمان بدون عیب (یک‌دهم) ـ ماده ۶۴۷</option>
+ <option value="100">خمیدگی پشت بدون شکستگی، درمان‌نشده (کامل) ـ ماده ۶۴۷</option>
+ <option value="10">خمیدگی پشت، درمان بدون عیب (یک‌دهم) ـ ماده ۶۴۷</option>
+ <option value="100">قطع نخاع (کامل) ـ ماده ۶۴۸</option>
+ <option value="100">دو کپل تا استخوان (کامل) ـ ماده ۶۵۰</option>
+ <option value="50">یک کپل تا استخوان (نصف) ـ ماده ۶۵۰</option>
+ <option value="arsh">شکستن استخوان دنبالچه (ارش) ـ ماده ۶۵۱</option>
+ <option value="100">دنبالچه با عدم ضبط مدفوع (کامل) ـ ماده ۶۵۱</option>
+ <option value="100">عدم ضبط ادرار یا مدفوع بر اثر صدمه حد فاصل بیضه و مقعد (کامل) ـ ماده ۶۵۲</option>
+ <option value="2.5">شکستن هر دنده محیط به قلب (یک‌چهلم) ـ ماده ۶۵۳</option>
+ <option value="1">شکستن هر دنده دیگر (۱٪) ـ ماده ۶۵۳</option>
+ <option value="arsh">کندن دنده (ارش) ـ ماده ۶۵۳</option>
+ <option value="0.625">موضحه هر دنده محیط به قلب (یک‌چهارم دیه شکستن) ـ ماده ۶۵۴</option>
+ <option value="0.25">موضحه هر دنده دیگر (یک‌چهارم دیه شکستن) ـ ماده ۶۵۴</option>
+ <option value="1.25">ترک خوردن دنده محیط به قلب (یک‌هشتادم) ـ ماده ۶۵۴</option>
+ <option value="0.75">دررفتگی دنده محیط به قلب (هفت‌ونیم هزارم) ـ ماده ۶۵۴</option>
+ <option value="0.7">ترک خوردن دنده دیگر (هفت هزارم) ـ ماده ۶۵۴</option>
+ <option value="0.5">دررفتگی دنده دیگر (پنج هزارم) ـ ماده ۶۵۴</option>
+ <option value="100">قطع دو استخوان ترقوه (کامل) ـ ماده ۶۵۵</option>
+ <option value="50">قطع یک استخوان ترقوه (نصف) ـ ماده ۶۵۵</option>
+ <option value="4">شکستن ترقوه، درمان بدون عیب (۴٪) ـ ماده ۶۵۶</option>
+ <option value="50">شکستن ترقوه، درمان‌نشده یا با عیب (نصف) ـ ماده ۶۵۶</option>
+ <option value="3.2">ترک خوردن ترقوه (سی‌ودو هزارم) ـ ماده ۶۵۷</option>
+ <option value="2.5">موضحه ترقوه (بیست‌وپنج هزارم) ـ ماده ۶۵۷</option>
+ <option value="2">دررفتگی ترقوه (بیست هزارم) ـ ماده ۶۵۷</option>
+ <option value="1">سوراخ شدن ترقوه (ده هزارم) ـ ماده ۶۵۷</option>
+ <option value="arsh">شکستگی لگن (ارش) ـ ماده ۵۵۹</option>
+ </optgroup>
+ <optgroup label="اندام تناسلی، بیضه و پستان">
+ <option value="100">قطع اندام تناسلی مرد تا ختنه‌گاه یا بیشتر (کامل) ـ ماده ۶۶۱</option>
+ <option value="33.3333">قطع اندام تناسلی فلج یا عنین (یک‌سوم) ـ ماده ۶۶۲</option>
+ <option value="66.6667">فلج کردن اندام تناسلی سالم (دوسوم) ـ ماده ۶۶۲</option>
+ <option value="25">هر طرف اندام تناسلی زن (نصف دیه کامل زن) ـ ماده ۶۶۳</option>
+ <option value="100">قطع دو بیضه یک‌باره (کامل) ـ ماده ۶۶۵</option>
+ <option value="66.6667">قطع بیضه چپ (دوسوم) ـ ماده ۶۶۵</option>
+ <option value="33.3333">قطع بیضه راست (یک‌سوم) ـ ماده ۶۶۵</option>
+ <option value="20">ورم یک بیضه (دودهم) ـ ماده ۶۶۶</option>
+ <option value="80">ورم بیضه با مانع راه رفتن مفید (هشت‌دهم) ـ ماده ۶۶۶</option>
+ <option value="arsh">عانه مرد یا زن (ارش) ـ ماده ۶۶۸</option>
+ <option value="25">هر پستان زن (نصف دیه کامل زن) ـ ماده ۶۶۹</option>
+ <option value="50">هر دو پستان زن (دیه کامل زن) ـ ماده ۶۶۹</option>
+ <option value="arsh">قطع شیر پستان یا نقص تولید/خروج شیر (ارش) ـ ماده ۶۷۰</option>
+ </optgroup>
+ <optgroup label="منافع و حواس">
+ <option value="100">زوال عقل (کامل) ـ ماده ۶۷۵</option>
+ <option value="arsh">نقص عقل یا جنون ادواری (ارش) ـ ماده ۶۷۵</option>
+ <option value="arsh">زوال/نقص حافظه یا اختلال روانی غیر جنون (ارش) ـ ماده ۶۷۶</option>
+ <option value="arsh">بیهوشی و اغما، پس از به هوش آمدن (ارش) ـ ماده ۶۸۰</option>
+ <option value="100">از بین بردن شنوایی هر دو گوش (کامل) ـ ماده ۶۸۲</option>
+ <option value="50">از بین بردن شنوایی یک گوش (نصف) ـ ماده ۶۸۲</option>
+ <option value="100">از بین بردن بینایی هر دو چشم (کامل) ـ ماده ۶۸۹</option>
+ <option value="50">از بین بردن بینایی یک چشم (نصف) ـ ماده ۶۸۹</option>
+ <option value="100">از بین بردن کامل بویایی (کامل) ـ ماده ۶۹۳</option>
+ <option value="50">از بین بردن بویایی یک سوراخ بینی (نصف) ـ ماده ۶۹۳</option>
+ <option value="arsh">از بین بردن یا نقص حس چشایی (ارش) ـ ماده ۶۹۵</option>
+ <option value="100">از بین بردن کامل صوت (کامل) ـ ماده ۶۹۷</option>
+ <option value="100">از بین بردن کامل گویایی بدون قطع زبان (کامل) ـ ماده ۶۹۸</option>
+ <option value="arsh">عیب گفتار، صوت یا ادای حروف (ارش) ـ مواد ۶۹۹ تا ۷۰۲</option>
+ <option value="100">سلس و ریزش دائم ادرار (کامل) ـ ماده ۷۰۴</option>
+ <option value="arsh">ریزش غیردائم ادرار (ارش) ـ ماده ۷۰۴</option>
+ <option value="100">عدم ضبط دائم مدفوع یا ادرار (کامل) ـ ماده ۷۰۵</option>
+ <option value="arsh">از بین بردن قدرت انزال/تولید مثل/بارداری/لذت مقاربت (ارش) ـ ماده ۷۰۶</option>
+ <option value="100">از بین بردن کامل قدرت مقاربت (کامل) ـ ماده ۷۰۷</option>
+ <option value="arsh">زوال/نقص لامسه، خواب، عادت ماهانه و منافع دیگر (ارش) ـ ماده ۷۰۸</option>
+ </optgroup>
+ <optgroup label="جراحت‌های سر و صورت و بدن">
+ <option value="1">حارصه سر و صورت: خراش بدون خون (۱٪) ـ ماده ۷۰۹</option>
+ <option value="2">دامیه سر و صورت: ورود اندک به گوشت با خون (۲٪) ـ ماده ۷۰۹</option>
+ <option value="3">متلاحمه سر و صورت: بریدگی عمیق گوشت (۳٪) ـ ماده ۷۰۹</option>
+ <option value="4">سمحاق سر و صورت: رسیدن به پوست روی استخوان (۴٪) ـ ماده ۷۰۹</option>
+ <option value="5">موضحه سر و صورت: آشکار شدن استخوان (۵٪) ـ ماده ۷۰۹</option>
+ <option value="10">هاشمه سر و صورت: شکستگی استخوان (۱۰٪) ـ ماده ۷۰۹</option>
+ <option value="15">منقله سر و صورت: نیازمند جابه‌جایی استخوان (۱۵٪) ـ ماده ۷۰۹</option>
+ <option value="33.3333">مأمومه: رسیدن جراحت به کیسه مغز (یک‌سوم) ـ ماده ۷۰۹</option>
+ <option value="33.3333">دامغه: پارگی کیسه مغز (مأمومه + ارش جداگانه) ـ ماده ۷۰۹</option>
+ <option value="33.3333">جائفه: جراحت نافذ به درون بدن (یک‌سوم) ـ ماده ۷۱۱</option>
+ <option value="10">نافذه دست یا پا در مرد (یک‌دهم) ـ ماده ۷۱۳</option>
+ <option value="arsh">نافذه در زن (ارش) ـ ماده ۷۱۳</option>
+ <option value="0.6">سیاه شدن پوست صورت (شش هزارم) ـ ماده ۷۱۴</option>
+ <option value="0.3">کبود شدن پوست صورت (سه هزارم) ـ ماده ۷۱۴</option>
+ <option value="0.15">سرخ شدن پوست صورت (یک‌ونیم هزارم) ـ ماده ۷۱۴</option>
+ <option value="0.3">سیاه شدن پوست سایر اعضا (سه هزارم) ـ ماده ۷۱۴</option>
+ <option value="0.15">کبود شدن پوست سایر اعضا (یک‌ونیم هزارم) ـ ماده ۷۱۴</option>
+ <option value="0.075">سرخ شدن پوست سایر اعضا (۰٫۷۵ هزارم) ـ ماده ۷۱۴</option>
+ <option value="arsh">تغییر رنگ پوست سر (ارش) ـ ماده ۷۱۴</option>
+ <option value="arsh">تورم بدن، سر یا صورت (ارش) ـ ماده ۷۱۵</option>
+ </optgroup>
+ <optgroup label="شکستگی و دررفتگی عمومی اعضا">
+ <option value="10">شکستن استخوان دست یا پا (یک‌پنجم دیه عضو) ـ ماده ۵۶۹</option>
+ <option value="8">شکستن استخوان دست یا پا، درمان بدون عیب ـ ماده ۵۶۹</option>
+ <option value="16.6667">خرد شدن استخوان دست یا پا (یک‌سوم دیه عضو) ـ ماده ۵۶۹</option>
+ <option value="13.3333">خرد شدن استخوان دست یا پا، درمان بدون عیب ـ ماده ۵۶۹</option>
+ <option value="8">ترک برداشتن استخوان دست یا پا ـ ماده ۵۶۹</option>
+ <option value="2.5">موضحه/نفوذ جراحت به استخوان دست یا پا ـ ماده ۵۶۹</option>
+ <option value="2">شکستن استخوان یک انگشت (یک‌پنجم دیه انگشت) ـ ماده ۵۶۹</option>
+ <option value="1.6">شکستن استخوان انگشت، درمان بدون عیب ـ ماده ۵۶۹</option>
+ <option value="33.3333">دررفتگی مفصل دست/پا با شلل یا ازکارافتادگی کامل ـ ماده ۵۷۱</option>
+ <option value="26.6667">دررفتگی مفصل دست/پا با شلل، درمان بدون عیب ـ ماده ۵۷۱</option>
+ <option value="arsh">دررفتگی مفصل بدون شلل (ارش) ـ ماده ۵۷۱</option>
+ <option value="33.3333">فلج کردن عضو دارای دیه معین، نمونه دست/پا (دوسوم دیه عضو) ـ ماده ۵۶۴</option>
+ </optgroup>
+ <optgroup label="جنین">
+ <option value="2">سقط جنین: نطفه مستقر در رحم (۲٪) ـ ماده ۷۱۶</option>
+ <option value="4">سقط جنین: علقه (۴٪) ـ ماده ۷۱۶</option>
+ <option value="6">سقط جنین: مضغه (۶٪) ـ ماده ۷۱۶</option>
+ <option value="8">سقط جنین: عظام (۸٪) ـ ماده ۷۱۶</option>
+ <option value="10">جنین کامل پیش از دمیده شدن روح (یک‌دهم) ـ ماده ۷۱۶</option>
+ <option value="100">جنین دارای روح، پسر (کامل) ـ ماده ۷۱۶</option>
+ <option value="50">جنین دارای روح، دختر (نصف) ـ ماده ۷۱۶</option>
+ <option value="75">جنین دارای روح، جنسیت مشتبه (سه‌چهارم) ـ ماده ۷۱۶</option>
+ </optgroup>
+ <optgroup label="ارش درصدی">
+ <option value="arsh">ارش/دیه درصدی دلخواه (درصد را در کادر زیر وارد کن)</option>
+ </optgroup>
+ </select>
  <div class="row2"><div><label>تعداد</label><input id="dy-count" type="number" min="1" value="1" inputmode="numeric"></div>
  <div><label>درصد دلخواه</label><input id="dy-pct" type="number" min="0" max="100" inputmode="numeric" placeholder="مثلاً ۱۰"></div></div>
  <label>ماه وقوع</label><select id="dy-month"><option value="normal">ماه عادی</option><option value="haram">ماه حرام (فقط قتل نفس)</option></select>
  <button class="btn" onclick="calcDiyeh()">محاسبه دیه</button><div id="dy-out"></div>
- <p class="note">⚠️ تغلیظ یک‌سومی ماه حرام فقط در قتل نفس است (ماده ۵۵۵)، نه جراحت اعضا. در تصادف، مابه‌التفاوت دیه زن تا سقف دیه مرد از صندوق تأمین خسارت‌های بدنی پرداخت می‌شود. محاسبه تقریبی است.</p></div>
+ <p class="note">⚠️ تغلیظ یک‌سومی ماه حرام فقط در قتل نفس است (ماده ۵۵۵)، نه جراحت اعضا. در تصادف، مابه‌التفاوت دیه زن تا سقف دیه مرد از صندوق تأمین خسارت‌های بدنی پرداخت می‌شود. در موارد «ارش» درصد را کارشناس و دادگاه تعیین می‌کنند و باید در کادر درصد دلخواه وارد شود. دیه زن و مرد در اعضا و منافع تا کمتر از ثلث دیه کامل مرد یکسان و از ثلث به بالا دیه زن نصف است (ماده ۵۶۰)؛ درصدهای فهرست بر مبنای دیه کامل مرد است. محاسبه تقریبی است.</p></div>
 
 <div class="calc"><h3>📈 تأخیر تأدیه به نرخ روز</h3>
  <p class="sub">خسارت تأخیر تأدیه وجه رایج با شاخص تورم بانک مرکزی (ماده ۵۲۲ آیین دادرسی مدنی و رأی وحدت رویه ۸۵۰).</p>
@@ -463,12 +683,13 @@ function calcMehrieh(){
   <div class="note">${money(a)} × شاخص ${fa(y2-1)} (${fa(idxPay)}) ÷ شاخص ${fa(y1)} (${fa(idxAqd)})</div>`)}}
 function calcDiyeh(){
  const t=$('#dy-type').value,count=Math.max(1,num($('#dy-count').value)|0),
- pct=t==='custom'?num($('#dy-pct').value):parseFloat(t),
+ pct=(t==='custom'||t==='arsh')?num($('#dy-pct').value):parseFloat(t),
  haram=$('#dy-month').value==='haram';
- const base=haram&&pct===100?DIYEH_1405*4/3:DIYEH_1405;
+ const nafs=$('#dy-type').selectedOptions[0]?.dataset.nafs==='1';
+ const base=haram&&nafs?DIYEH_1405*4/3:DIYEH_1405;
  const total=base*pct/100*count;
  $('#dy-out').innerHTML=resultBox(`مبلغ دیه:<br><span class="big">${money(total)}</span>
- <div class="note">${fa(pct)}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${haram&&pct!==100?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}</div>`)}
+ <div class="note">${fa(+pct.toFixed(4))}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${haram&&!nafs?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}</div>`)}
 function calcTakhir(){
  const a=num($('#tt-amount').value),y1=+$('#tt-y1').value,y2=+$('#tt-y2').value;
  if(!a){$('#tt-out').innerHTML=resultBox('مبلغ اصل طلب را وارد کن.');return}
