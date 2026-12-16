@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216w">
+<link rel="stylesheet" href="css/style.css?v=20261216x">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -71,6 +71,7 @@
 <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol>
 <symbol id="i-forms" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 12h6M9 16h4"/><path d="m15.5 19.5 3.8-3.8a1.6 1.6 0 0 1 2.3 2.3l-3.8 3.8-2.8.5z"/></symbol>
 <symbol id="i-risk" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M12 10v4.5"/><circle cx="12" cy="17.6" r=".8"/></symbol>
+<symbol id="i-planner" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.5"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
 
@@ -101,6 +102,7 @@
       <h3 class="menu-group-title">یادگیری و سرگرمی</h3>
       <a class="menu-item" style="--i:4" href="#/flash" data-v="flash" onclick="show('flash')"><span class="menu-ic c-pink"><svg aria-hidden="true"><use href="#i-cards"/></svg></span><span class="menu-tx"><b>فلش‌کارت</b><small>مرور ماده‌های مهم با روش لایتنر</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:5" href="#/quiz" data-v="quiz" onclick="show('quiz')"><span class="menu-ic c-green"><svg aria-hidden="true"><use href="#i-target"/></svg></span><span class="menu-tx"><b>کوییز حقوقی</b><small>خودت را با سؤال‌های واقعی بسنج</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:5" href="#/planner" data-v="planner" onclick="show('planner')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-planner"/></svg></span><span class="menu-tx"><b>برنامه مطالعه و شمارش معکوس</b><small>چند روز تا آزمون مانده و امروز چه بخوانی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:6" href="#/game" data-v="game" onclick="show('game')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-game"/></svg></span><span class="menu-tx"><b>بازی دادگاه لاوتیکا</b><small>پرونده شانسی، نقش شانسی و چند پایان</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:7" href="#/characters" data-v="characters" onclick="show('characters')"><span class="menu-ic c-violet"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="menu-tx"><b>شخصیت‌ها</b><small>قانون با قصه آدم‌های لاوتیکا</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
     </div>
@@ -238,6 +240,7 @@ async function viewHome(){
   <article class="card home-card" onclick="show('portal');goSection('divan')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><h3>آرای دیوان عدالت</h3><p>رأی هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری با جستجوی کامل</p></article>
   <article class="card home-card" onclick="show('portal');goSection('qavanin')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><h3>قانون، آیین‌نامه و بخشنامه</h3><p>متن خود قوانین و مقررات؛ جستجو کن و ماده موردنظرت را پیدا کن</p></article>
   <article class="card home-card" onclick="show('quiz')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>کوییز حقوقی</h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
+  <article class="card home-card" onclick="show('planner')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-planner"/></svg></span><h3>برنامه مطالعه و شمارش معکوس آزمون</h3><p>ارشد، وکالت یا قضاوت؛ چند روز مانده و هر روز هر درس چقدر بخوانی</p></article>
   <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، مهلت‌شمار و چک‌لیست‌ها</p></article>
   <article class="card home-card" onclick="show('forms')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><h3>نمونه‌فرم‌ها و قراردادها</h3><p>دادخواست، شکواییه، اظهارنامه، وکالت‌نامه و قرارداد آماده؛ رایگان دانلود کن</p></article>
   <article class="card home-card" onclick="show('risk')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-risk"/></svg></span><h3>چک‌کننده ریسک قرارداد</h3><p>متن اجاره، قرارداد کار یا مبایعه‌نامه را بچسبان؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود</p></article>
@@ -1029,5 +1032,6 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 <script src="js/help.js?v=20261216c"></script>
 <script src="js/forms.js?v=20261216c"></script>
 <script src="js/risk.js?v=20261216a"></script>
+<script src="js/planner.js?v=20261216a"></script>
 </body>
 </html>
