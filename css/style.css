@@ -1029,3 +1029,94 @@ html[data-theme="light"] .scr-reason{background:rgba(255,255,255,.75);border-col
  .scr-opt{min-height:54px;padding:13px 15px;font-size:1rem}
  .scr-reason{padding:12px 13px}
 }
+
+/* ---------- چک‌کننده ریسک قرارداد ---------- */
+.risk-sec .sec-head .form-ic{margin-bottom:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.risk-privacy{display:flex;gap:14px;align-items:center;margin:6px 0 20px;padding:18px 20px;border-radius:20px;text-align:right;
+ background:linear-gradient(150deg,rgba(47,191,113,.22),rgba(255,255,255,.05) 60%,rgba(120,92,228,.18));
+ border:1px solid rgba(47,191,113,.55);box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.3);
+ -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.risk-privacy .lx-ic{flex:0 0 auto;width:48px;height:48px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;
+ background:rgba(47,191,113,.25);border:1px solid rgba(47,191,113,.6)}
+.risk-privacy .lx-ic svg{width:26px!important;height:26px!important;fill:none;stroke:#7fe6ae;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.risk-privacy p{margin:0;line-height:2;font-weight:700}
+.risk-types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.risk-type{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;
+ font-family:inherit;font-size:1rem;font-weight:800;line-height:1.8;cursor:pointer;color:inherit;
+ min-height:60px;padding:12px 14px;border-radius:16px;
+ background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+ border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+ -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+ transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.risk-type:hover{transform:translateY(-2px);border-color:rgba(155,133,255,.75)}
+.risk-type.on{border-color:#f5c542;background:linear-gradient(155deg,rgba(245,197,66,.24),rgba(120,92,228,.2))}
+.risk-type .menu-ic{flex:0 0 auto}
+.risk-sec textarea{min-height:220px}
+.risk-sec .wizard-nav .btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.risk-score-card{margin-top:22px;border-top:5px solid rgba(155,133,255,.7)}
+.risk-score-card.risk-low{border-top-color:#2fbf71}
+.risk-score-card.risk-mid{border-top-color:#f5c542}
+.risk-score-card.risk-high{border-top-color:#ff7a90}
+.risk-score-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.risk-score-num{flex:0 0 auto;width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.3);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.35)}
+.risk-score-num b{font-size:2.3rem;line-height:1.15}
+.risk-score-num small{color:var(--muted,#aeb8cc);font-weight:700}
+.risk-low .risk-score-num{border-color:rgba(47,191,113,.75)}
+.risk-mid .risk-score-num{border-color:rgba(245,197,66,.8)}
+.risk-high .risk-score-num{border-color:rgba(255,122,144,.85)}
+.risk-score-top>div:last-child{flex:1 1 240px;min-width:0}
+.risk-score-top h3{margin:0 0 6px;font-size:1.3rem}
+.risk-bar{height:14px;border-radius:999px;margin:20px 0 6px;overflow:hidden;
+ background:linear-gradient(90deg,rgba(47,191,113,.35),rgba(245,197,66,.35) 50%,rgba(255,90,120,.4));
+ border:1px solid rgba(255,255,255,.22)}
+.risk-bar span{display:block;height:100%;border-radius:999px;transition:width .6s ease;
+ background:linear-gradient(90deg,#2fbf71,#f5c542 55%,#ff5a78)}
+.risk-bar-labels{display:flex;justify-content:space-between;color:var(--muted,#aeb8cc);font-size:.85rem;font-weight:700;margin-bottom:10px}
+.risk-group-title{margin:26px 0 12px;font-size:1.18rem}
+.risk-list{display:flex;flex-direction:column;gap:10px}
+.risk-find{display:flex;gap:12px;align-items:flex-start;text-align:right;line-height:2;padding:15px 16px;border-radius:16px;
+ background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.035));
+ border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+ -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.risk-find-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.risk-find-ic svg{width:21px!important;height:21px!important;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.risk-find.risk-danger{border-color:rgba(255,122,144,.6)}
+.risk-find.risk-danger .risk-find-ic{background:rgba(255,90,120,.22);color:#ffb3c0;border:1px solid rgba(255,122,144,.65)}
+.risk-find.risk-missing{border-color:rgba(245,197,66,.55)}
+.risk-find.risk-missing .risk-find-ic{background:rgba(245,197,66,.2);color:#ffe08a;border:1px solid rgba(245,197,66,.6)}
+.risk-find.risk-good{border-color:rgba(47,191,113,.5)}
+.risk-find.risk-good .risk-find-ic{background:rgba(47,191,113,.2);color:#7fe6ae;border:1px solid rgba(47,191,113,.6)}
+.risk-find-tx{min-width:0}
+.risk-find-tx b{font-size:1.05rem}
+.risk-find-tx p{margin:2px 0 0;color:var(--muted,#aeb8cc)}
+.risk-find-tx .risk-fix{color:inherit}
+.risk-highlight{max-height:420px;overflow:auto}
+.risk-mark{background:rgba(255,90,120,.45);color:#fff;border-radius:5px;padding:0 3px;
+ box-shadow:0 0 0 1px rgba(255,122,144,.8);font-weight:800}
+html[data-theme="light"] .risk-privacy{background:linear-gradient(150deg,rgba(47,191,113,.18),rgba(255,255,255,.8) 60%,rgba(120,92,228,.12));
+ border-color:rgba(20,140,80,.5);color:#16233A}
+html[data-theme="light"] .risk-privacy .lx-ic svg{stroke:#0d7a45}
+html[data-theme="light"] .risk-type{background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(238,241,251,.7));
+ border-color:rgba(90,70,180,.35);color:#16233A}
+html[data-theme="light"] .risk-type.on{border-color:#d9a400;background:linear-gradient(155deg,#fff3cf,#e9e2ff)}
+html[data-theme="light"] .risk-find{background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(238,241,251,.65));
+ border-color:rgba(90,70,180,.28);color:#16233A}
+html[data-theme="light"] .risk-find-tx p{color:#4A5A75}
+html[data-theme="light"] .risk-find-tx .risk-fix{color:#16233A}
+html[data-theme="light"] .risk-find.risk-danger .risk-find-ic{color:#b3122f}
+html[data-theme="light"] .risk-find.risk-missing .risk-find-ic{color:#8a6200}
+html[data-theme="light"] .risk-find.risk-good .risk-find-ic{color:#0d7a45}
+html[data-theme="light"] .risk-mark{background:#ffd7de;color:#8a1030;box-shadow:0 0 0 1px rgba(200,30,70,.55)}
+html[data-theme="light"] .risk-bar{border-color:rgba(90,70,180,.3)}
+html[data-theme="light"] .risk-score-num{background:linear-gradient(155deg,#fff,rgba(238,241,251,.7))}
+@media(max-width:650px){
+ .risk-types{grid-template-columns:1fr}
+ .risk-privacy{padding:15px 16px}
+ .risk-score-num{width:88px;height:88px}
+ .risk-score-num b{font-size:1.9rem}
+ .risk-find{padding:13px 13px}
+ .risk-sec .wizard-nav .btn{min-width:100%}
+}

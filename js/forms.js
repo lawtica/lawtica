@@ -839,6 +839,12 @@ window.viewForms=function(){
   <p>نمی‌دانی جای خالی‌ها را چطور پر کنی؟ سؤال‌ها را یکی‌یکی و به زبان ساده جواب بده؛ متن آماده کپی، دانلود و چاپ تحویل بگیر.</p></div>
   <div class="wizard-hero-btns">${WIZ_ORDER.map(id=>{const f=FORMS.find(x=>x.id===id);return f?`<button type="button" class="btn small ghost" onclick="startWizard('${id}')">${f.title}</button>`:''}).join('')}</div>
  </div>
+ <div class="wizard-hero">
+  <span class="menu-ic c-pink form-ic"><svg aria-hidden="true"><use href="#i-risk"/></svg></span>
+  <div class="wizard-hero-tx"><h3>چک‌کننده ریسک قرارداد</h3>
+  <p>قراردادی برای امضا جلویت گذاشته‌اند؟ متنش را بچسبان تا بندهای جاافتاده و عبارت‌های خطرناکش را قبل از امضا نشانت بدهیم؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود.</p></div>
+  <div class="wizard-hero-btns"><a class="btn small" href="#/risk" onclick="show('risk')">بررسی ریسک قرارداد</a></div>
+ </div>
  <form class="pform form-search" onsubmit="return false"><input id="formQ" type="search" placeholder="جستجو در نمونه‌فرم‌های لاوتیکا… مثلاً چک، اجاره، مهریه" value="${esc(formQ)}" oninput="formQ=this.value;drawForms()" aria-label="جستجو در نمونه‌فرم‌ها"></form>
  <div class="filters" id="formsChips">${chips.map(c=>`<button class="chip" data-cat="${c.id}" onclick="setFormCat('${c.id}')">${c.name} <b class="chip-n">${fa(c.n)}</b></button>`).join('')}</div>
  <div class="grid" id="formsGrid"></div>
