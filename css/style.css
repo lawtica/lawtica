@@ -990,3 +990,42 @@ html[data-theme="light"] .wizard-error{background:#ffe9ee;color:#8a1030;border-c
  .wizard-hero-btns .btn{flex:1 1 100%}
  .wizard-q{font-size:1.16rem}
 }
+
+/* ---------- تست «آیا حق دارم؟» ---------- */
+.scr-hero{margin:18px 0 22px}
+.scr-hero .help-ic{margin-bottom:0;flex:0 0 auto}
+.scr-opts,.scr-pick{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.scr-opt{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:right;
+ font-family:inherit;font-size:1.02rem;font-weight:800;line-height:1.9;cursor:pointer;color:inherit;
+ min-height:56px;padding:14px 18px;border-radius:16px;
+ background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+ border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+ -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+ transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.scr-opt:hover{transform:translateY(-2px);border-color:rgba(155,133,255,.75)}
+.scr-opt:active{transform:scale(.99)}
+.scr-opt.sel{border-color:#f5c542;background:linear-gradient(155deg,rgba(245,197,66,.22),rgba(120,92,228,.18))}
+.scr-pick-ic{width:44px;height:44px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.scr-pick-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scr-result{border-top:5px solid rgba(155,133,255,.7)}
+.scr-result.scr-good{border-top-color:#2fbf71}
+.scr-result.scr-mid{border-top-color:#f5c542}
+.scr-result.scr-hard{border-top-color:#ff7a90}
+.scr-result h3{margin:20px 0 10px}
+.scr-reasons{list-style:none;display:flex;flex-direction:column;gap:10px}
+.scr-reason{display:flex;gap:12px;align-items:flex-start;line-height:2;padding:13px 16px;border-radius:14px;
+ background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.scr-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+ font-weight:900;margin-top:3px;background:rgba(120,92,228,.35);border:1px solid rgba(155,133,255,.6)}
+.scr-reason.ok .scr-mark{background:rgba(47,191,113,.28);border-color:rgba(47,191,113,.7)}
+.scr-reason.warn .scr-mark{background:rgba(245,197,66,.25);border-color:rgba(245,197,66,.7)}
+.scr-reason.bad .scr-mark{background:rgba(255,122,144,.22);border-color:rgba(255,122,144,.7)}
+html[data-theme="light"] .scr-opt{background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(238,241,251,.7));
+ border-color:rgba(90,70,180,.35);color:#16233A}
+html[data-theme="light"] .scr-opt.sel{border-color:#d9a400;background:linear-gradient(155deg,#fff3cf,#e9e2ff)}
+html[data-theme="light"] .scr-reason{background:rgba(255,255,255,.75);border-color:rgba(90,70,180,.25);color:#16233A}
+@media(max-width:650px){
+ .scr-hero{padding:18px 16px}
+ .scr-opt{min-height:54px;padding:13px 15px;font-size:1rem}
+ .scr-reason{padding:12px 13px}
+}
