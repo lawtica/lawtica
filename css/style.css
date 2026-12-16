@@ -618,3 +618,15 @@ html[data-theme="light"] .app-banner{color:#241d4d}
 
 /* Remove star dots */
 .stars{background-image:none!important}
+
+/* Signature page transition: purple light sweep + rise */
+.view-out{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px);transition:opacity .18s ease,transform .18s ease,filter .18s ease}
+.view-in{animation:lawticaIn .55s cubic-bezier(.2,.8,.25,1)}
+@keyframes lawticaIn{0%{opacity:0;transform:translateY(34px) scale(.98);filter:blur(10px)}55%{filter:blur(0)}100%{opacity:1;transform:none}}
+#view{position:relative}
+#view::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:24px;
+ background:linear-gradient(115deg,transparent 30%,rgba(155,133,255,.28) 50%,transparent 70%);background-size:250% 100%}
+#view.view-in::after{animation:sweep .7s ease}
+@keyframes sweep{0%{opacity:1;background-position:120% 0}100%{opacity:0;background-position:-120% 0}}
+.dock a span,.nav-links a{transition:transform .35s cubic-bezier(.2,.8,.25,1.6)}
+.dock a:active span{transform:translateY(-7px) scale(1.35) rotate(-8deg)}
