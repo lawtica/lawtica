@@ -43,7 +43,7 @@ html[data-theme="light"] .notebox{background:rgba(120,92,228,.10)}
 html[data-theme="light"] .notebox.exam{background:rgba(16,185,129,.10)}
 .dclose{float:left;background:#2b3d5c;color:#fff;border:0;padding:10px 18px;border-radius:9px;font-family:inherit;cursor:pointer}
 .fallback{background:#2a1e5c;border:1px solid #785CE4;border-radius:14px;padding:20px;line-height:2.1}
-@media(max-width:650px){.dpanel{inset:2% 1%}}
+@media(max-width:650px){.dpanel{inset:2% 1%}#doc-tabs{gap:6px}#doc-tabs .tab{padding:8px 12px;font-size:.92rem;flex:0 1 auto;max-width:100%}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"لاوتیکا","alternateName":"LAWTICA","inLanguage":"fa","sameAs":["https://t.me/Lawtica","https://instagram.com/lawtica.ir"]}
@@ -408,18 +408,10 @@ async function openDoc(kind,id){
   $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
   <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')}${d.date?' · 🗓 '+(d.section==='akhbar'?'تاریخ انتشار: ':'')+jalaliFa(d.date):''}
   ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
-  ${noteBoxes(d)}
   <div class="dbody">${esc(d.body)}</div>
   <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow noopener" target="_blank">نسخه منبع</a></p>`;
  }catch(e){$('#detail').innerHTML=FALLBACK}}
 
-function noteBoxes(d){
- if(d.plain||d.exam)return `<div class="notebox"><b>💡 به زبان ساده: این سند چی کار کرد؟</b>${esc(d.plain)}</div>
- <div class="notebox exam"><b>🎯 نکته آزمونی</b>${esc(d.exam)}</div>`;
- if(['vahdat','mashverati','neshast','divan','divant','qavanin','dadgah'].includes(d.section))
-  return `<div class="notebox pending"><b>💡 به زبان ساده: این سند چی کار کرد؟</b>در حال آماده‌سازی است؛ متن کامل سند پایین آمده است.</div>
- <div class="notebox exam pending"><b>🎯 نکته آزمونی</b>در حال آماده‌سازی است.</div>`;
- return ''}
 
 /* ---------- کوییز ---------- */
 function viewQuiz(){
@@ -1063,7 +1055,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261217notes"></script>
+<script src="js/features.js?v=20261217tabs"></script>
 <script src="js/game.js"></script>
 <script src="js/help.js?v=20261217audit"></script>
 <script src="js/forms.js?v=20261217audit"></script>

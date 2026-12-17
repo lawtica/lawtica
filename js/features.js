@@ -115,7 +115,6 @@ window.openDoc=async function(kind,id){
   $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
   <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')} · 🗓 ${fa(d.date||'')}
   ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
-  ${typeof noteBoxes==='function'?noteBoxes(d):''}
   <div class="prow" style="margin:14px 0">
    <button class="btn small ghost" onclick="copyCite()">📋 کپی ارجاع</button>
    <button class="btn small ghost" onclick="printDoc()">🖨 چاپ سند</button>
@@ -125,7 +124,7 @@ window.openDoc=async function(kind,id){
    ${docState.articles.length?`<span class="prow" style="flex:1"><input id="jump-art" inputmode="numeric" placeholder="شماره ماده" style="max-width:130px;padding:10px;border-radius:9px;border:1px solid #3a4d6e;background:#0d1622;color:#fff;font-family:inherit">
    <button class="btn small" onclick="jumpArticle()">پرش به ماده</button></span>`:''}
   </div>
-  <nav class="tabs" id="doc-tabs">${[['text','متن سند'],['toc','ساختار و فهرست مواد'],['rels','ارتباط‌ها'],['terms','اصطلاحات'],['related','اسناد مرتبط']].map(([k,t])=>`<button class="tab ${k==='text'?'on':''}" data-tab="${k}" onclick="docTab('${k}')">${t}</button>`).join('')}</nav>
+  <nav class="tabs" id="doc-tabs">${[['text','متن سند'],['toc','ساختار و فهرست مواد'],['rels','ارتباط‌ها'],['terms','اصطلاحات'],['related','اسناد مرتبط'],['plain','💡 به زبان ساده'],['exam','🎯 نکته آزمونی']].filter(([k])=>!['plain','exam'].includes(k)||['vahdat','mashverati','neshast','divan','divant','qavanin','dadgah'].includes(d.section)||d.plain||d.exam).map(([k,t])=>`<button class="tab ${k==='text'?'on':''}" data-tab="${k}" onclick="docTab('${k}')">${t}</button>`).join('')}</nav>
   <div id="doc-pane"></div>
   <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow noopener" target="_blank">نسخه منبع</a> · ارجاع: ${esc(cite)}</p>`;
   docState.cite=cite;docTab('text');
@@ -145,7 +144,10 @@ window.jumpArticle=function(){const n=normFa($('#jump-art').value).trim();if(!n)
 window.docTab=async function(tab){if(!docState)return;
  document.querySelectorAll('#doc-tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const pane=$('#doc-pane'),d=docState.d;pane.style.fontSize=docFont+'%';
- if(tab==='text'){pane.innerHTML=docState.articles.length?
+ if(tab==='plain'||tab==='exam'){const isPlain=tab==='plain';const txt=isPlain?d.plain:d.exam;
+  pane.innerHTML=txt?`<div class="notebox${isPlain?'':' exam'}"><b>${isPlain?'💡 به زبان ساده: این سند چی کار کرد؟':'🎯 نکته آزمونی'}</b>${esc(txt)}</div>`
+   :`<div class="notebox${isPlain?'':' exam'} pending"><b>${isPlain?'💡 به زبان ساده: این سند چی کار کرد؟':'🎯 نکته آزمونی'}</b>در حال آماده‌سازی است؛ متن کامل سند در تب «متن سند» است.</div>`}
+ else if(tab==='text'){pane.innerHTML=docState.articles.length?
   docState.articles.map(a=>{const n=normFa(a.label).replace(/\D/g,'');
    return `<div class="dbody" data-art="${n}" style="margin:10px 0"><b style="color:#f5c542">${esc(a.label)}</b>\n${esc(a.text)}</div>`}).join('')
   :`<div class="dbody">${esc(d.body||'')}</div>`}
