@@ -276,6 +276,8 @@ h1 .grad{background-size:220% 100%;animation:shine 5s linear infinite}
 @keyframes sk{to{background-position:-220% 0}}
 .tabs{position:sticky;top:74px;z-index:20;background:rgba(11,20,32,.82);backdrop-filter:blur(14px);
  padding:10px;border:1px solid var(--border);border-radius:20px}
+/* Document tabs stay in place above the text; never float over it while scrolling (Mostafa 2026-12-17) */
+#doc-tabs{position:static;top:auto;z-index:auto}
 .tab{transition:.25s}.tab:hover{transform:translateY(-2px);border-color:var(--purple2)}
 .tab.on{box-shadow:var(--glow)}
 #view>section{animation:viewin .5s cubic-bezier(.2,.7,.3,1)}
