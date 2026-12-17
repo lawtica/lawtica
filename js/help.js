@@ -467,10 +467,12 @@ window.screenPicker=function(){scrState=null;location.hash='#/help/test';
  $('#view').innerHTML=`<section class="wizard-sec"><button class="btn small ghost" onclick="location.hash='#/help';viewHelp()">→ همه موقعیت‌ها</button>
  <div class="card wizard-card" style="margin-top:16px"><span class="menu-ic c-gold help-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
  <h2>تست «آیا حق دارم؟»</h2><p class="wizard-intro">موضوعت را انتخاب کن؛ با چند سؤال ساده و در حدود دو دقیقه، یک تصویر صادقانه از وضعیتت می‌گیری: کجای کارت محکم است، کجا ضعیف است و قدم بعدی چیست.</p>
- <div class="scr-pick">${Object.keys(SCREEN).map(id=>{const h=HELP.find(x=>x.id===id);
-  return `<button type="button" class="scr-opt" onclick="startScreen('${id}')"><span class="menu-ic ${h.color} scr-pick-ic"><svg aria-hidden="true"><use href="#i-${h.icon}"/></svg></span>${h.title}</button>`}).join('')}</div>
+ <form class="pform form-search" onsubmit="return false"><input type="search" placeholder="جستجو در تست‌ها… مثلاً چک، مهریه، اجاره" value="${esc(scrQ)}" oninput="scrQ=this.value;screenPicker()" aria-label="جستجو در تست آیا حق دارم"></form>
+ <div class="scr-pick ${scrExpanded?'compact-scroll':''}">${Object.keys(SCREEN).filter(id=>{const h=HELP.find(x=>x.id===id);const n=String(scrQ||'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();return !n||(h.title+' '+h.short).replace(/ي/g,'ی').replace(/ك/g,'ک').includes(n)}).slice(0,(scrExpanded||scrQ)?99:6).map(id=>{const h=HELP.find(x=>x.id===id);
+  return `<button type="button" class="scr-opt" onclick="startScreen('${id}')"><span class="menu-ic ${h.color} scr-pick-ic"><svg aria-hidden="true"><use href="#i-${h.icon}"/></svg></span>${h.title}</button>`}).join('')||'<p class="hint">تستی با این جستجو پیدا نشد.</p>'}</div>
+ ${scrQ?'':compactBar(scrExpanded,Object.keys(SCREEN).length,6,"scrExpanded=!scrExpanded;screenPicker()")}
  <div class="help-warn">${SCR_DISCLAIMER}</div></div></section>`;
- window.scrollTo({top:0,behavior:'instant'})};
+ if(scrQ){const i=document.querySelector('.wizard-card input[type=search]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}else window.scrollTo({top:0,behavior:'instant'})};
 function renderScreen(){const sc=SCREEN[scrState.id],h=HELP.find(x=>x.id===scrState.id);
  if(scrState.step>=sc.qs.length){renderScreenResult();return}
  const q=sc.qs[scrState.step],os=scrOpts(q),n=sc.qs.length;
@@ -519,9 +521,13 @@ function linkBtn(l){
  if(t==='tool')return `<button class="btn small ghost" onclick="show('tools');setTimeout(()=>{const e=document.getElementById('${a}');if(e)e.scrollIntoView({behavior:'smooth'})},80)">${label}</button>`;
  if(t==='calc')return `<button class="btn small ghost" onclick="show('tools')">${label}</button>`;
  return `<button class="btn small ghost" onclick="show('portal');goSection('all',{q:'${a}'})">${label}</button>`}
-window.filterHelp=function(q){const n=String(q||'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();let vis=0;
- document.querySelectorAll('.help-card').forEach(c=>{const show=!n||c.dataset.search.replace(/ي/g,'ی').replace(/ك/g,'ک').includes(n);
-  c.style.display=show?'':'none';if(show)vis++});
+let helpExpanded=false,scrExpanded=false,scrQ='';
+window.toggleHelpMore=function(){helpExpanded=!helpExpanded;viewHelp()};
+window.filterHelp=function(q){const n=String(q||'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();let vis=0,shown=0;
+ document.querySelectorAll('.help-card').forEach(c=>{const match=!n||c.dataset.search.replace(/ي/g,'ی').replace(/ك/g,'ک').includes(n);
+  const show=match&&(!(!n&&!helpExpanded)||shown<6);c.style.display=show?'':'none';if(match)vis++;if(show)shown++});
+ const grid=document.getElementById('helpGrid');if(grid)grid.classList.toggle('compact-scroll',helpExpanded&&!n);
+ const bar=document.getElementById('helpMore');if(bar)bar.innerHTML=n?'':compactBar(helpExpanded,HELP.length,6,'toggleHelpMore()');
  const none=document.getElementById('helpNone');if(none)none.hidden=vis>0};
 window.viewHelp=function(id){
  const h=HELP.find(x=>x.id===id);
@@ -533,13 +539,14 @@ window.viewHelp=function(id){
   <div class="card wizard-hero scr-hero"><span class="menu-ic c-gold help-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span>
    <div class="wizard-hero-tx"><h3>تست «آیا حق دارم؟»</h3>
    <p>در حدود دو دقیقه و با چند سؤال ساده، صادقانه ببین پرونده‌ات چقدر محکم است و قدم بعدی دقیقاً چیست؛ بدون وعده و بدون قطعیت دروغین.</p></div>
-   <div class="wizard-hero-btns">${Object.keys(SCREEN).map(id=>{const x=HELP.find(y=>y.id===id);
+   <div class="wizard-hero-btns ${scrExpanded?'compact-scroll':''}">${Object.keys(SCREEN).slice(0,scrExpanded?99:6).map(id=>{const x=HELP.find(y=>y.id===id);
     return `<button type="button" class="btn small" onclick="startScreen('${id}')">${x.title}</button>`}).join('')}
+   <button type="button" class="btn small ghost" onclick="scrExpanded=!scrExpanded;viewHelp()">${scrExpanded?'بستن ↑':'نمایش همهٔ '+fa(Object.keys(SCREEN).length)+' تست ↓'}</button>
    <button type="button" class="btn small ghost" onclick="screenPicker()">شروع تست</button></div></div>
-  <div class="grid">${HELP.map(x=>`<article class="card home-card help-card" data-search="${x.title} ${x.short}" onclick="location.hash='#/help/${x.id}';viewHelp('${x.id}')">
+  <div class="grid" id="helpGrid">${HELP.map(x=>`<article class="card home-card help-card" data-search="${x.title} ${x.short}" onclick="location.hash='#/help/${x.id}';viewHelp('${x.id}')">
    <span class="menu-ic ${x.color} help-ic"><svg aria-hidden="true"><use href="#i-${x.icon}"/></svg></span>
-   <h3>${x.title}</h3><p>${x.short}</p><span class="more">راهنمای قدم‌به‌قدم ←</span></article>`).join('')}</div>${WARN}</section>`;
-  return}
+   <h3>${x.title}</h3><p>${x.short}</p><span class="more">راهنمای قدم‌به‌قدم ←</span></article>`).join('')}</div><div id="helpMore"></div>${WARN}</section>`;
+  filterHelp('');return}
  $('#view').innerHTML=`<section class="help-detail">
   <button class="btn small ghost" onclick="location.hash='#/help';viewHelp()">→ همه موقعیت‌ها</button>
   <div class="sec-head" style="margin-top:16px"><span class="menu-ic ${h.color} help-ic"><svg aria-hidden="true"><use href="#i-${h.icon}"/></svg></span>

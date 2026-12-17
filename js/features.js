@@ -374,13 +374,15 @@ window.calcCourtFee=function(){const a=num($('#hd-amount').value),st=$('#hd-stag
 const origTools=window.viewTools;
 window.viewTools=function(){origTools();
  const grid=document.querySelector('.calc-grid');
- if(grid)grid.insertAdjacentHTML('beforeend',extraCalcs())};
+ if(grid)grid.insertAdjacentHTML('beforeend',extraCalcs());
+ if(window.applyCompactTools)applyCompactTools()};
 const origHome=window.viewHome;
 window.viewHome=async function(){await origHome();
  const grid=document.querySelector('#view .grid');
  if(grid){grid.insertAdjacentHTML('beforeend',
  `<article class="card home-card" onclick="show('research')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-research"/></svg></span><h3>میز پژوهش حقوقی</h3><p>ارتباط سندها با دلیل ارتباط، پرونده من و مقایسه کنار هم</p></article>
-  <article class="card home-card" onclick="show('flash')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-cards"/></svg></span><h3>فلش‌کارت مواد قانونی</h3><p>مرور لایتنر ماده‌های مهم؛ امروز ${fa(dueCards().length)} کارت سررسید شده</p></article>`)}
+  <article class="card home-card" onclick="show('flash')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-cards"/></svg></span><h3>فلش‌کارت مواد قانونی</h3><p>مرور لایتنر ماده‌های مهم؛ امروز ${fa(dueCards().length)} کارت سررسید شده</p></article>`);
+  if(window.applyCompactHome)applyCompactHome()}
  const firstSection=document.querySelector('#view section');
  if(firstSection){const c=CARDS[Math.floor(Math.random()*CARDS.length)];
   firstSection.insertAdjacentHTML('afterend',

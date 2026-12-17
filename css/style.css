@@ -1265,3 +1265,19 @@ html[data-theme="light"] .help-card::after,html[data-theme="light"] .form-card::
 .seccard .cnt{background:linear-gradient(120deg,var(--purple2,#785CE4),#b79cff);
  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 @media (prefers-reduced-motion:reduce){.tool,.calc{transition:none}.tool:hover,.calc:hover{transform:none}}
+
+/* ===== Compact lists site-wide (Mostafa 2026-12-17): long lists stay short, searchable, internally scrollable ===== */
+.compact-scroll{max-height:72vh;overflow-y:auto;overscroll-behavior:contain;padding:6px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.compact-bar{display:flex;justify-content:center;margin:16px 0 6px}
+.compact-bar .btn{min-height:50px;padding-inline:26px}
+.filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:0 0 auto}
+.cats{display:flex;overflow-x:auto;gap:14px;padding:4px 4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cats::-webkit-scrollbar{display:none}
+.cats .cat{flex:0 0 min(240px,72vw)}
+.scr-pick{display:grid;gap:10px}
+.scr-pick.compact-scroll{max-height:58vh}
+.wizard-hero-btns.compact-scroll{max-height:46vh}
+#tools.compact-scroll,.calc-grid.compact-scroll{max-height:78vh}
+@media(max-width:650px){.compact-scroll{max-height:68vh}.scr-pick.compact-scroll{max-height:54vh}}

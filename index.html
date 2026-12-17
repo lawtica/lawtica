@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261217tabsfix">
+<link rel="stylesheet" href="css/style.css?v=20261217compact">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -237,6 +237,12 @@ function show(v){curView=v;const vw=$('#view');vw.style.setProperty('--tx',(tapX
  view.classList.remove('view-in');void view.offsetWidth;view.classList.add('view-in');animateCards(view);
  window.scrollTo({top:0,behavior:'instant'})}
 
+/* ---------- فهرست‌های جمع‌وجور: قانون کلی سایت (مصطفی ۲۰۲۶-۱۲-۱۷) ----------
+ هر فهرست بلند: اول چند مورد + جستجو/دسته + «نمایش همه» با اسکرول داخلی؛ صفحه دراز نمی‌شود. */
+window.COMPACT_N=6;
+window.compactBar=function(expanded,total,shown,onclick){
+ if(total<=shown&&!expanded)return '';
+ return `<div class="compact-bar"><button type="button" class="btn ghost" onclick="${onclick}">${expanded?'بستن و جمع‌کردن ↑':'نمایش همهٔ '+fa(total)+' مورد ↓'}</button></div>`};
 /* ---------- خانه ---------- */
 function articleCard(a){return `<article class="card"><span class="tag">${catName(a.category)}</span>
  <h3><a href="javascript:void(0)" onclick="openArticle('${a.id}')">${a.title}</a></h3><p>${a.excerpt}</p>
@@ -248,10 +254,15 @@ const SEC_ICONS={vahdat:'scale',mashverati:'chat',neshast:'users',dadgah:'gavel'
 function lxIcon(n){return `<span class="lx-ic"><svg aria-hidden="true"><use href="#i-${n}"/></svg></span>`}
 function catIcon(id){return lxIcon(CAT_ICONS[id]||'book')}
 function secIcon(k){return lxIcon(SEC_ICONS[k]||'scale')}
+let homeExpanded=false;
+window.applyCompactHome=function(){const cards=document.querySelectorAll('#homeGrid .home-card');
+ cards.forEach((c,i)=>{c.style.display=(!homeExpanded&&i>=6)?'none':''});
+ const g=document.getElementById('homeGrid');if(g)g.classList.toggle('compact-scroll',homeExpanded);
+ const bar=document.getElementById('homeMore');if(bar)bar.innerHTML=compactBar(homeExpanded,cards.length,6,"homeExpanded=!homeExpanded;applyCompactHome()")};
 async function viewHome(){
  $('#view').innerHTML=`
  <section><div class="sec-head"><h2>بخش‌های لاوتیکا</h2></div>
- <div class="grid">
+ <div class="grid ${homeExpanded?'compact-scroll':''}" id="homeGrid">
   <article class="card home-card" onclick="show('help')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span><h3>مشکل حقوقی داری؟</h3><p>۴۲ موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست</p></article>
   <article class="card home-card" onclick="show('articles')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>مقاله‌ها</h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
   <article class="card home-card" onclick="show('portal')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><h3>مرجع حقوقی</h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
@@ -264,7 +275,7 @@ async function viewHome(){
   <article class="card home-card" onclick="show('risk')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-risk"/></svg></span><h3>چک‌کننده ریسک قرارداد</h3><p>متن اجاره، قرارداد کار یا مبایعه‌نامه را بچسبان؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود</p></article>
   <article class="card home-card" onclick="show('characters')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>شخصیت‌های لاوتیکا</h3><p>عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی</p></article>
   <article class="card home-card" onclick="show('game')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span><h3>بازی دادگاه لاوتیکا</h3><p>پرونده و نقش شانسی و چند پایان متفاوت؛ در سایت و اپ بازی کن</p></article>
- </div></section>
+ </div><div id="homeMore"></div></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
  ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');filterArticles('${c.id}')"><div class="icon">${catIcon(c.id)}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
  </div></section>
@@ -278,6 +289,7 @@ async function viewHome(){
  <a class="btn" href="https://t.me/Lawtica" target="_blank" rel="noopener"><img class="soc-icon" src="assets/telegram.svg" alt="تلگرام" width="20" height="20"> تلگرام <span dir="ltr">@Lawtica</span></a>
  <a class="btn ghost" href="https://instagram.com/lawtica.ir" target="_blank" rel="noopener"><img class="soc-icon" src="assets/instagram.svg?v=2" alt="اینستاگرام" width="20" height="20"> اینستاگرام <span dir="ltr">@lawtica.ir</span></a>
  </div></div></section>`;
+ applyCompactHome();
  loadPortalHome();
 }
 function animateCount(el,target){const t0=performance.now(),dur=1400;
@@ -321,22 +333,25 @@ async function loadPortalHome(){
 }
 
 /* ---------- مقاله‌ها ---------- */
-let artCat='all',artQ='';
+let artCat='all',artQ='',artExpanded=false;
 function viewArticles(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>مقاله‌ها</h2><p id="acount"></p></div>
- <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" value="${esc(artQ)}" oninput="artQ=this.value;drawArticles()"></form>
- <div class="filters" id="afilters"></div><div class="grid" id="agrid"></div></section>`;
+ <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" value="${esc(artQ)}" oninput="artQ=this.value;artExpanded=false;drawArticles()"></form>
+ <div class="filters" id="afilters"></div><div class="grid" id="agrid"></div><div id="amore"></div></section>`;
  $('#afilters').innerHTML=`<button class="chip" data-cat="all" onclick="filterArticles('all')">همه</button>`+
   CATEGORIES.map(c=>`<button class="chip" data-cat="${c.id}" onclick="filterArticles('${c.id}')">${c.icon} ${c.name}</button>`).join('');
  drawArticles();
 }
-function filterArticles(c){artCat=c;drawArticles()}
+function filterArticles(c){artCat=c;artExpanded=false;drawArticles()}
 function drawArticles(){const g=$('#agrid');if(!g)return;
  document.querySelectorAll('#afilters .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===artCat));
  const norm=t=>String(t).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
  const list=ARTICLES.filter(a=>(artCat==='all'||a.category===artCat)&&
   norm(a.title+a.excerpt+catName(a.category)+a.situation+a.answer).includes(norm(artQ.trim())));
- g.innerHTML=list.length?list.map(articleCard).join(''):'<div class="empty">🔍 مقاله‌ای پیدا نشد.</div>';
+ const shown=artExpanded?list:list.slice(0,6);
+ g.className='grid'+(artExpanded?' compact-scroll':'');
+ g.innerHTML=shown.length?shown.map(articleCard).join(''):'<div class="empty">🔍 مقاله‌ای پیدا نشد.</div>';
+ const am=$('#amore');if(am)am.innerHTML=compactBar(artExpanded,list.length,shown.length,"artExpanded=!artExpanded;drawArticles()");
  $('#acount').textContent=fa(list.length)+' مقاله'}
 function openArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;
  $('#detail').innerHTML=`<span class="tag">${catName(a.category)}</span><h2 style="line-height:1.9">${a.title}</h2>
@@ -442,15 +457,28 @@ function viewQuiz(){
 }
 
 /* ---------- ابزار ---------- */
+let calcExpanded=false,checkExpanded=false,toolQ='';
+window.applyCompactTools=function(){
+ const q=String(toolQ||'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+ const filt=(sel,expanded,limit,barId,toggle)=>{
+  const els=[...document.querySelectorAll(sel)];let vis=0,total=0;
+  els.forEach(el=>{const match=!q||el.textContent.replace(/ي/g,'ی').replace(/ك/g,'ک').includes(q);
+   if(match)total++;const show=match&&(expanded||!!q||vis<limit);el.style.display=show?'':'none';if(show)vis++});
+  const grid=els[0]&&els[0].parentElement;if(grid)grid.classList.toggle('compact-scroll',expanded&&!q);
+  const bar=document.getElementById(barId);if(bar)bar.innerHTML=q?'':compactBar(expanded,total,Math.min(limit,total),toggle)};
+ filt('.calc-grid .calc',calcExpanded,4,'calcMore',"calcExpanded=!calcExpanded;applyCompactTools()");
+ filt('#tools .tool',checkExpanded,4,'checkMore',"checkExpanded=!checkExpanded;applyCompactTools()")};
 function viewTools(){coinEdited=false;
  $('#view').innerHTML=`<section><div class="sec-head"><h2>ابزارهای حقوقی</h2><p>ماشین‌حساب‌های کاربردی؛ محاسبه تقریبی است و جای رأی دادگاه و مشاوره وکیل را نمی‌گیرد.</p></div>
- ${calcHTML()}
+ <form class="pform form-search" onsubmit="return false"><input id="toolQ" type="search" placeholder="جستجو در ماشین‌حساب‌ها و چک‌لیست‌ها… مثلاً ارث، مهریه، چک" value="${esc(toolQ)}" oninput="toolQ=this.value;applyCompactTools()" aria-label="جستجو در ابزارها"></form>
+ ${calcHTML()}<div id="calcMore"></div>
  <div class="sec-head"><h2>چک‌لیست‌ها</h2><p>تیک بزن، کپی کن یا چاپ بگیر.</p></div>
  <div id="tools">${TOOLS.map(t=>`<div class="tool" id="${t.id}"><h3>${t.icon} ${t.title}</h3><p>${t.desc}</p>
  <ul class="check">${t.items.map((it,idx)=>`<li data-tool="${t.id}" data-idx="${idx}"><span class="box"></span><span>${it}</span></li>`).join('')}</ul>
  <div class="tool-actions"><button class="btn small" data-copy="${t.id}">📋 کپی چک‌لیست</button>
  <button class="btn small ghost" onclick="window.print()">🖨 چاپ / ذخیره PDF</button>
- <button class="btn small ghost" data-reset="${t.id}">↺ از اول</button></div></div>`).join('')}</div></section>`;
+ <button class="btn small ghost" data-reset="${t.id}">↺ از اول</button></div></div>`).join('')}</div><div id="checkMore"></div></section>`;
+ applyCompactTools();
  loadCoinPrice();
  const wrap=$('#tools');let state={};try{state=JSON.parse(localStorage.getItem('lawtica-tools')||'{}')}catch(e){state={}}
  const paint=()=>wrap.querySelectorAll('.check li').forEach(li=>{
@@ -1055,12 +1083,12 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261217examtab"></script>
+<script src="js/features.js?v=20261217compact"></script>
 <script src="js/game.js"></script>
-<script src="js/help.js?v=20261217audit"></script>
-<script src="js/forms.js?v=20261217audit"></script>
+<script src="js/help.js?v=20261217compact"></script>
+<script src="js/forms.js?v=20261217compact"></script>
 <script src="js/risk.js?v=20261217audit"></script>
 <script src="js/planner.js?v=20261217audit"></script>
-<script src="js/calculators.js?v=20261217audit"></script>
+<script src="js/calculators.js?v=20261217compact"></script>
 </body>
 </html>

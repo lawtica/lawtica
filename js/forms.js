@@ -1150,14 +1150,19 @@ window.printWizard=function(){
  w.document.write('<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>'+esc(f.title)+' | لاوتیکا</title><style>body{font-family:Tahoma,sans-serif;line-height:2.1;padding:32px;color:#111}h1{font-size:20px;text-align:center}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}.note{border:1px solid #999;padding:12px;border-radius:8px;margin-top:20px;font-size:13px}</style></head><body><h1>'+esc(f.title)+'</h1><pre>'+esc(wizFilledText())+'</pre><div class="note"><b>نکته مهم:</b> '+esc(f.note)+'<br>⚠️ '+WIZ_DISCLAIMER+'.<br>لاوتیکا | آگاهی حقوقی با لاوتیکا</div><script>window.onload=function(){window.print()}<\\/script></body></html>');
  w.document.close();
 };
+let formExpanded=false;
+window.toggleFormMore=function(){formExpanded=!formExpanded;drawForms()};
 function drawForms(){
  const list=FORMS.filter(f=>(formCat==='all'||f.cat===formCat)&&(!formQ||norm(f.title+' '+f.kw+' '+f.use+' '+catName(f.cat)).includes(norm(formQ))));
  const g=document.getElementById('formsGrid');if(!g)return;
- g.innerHTML=list.length?list.map(f=>`<article class="card home-card form-card" onclick="openForm('${f.id}')">${catIcon(f.cat)}<span class="tag">${catName(f.cat)}</span><h3>${f.title}</h3><p>${f.use}</p><span class="more">مشاهده و دانلود رایگان ←</span>${wizSupported(f.id)?`<button type="button" class="btn small guided-btn" onclick="event.stopPropagation();startWizard('${f.id}')"><svg aria-hidden="true"><use href="#i-help"/></svg>با راهنما پرش کن</button>`:''}</article>`).join('')
+ const shown=formExpanded?list:list.slice(0,6);
+ g.className='grid'+(formExpanded?' compact-scroll':'');
+ g.innerHTML=shown.length?shown.map(f=>`<article class="card home-card form-card" onclick="openForm('${f.id}')">${catIcon(f.cat)}<span class="tag">${catName(f.cat)}</span><h3>${f.title}</h3><p>${f.use}</p><span class="more">مشاهده و دانلود رایگان ←</span>${wizSupported(f.id)?`<button type="button" class="btn small guided-btn" onclick="event.stopPropagation();startWizard('${f.id}')"><svg aria-hidden="true"><use href="#i-help"/></svg>با راهنما پرش کن</button>`:''}</article>`).join('')
  :'<div class="fallback">نمونه‌ای با این جستجو پیدا نشد؛ کلمه دیگری امتحان کن یا دسته «همه» را انتخاب کن.</div>';
  document.querySelectorAll('#formsChips .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===formCat));
+ const fm=document.getElementById('formsMore');if(fm)fm.innerHTML=compactBar(formExpanded,list.length,shown.length,'toggleFormMore()');
 }
-window.setFormCat=function(c){formCat=c;drawForms()};
+window.setFormCat=function(c){formCat=c;formExpanded=false;drawForms()};
 window.viewForms=function(){
  const chips=[{id:'all',name:'همه',n:FORMS.length}].concat(FORM_CATS.map(c=>({id:c.id,name:c.name,n:FORMS.filter(f=>f.cat===c.id).length})));
  $('#view').innerHTML=`<section class="forms-sec"><div class="sec-head"><span class="menu-ic c-gold form-ic"><svg aria-hidden="true"><use href="#i-forms"/></svg></span>
@@ -1167,7 +1172,7 @@ window.viewForms=function(){
   <span class="menu-ic c-violet form-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span>
   <div class="wizard-hero-tx"><h3>فرم‌ساز هدایت‌شده</h3>
   <p>نمی‌دانی جای خالی‌ها را چطور پر کنی؟ سؤال‌ها را یکی‌یکی و به زبان ساده جواب بده؛ متن آماده کپی، دانلود و چاپ تحویل بگیر.</p></div>
-  <div class="wizard-hero-btns">${WIZ_ORDER.map(id=>{const f=FORMS.find(x=>x.id===id);return f?`<button type="button" class="btn small ghost" onclick="startWizard('${id}')">${f.title}</button>`:''}).join('')}</div>
+  <div class="wizard-hero-btns compact-scroll" style="max-height:180px">${WIZ_ORDER.map(id=>{const f=FORMS.find(x=>x.id===id);return f?`<button type="button" class="btn small ghost" onclick="startWizard('${id}')">${f.title}</button>`:''}).join('')}</div>
  </div>
  <div class="wizard-hero">
   <span class="menu-ic c-pink form-ic"><svg aria-hidden="true"><use href="#i-risk"/></svg></span>
@@ -1175,9 +1180,9 @@ window.viewForms=function(){
   <p>قراردادی برای امضا جلویت گذاشته‌اند؟ متنش را بچسبان تا بندهای جاافتاده و عبارت‌های خطرناکش را قبل از امضا نشانت بدهیم؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود.</p></div>
   <div class="wizard-hero-btns"><a class="btn small" href="#/risk" onclick="show('risk')">بررسی ریسک قرارداد</a></div>
  </div>
- <form class="pform form-search" onsubmit="return false"><input id="formQ" type="search" placeholder="جستجو در نمونه‌فرم‌های لاوتیکا… مثلاً چک، اجاره، مهریه" value="${esc(formQ)}" oninput="formQ=this.value;drawForms()" aria-label="جستجو در نمونه‌فرم‌ها"></form>
+ <form class="pform form-search" onsubmit="return false"><input id="formQ" type="search" placeholder="جستجو در نمونه‌فرم‌های لاوتیکا… مثلاً چک، اجاره، مهریه" value="${esc(formQ)}" oninput="formQ=this.value;formExpanded=false;drawForms()" aria-label="جستجو در نمونه‌فرم‌ها"></form>
  <div class="filters" id="formsChips">${chips.map(c=>`<button class="chip" data-cat="${c.id}" onclick="setFormCat('${c.id}')">${c.name} <b class="chip-n">${fa(c.n)}</b></button>`).join('')}</div>
- <div class="grid" id="formsGrid"></div>
+ <div class="grid" id="formsGrid"></div><div id="formsMore"></div>
  <p class="hint" style="margin-top:18px">⚠️ ${WARN} نمونه‌ها برای شروع کار و آشنایی با ساختار سندند؛ برای پرونده و مبلغ‌های مهم، متن نهایی را وکیل باید ببیند.</p></section>`;
  drawForms();
 };

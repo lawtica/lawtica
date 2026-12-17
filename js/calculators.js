@@ -219,5 +219,6 @@ function newCalcs(){return `
 const origTools2=window.viewTools;
 window.viewTools=function(){origTools2();
  const grid=document.querySelector('.calc-grid');
- if(grid)grid.insertAdjacentHTML('beforeend',newCalcs())};
+ if(grid)grid.insertAdjacentHTML('beforeend',newCalcs());
+ if(window.applyCompactTools)applyCompactTools()};
 })();
