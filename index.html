@@ -376,7 +376,7 @@ function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
   y1:f.get('y1'),y2:f.get('y2'),titleonly:f.get('titleonly')?'1':'',page:1};loadPortal()};
  loadPortal()}
 function docCard(it){const isNews=it.section==='akhbar';return `<article class="card">${it.badge?`<span class="badge">${esc(it.badge)}</span> `:''}
- ${isNews&&it.date?`<span class="news-date">🗓 ${jalaliFa(it.date)}</span>`:''}
+ ${isNews?`<span class="news-date">🗓 ${it.date?jalaliFa(it.date):'تاریخ انتشار در منبع ثبت نشده'}</span>`:''}
  <span class="meta">${secName(it.section)}${it.number?' · شماره '+fa(it.number):''} · ${esc(it.category||'')}${!isNews&&it.date?' · 🗓 '+jalaliFa(it.date):''}</span>
  <h3><a href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">${esc(it.title)}</a></h3>
  ${it.summary?`<p>${esc(it.summary.slice(0,220))}…</p>`:''}
