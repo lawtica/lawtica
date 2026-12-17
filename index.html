@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261216batch2">
+<link rel="stylesheet" href="css/style.css?v=20261217audit">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -161,7 +161,7 @@ html[data-theme="light"] .news-date{background:rgba(120,92,228,.14);color:#4A2FB
     </a>
     <a class="app-banner" id="gameBanner" href="#/game" onclick="show('game')" style="background:linear-gradient(135deg,#f5c542,#785CE4 60%,#3b2a8f);border:1px solid rgba(255,230,160,.75);box-shadow:0 20px 50px rgba(120,92,228,.55);padding:20px">
       <span class="app-ic"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span></span>
-      <span class="app-tx"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت؛ همین حالا در مرورگر بازی کن</small></span>
+      <span class="app-tx"><b style="font-size:1.3rem">بازی دادگاه لاوتیکا</b><small>پرونده شانسی، نقش شانسی، قاضی با شخصیت و ۶ پایان متفاوت برای هر پرونده؛ همین حالا در مرورگر بازی کن</small></span>
       <span class="app-btn" style="background:#101C2C;color:#f5c542">شروع بازی</span>
     </a>
     <div id="iosGuide" style="display:none;margin:18px auto 4px;max-width:680px;padding:18px 20px;border-radius:24px;background:linear-gradient(135deg,rgba(120,92,228,.5),rgba(16,28,44,.85));border:1px solid rgba(190,170,255,.55);box-shadow:0 18px 44px rgba(80,50,200,.4);text-align:right">
@@ -194,11 +194,11 @@ html[data-theme="light"] .news-date{background:rgba(120,92,228,.14);color:#4A2FB
       <a href="#/quiz" onclick="show('quiz')">کوییز</a>
     </nav>
   </div>
-  <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع متن‌های مرجع: روزنامه رسمی و مراجع رسمی.</p>
+  <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع هر سند در صفحه همان سند درج شده است؛ اسناد مرجع، سابقه تاریخی‌اند و قانون جاری را باید از آخرین اصلاحات خواند.</p>
 </div></footer>
 
-<script src="js/articles.js?v=20261216batch2"></script>
-<script src="js/content2.js?v=20261216batch2"></script>
+<script src="js/articles.js?v=20261217audit"></script>
+<script src="js/content2.js?v=20261217audit"></script>
 <script>
 const API='https://mossicdn.wxyz.cc:8880/portal';
 const $=s=>document.querySelector(s);
@@ -246,7 +246,7 @@ async function viewHome(){
  $('#view').innerHTML=`
  <section><div class="sec-head"><h2>بخش‌های لاوتیکا</h2></div>
  <div class="grid">
-  <article class="card home-card" onclick="show('help')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span><h3>مشکل حقوقی داری؟</h3><p>۲۲ موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست</p></article>
+  <article class="card home-card" onclick="show('help')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span><h3>مشکل حقوقی داری؟</h3><p>۴۲ موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست</p></article>
   <article class="card home-card" onclick="show('articles')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>مقاله‌ها</h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
   <article class="card home-card" onclick="show('portal')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><h3>مرجع حقوقی</h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
   <article class="card home-card" onclick="show('portal');goSection('divan')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><h3>آرای دیوان عدالت</h3><p>رأی هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری با جستجوی کامل</p></article>
@@ -507,7 +507,7 @@ const DEADLINES=[
  {name:'اعتراض ثالث',days:null,law:'ماده ۴۱۷ قانون آیین دادرسی مدنی؛ مهلت معین ندارد، پیش از اجرای حکم یا تا وقتی اجرا تمام نشده'},
  {name:'شکایت در جرایم قابل گذشت',days:365,law:'ماده ۱۰۶ قانون مجازات اسلامی؛ یک سال از تاریخ اطلاع از وقوع جرم'},
  {name:'ارائه چک به بانک (همان مکان صدور)',days:15,law:'ماده ۳۱۵ قانون تجارت؛ مکان دیگر ۴۵ روز، خارج از کشور ۴ ماه'},
- {name:'دعوای مطالبه وجه چک',days:null,law:'ماده ۳۱۸ قانون تجارت؛ مرور زمان ۵ سال از تاریخ صدور گواهی عدم پرداخت'}];
+ {name:'دعوای مطالبه وجه چک',days:null,law:'ماده ۳۱۸ قانون تجارت؛ در چک صادرشده از طرف تاجر یا برای امور تجارتی، دعوا پس از ۵ سال از تاریخ صدور گواهی عدم پرداخت (در حکم واخواست) یا آخرین تعقیب قضایی در محاکم مسموع نیست'}];
 function calcHTML(){return `<div class="calc-grid">
 <div class="calc"><h3>🧮 ماشین‌حساب ارث</h3>
  <p class="sub">سهم همسر، پدر و مادر و فرزندان طبق قانون مدنی (مواد ۸۹۶ به بعد)؛ پسر دو برابر دختر.</p>
@@ -778,7 +778,7 @@ function calcHTML(){return `<div class="calc-grid">
  <label>جنسیت مجنی‌علیه</label><select id="dy-gender"><option value="m">مرد</option><option value="f">زن</option></select>
  <label>ماه وقوع</label><select id="dy-month"><option value="normal">ماه عادی</option><option value="haram">ماه حرام (فقط قتل نفس)</option></select>
  <button class="btn" onclick="calcDiyeh()">محاسبه دیه</button><div id="dy-out"></div>
- <p class="note">⚠️ تغلیظ یک‌سومی ماه حرام فقط در قتل نفس است (ماده ۵۵۵)، نه جراحت اعضا. در تصادف، مابه‌التفاوت دیه زن تا سقف دیه مرد از صندوق تأمین خسارت‌های بدنی پرداخت می‌شود. در موارد «ارش» درصد را کارشناس و دادگاه تعیین می‌کنند و باید در کادر درصد دلخواه وارد شود. دیه زن و مرد در اعضا و منافع تا کمتر از ثلث دیه کامل مرد یکسان و از ثلث به بالا دیه زن نصف است (ماده ۵۶۰)؛ درصدهای فهرست بر مبنای دیه کامل مرد است. محاسبه تقریبی است.</p></div>
+ <p class="note">⚠️ تغلیظ یک‌سومی ماه حرام فقط در قتل نفس است (ماده ۵۵۵)، نه جراحت اعضا. در تصادف، مابه‌التفاوت دیه زن تا سقف دیه مرد از صندوق تأمین خسارت‌های بدنی پرداخت می‌شود. در موارد «ارش» درصد را کارشناس و دادگاه تعیین می‌کنند و باید در کادر درصد دلخواه وارد شود. دیه زن و مرد در اعضا و منافع تا کمتر از ثلث دیه کامل مرد یکسان و از ثلث به بالا دیه زن نصف است و این ثلث بر مجموع دیه‌ها با احتساب تعداد سنجیده می‌شود (ماده ۵۶۰). در دامغه، ارش پارگی کیسه مغز جدا از دیه مأمومه است (ماده ۷۰۹)؛ درصدهای فهرست بر مبنای دیه کامل مرد است. محاسبه تقریبی است.</p></div>
 
 <div class="calc"><h3>📈 تأخیر تأدیه به نرخ روز</h3>
  <p class="sub">خسارت تأخیر تأدیه وجه رایج با شاخص تورم بانک مرکزی (ماده ۵۲۲ آیین دادرسی مدنی و رأی وحدت رویه ۸۵۰).</p>
@@ -787,7 +787,7 @@ function calcHTML(){return `<div class="calc-grid">
  <div><label>سال پرداخت</label><select id="tt-y2">${yearOpts(1404)}<option value="1405">۱۴۰۵ (شاخص ۱۴۰۴)</option></select></div></div>
  <p class="note">شاخص سالانه بانک مرکزی (پایه ۱۳۹۵=۱۰۰) خودکار از جدول انتخاب می‌شود؛ جدول رسمی ۱۳۶۰ تا ۱۴۰۱ از نامه بانک مرکزی به قوه قضاییه است؛ شاخص ۱۴۰۲ تا ۱۴۰۴ میانگین دوازده شاخص ماهانه بازنشرشده است، چون نامه رسمی سالانه آن‌ها منتشر نشده است.</p>
  <button class="btn" onclick="calcTakhir()">محاسبه تأخیر تأدیه</button><div id="tt-out"></div>
- <p class="note">⚠️ محاسبه تقریبی و سالانه است؛ دادگاه ممکن است شاخص ماهانه را ملاک بگیرد و شرط‌های ماده ۵۲۲ (مطالبه و تمکن بدهکار) باید احراز شود.</p></div>
+ <p class="note"><b>⚠️ این عدد تقریبی است:</b> محاسبه با شاخص <b>سالانه</b> انجام شده، ولی ملاک دادگاه شاخص <b>ماهانه</b> بانک مرکزی است (رأی وحدت رویه ۸۵۰) و نتیجه نهایی می‌تواند فرق کند. شرط‌های ماده ۵۲۲ (مطالبه و تمکن بدهکار) هم باید احراز شود؛ اگر اعسار بدهکار پذیرفته شود، توقف ادامه خسارت از تاریخ تقدیم دادخواست اعسار در دادگاه بررسی می‌شود و اینجا اعمال نشده است.</p></div>
 </div>`}
 function resultBox(html){return `<div class="result">${html}</div>`}
 function calcErth(){
@@ -818,7 +818,7 @@ function calcErth(){
  }else{
   const rest=1-spouseShare;
   if(spouse==='husband'&&!father&&!mother)sh['شوهر (زوج)']=1; /* ماده ۹۴۹ */
-  else if(father&&mother){sh['مادر']=rest/3;sh['پدر']=rest*2/3}
+  else if(father&&mother){sh['مادر']=1/3;sh['پدر']=rest-1/3} /* مادر ثلث کل ترکه می‌برد، نه ثلث باقی‌مانده پس از سهم همسر (مواد ۹۰۶ و ۹۱۱) */
   else if(father)sh['پدر']=rest;
   else if(mother)sh['مادر']=rest;
  }
@@ -848,12 +848,17 @@ function calcDiyeh(){
  if((t==='arsh'||t==='custom')&&(pct<=0||pct>100)){$('#dy-out').innerHTML=resultBox('برای ارش، درصد را بین ۱ تا ۱۰۰ در کادر «درصد دلخواه» وارد کن؛ درصد ارش را کارشناس و دادگاه تعیین می‌کنند.');return}
  const haram=$('#dy-month').value==='haram';
  const nafs=sel?.dataset.nafs==='1';
+ const txt=sel?.textContent||'',gender=$('#dy-gender').value;
+ const bothSex=/مرد یا زن/.test(txt),femaleOnly=!bothSex&&/زن|دختر|پستان/.test(txt),maleOnly=!bothSex&&/مرد|پسر|ریش|بیضه/.test(txt);
+ if((gender==='m'&&femaleOnly)||(gender==='f'&&maleOnly)){
+  $('#dy-out').innerHTML=resultBox(`⚠️ گزینه انتخاب‌شده («${txt.trim()}») با جنسیت مجنی‌علیه سازگار نیست؛ جنسیت یا نوع دیه را درست انتخاب کن تا مبلغ اشتباه حساب نشود.`);return}
  const base=haram&&nafs?DIYEH_1405*4/3:DIYEH_1405;
  let total=base*pct/100*count,genderNote='';
- const femaleSpecific=/زن|دختر|پستان|جنین/.test(sel?.textContent||'');
- if($('#dy-gender').value==='f'&&!femaleSpecific&&pct>=100/3){total/=2;genderNote='<br>چون دیه عضو به ثلث دیه کامل مرد رسیده، دیه زن نصف شد (ماده ۵۶۰ قانون مجازات اسلامی).'}
+ const femaleSpecific=femaleOnly||/جنین/.test(txt);
+ if(gender==='f'&&!femaleSpecific&&pct*count>=100/3){total/=2;genderNote='<br>چون مجموع دیه اعضا (با احتساب تعداد) به ثلث دیه کامل مرد رسیده، دیه زن نصف شد (ماده ۵۶۰ قانون مجازات اسلامی).'}
+ const damgheh=/دامغه/.test(txt)?'<br>⚠️ دامغه: مبلغ بالا فقط دیه مأمومه (یک‌سوم) است؛ ارش پارگی کیسه مغز جداگانه و علاوه بر آن تعیین می‌شود (ماده ۷۰۹) و در این عدد نیست.':'';
  $('#dy-out').innerHTML=resultBox(`مبلغ دیه:<br><span class="big">${money(total)}</span>
- <div class="note">چطور حساب شد: ${faDec(+pct.toFixed(4))}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${genderNote}${haram&&!nafs?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}${haram&&nafs?'<br>تغلیظ ماه حرام وقتی است که هم رفتار مرتکب و هم فوت در ماه حرام باشد (ماده ۵۵۵).':''}</div>`)}
+ <div class="note">چطور حساب شد: ${faDec(+pct.toFixed(4))}٪ دیه کامل${count>1?' × '+fa(count):''} بر مبنای دیه کامل ${money(base)}${genderNote}${damgheh}${haram&&!nafs?'<br>ماه حرام برای جراحت اعضا افزایش ندارد؛ فقط قتل نفس تغلیظ می‌شود.':''}${haram&&nafs?'<br>تغلیظ ماه حرام وقتی است که هم رفتار مرتکب و هم فوت در ماه حرام باشد (ماده ۵۵۵).':''}</div>`)}
 function calcTakhir(){
  const a=num($('#tt-amount').value),y1=+$('#tt-y1').value,y2=+$('#tt-y2').value;
  if(a<=0){$('#tt-out').innerHTML=resultBox('مبلغ اصل طلب را درست وارد کن.');return}
@@ -863,7 +868,7 @@ function calcTakhir(){
  $('#tt-out').innerHTML=resultBox(`مبلغ به نرخ روز:<br><span class="big">${money(total)}</span>
  <table><tr><td>اصل طلب</td><td>${money(a)}</td></tr>
  <tr><td>خسارت تأخیر تأدیه</td><td>${money(total-a)}</td></tr></table>
- <div class="note">چطور حساب شد: ${money(a)} × شاخص ${fa(y2>1404?1404:y2)} (${faDec(idx2)}) ÷ شاخص ${fa(y1)} (${faDec(CPI[y1])})${y2>1404?'<br>شاخص رسمی ۱۴۰۵ هنوز منتشر نشده و شاخص ۱۴۰۴ ملاک گرفته شد.':''}</div>`)}
+ <div class="note">چطور حساب شد: ${money(a)} × شاخص ${fa(y2>1404?1404:y2)} (${faDec(idx2)}) ÷ شاخص ${fa(y1)} (${faDec(CPI[y1])})${y2>1404?'<br>شاخص رسمی ۱۴۰۵ هنوز منتشر نشده و شاخص ۱۴۰۴ ملاک گرفته شد.':''}<br><b>⚠️ تقریبی است:</b> ملاک دادگاه شاخص ماهانه بانک مرکزی است (رأی وحدت رویه ۸۵۰)، نه شاخص سالانه این ماشین‌حساب.</div>`)}
 /* تبدیل تاریخ شمسی ↔ میلادی (الگوریتم jalaali) */
 function jalCal(jy){const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
  const div=(a,b)=>Math.floor(a/b),mod=(a,b)=>a-Math.floor(a/b)*b;
@@ -901,14 +906,14 @@ function calcDeadline(){
  if(!dl.days){$('#dl-out').innerHTML=resultBox(`<b>${dl.name}</b>: ${dl.law}`);return}
  let days=dl.days;
  if(days===365&&jalCal(y).leap===0)days=366;
- let endJdn=j2d(y,m,d)+days;
+ let endJdn=j2d(y,m,d)+days+1; /* ماده ۴۴۵: روز ابلاغ و روز اقدام جزء مدت نیست */
  const dow=((endJdn+1)%7+7)%7; /* 0=یکشنبه ... 5=جمعه */
  let friday=false;
  if(dow===5){endJdn+=1;friday=true}
  const end=d2j(endJdn);
  $('#dl-out').innerHTML=resultBox(`پایان مهلت ${dl.name}:<br>
  <span class="big">${fa(end.jd)} ${JMONTHS[end.jm-1]} ${fa(end.jy)}</span>
- <div class="note">ابلاغ ${fa(d)} ${JMONTHS[m-1]} ${fa(y)} + ${fa(days)} روز (روز ابلاغ حساب نمی‌شود). ${dl.law}.${friday?'<br>روز پایانی جمعه بود و مهلت تا شنبه، اولین روز کاری بعد، ادامه یافت (ماده ۴۴۵).':''} تعطیلات رسمی دیگر را جداگانه چک کن.</div>`)}
+ <div class="note">ابلاغ ${fa(d)} ${JMONTHS[m-1]} ${fa(y)} + ${fa(days)} روز (روز ابلاغ و روز اقدام جزء مدت نیست، ماده ۴۴۵). ${dl.law}.${friday?'<br>روز پایانی جمعه بود و مهلت تا شنبه، اولین روز کاری بعد، ادامه یافت (ماده ۴۴۵).':''} تعطیلات رسمی دیگر را جداگانه چک کن.</div>`)}
 
 /* ---------- آگهی استخدام حقوقی ---------- */
 const SAMPLE_JOBS=[
@@ -1043,12 +1048,12 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261216batch2"></script>
+<script src="js/features.js?v=20261217audit"></script>
 <script src="js/game.js"></script>
-<script src="js/help.js?v=20261216batch1"></script>
-<script src="js/forms.js?v=20261216batch1"></script>
-<script src="js/risk.js?v=20261216a"></script>
-<script src="js/planner.js?v=20261216a"></script>
-<script src="js/calculators.js?v=20261216batch2"></script>
+<script src="js/help.js?v=20261217audit"></script>
+<script src="js/forms.js?v=20261217audit"></script>
+<script src="js/risk.js?v=20261217audit"></script>
+<script src="js/planner.js?v=20261217audit"></script>
+<script src="js/calculators.js?v=20261217audit"></script>
 </body>
 </html>
