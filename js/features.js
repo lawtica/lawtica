@@ -102,10 +102,17 @@ window.compareDossier=async function(){const d=dossier().slice(0,3);const el=$('
 /* ---------- صفحه سند با تب‌ها ---------- */
 const GLOSSARY={'مهریه':'مالی که به سبب عقد نکاح، زن مالک آن می‌شود و مرد مکلف به پرداخت است.','محکوم‌به':'آنچه دادگاه به پرداخت یا انجام آن حکم داده است.','خواهان':'کسی که دعوا را در دادگاه طرح می‌کند.','خوانده':'کسی که دعوا علیه او طرح شده است.','دادنامه':'متن رأی دادگاه.','اجراییه':'برگه‌ای که برای اجرای حکم یا سند لازم‌الاجرا صادر می‌شود.','نیم‌عشر':'حق اجرای دولت، معادل پنج درصد مبلغ مورد اجرا.','وحدت رویه':'رأی هیأت عمومی دیوان عالی کشور برای یکسان‌سازی رویه دادگاه‌ها.','نظریه مشورتی':'پاسخ اداره کل حقوقی قوه قضاییه به پرسش حقوقی؛ جنبه ارشادی دارد.','نشست قضایی':'جلسه قضات برای بررسی یک مسئله حقوقی و اعلام نظر اکثریت و اقلیت.','تأمین خواسته':'توقیف اموال خوانده پیش از صدور حکم برای تضمین اجرای آن.','اعسار':'ناتوانی مالی از پرداخت محکوم‌به یا هزینه دادرسی.','تقسیط':'پرداخت بدهی یا محکوم‌به در قسط‌های معین.','فرجام‌خواهی':'درخواست رسیدگی دیوان عالی کشور به رأی از جهت انطباق با قانون.','تجدیدنظر':'رسیدگی دوباره دادگاه بالاتر به رأی دادگاه بدوی.','واخواهی':'اعتراض محکوم‌علیه غایب به حکم غیابی.','صلاحیت':'اختیار قانونی دادگاه برای رسیدگی به دعوا.','مرور زمان':'گذشت مدت قانونی که پس از آن دعوا یا تعقیب ممکن نیست.','سند رسمی':'سندی که نزد مأمور رسمی و در حدود صلاحیت او تنظیم شده است.','سند عادی':'سندی که رسمی نیست، مانند قولنامه دست‌نویس.','ضمان':'تعهد شخص ثالث به پرداخت دین دیگری.','حواله':'انتقال طلب از ذمه‌ای به ذمه دیگر.','کفالت':'تعهد حاضر کردن شخص معین نزد مرجع قضایی.','رهن':'وثیقه گذاشتن مال برای تضمین دین.','صلح':'قرارداد سازش و رفع اختلاف یا انتقال مال.','اجاره':'واگذاری منفعت مال در برابر اجاره‌بها برای مدت معین.','وصیت':'تصرف شخص در اموالش برای بعد از فوت.','ارث':'انتقال دارایی متوفی به وارثان به حکم قانون.','دیه':'مال معینی که به سبب جنایت بر نفس یا عضو پرداخت می‌شود.','ارش':'خسارت بدنی که میزان آن در قانون معین نشده و دادگاه تعیین می‌کند.','قصاص':'مجازات مقابله‌به‌مثل در جنایت عمدی بر نفس یا عضو.','تعزیر':'مجازاتی که نوع و میزان آن را قانون تعیین می‌کند.','حد':'مجازاتی که نوع و میزان آن در شرع معین شده است.'};
 let docState=null,docFont=100;
-function parseArticles(body){const re=/(?:^|\n)\s*(ماده\s*[۰-۹0-9]+(?:\s*مکرر)?)\s*[-–—:.)]?\s*/g;const out=[];let m,last=null;
- while((m=re.exec(body))){if(last)out.push({label:last.label,text:body.slice(last.end,m.index).trim()});last={label:m[1].replace(/\s+/g,' '),end:re.lastIndex}}
- if(last)out.push({label:last.label,text:body.slice(last.end).trim()});
- return out.filter(a=>a.text.length>2)}
+const ORDINALS={'واحده':'واحده','اول':'1','دوم':'2','دویم':'2','سوم':'3','سیم':'3','چهارم':'4','پنجم':'5','ششم':'6','هفتم':'7','هشتم':'8','نهم':'9','دهم':'10','یازدهم':'11','دوازدهم':'12','سیزدهم':'13','چهاردهم':'14','پانزدهم':'15','شانزدهم':'16','هفدهم':'17','هجدهم':'18','نوزدهم':'19','بیستم':'20'};
+function parseArticles(body){const re=/(?:^|\n)[\s\u200c]*(ماده\s*([۰-۹0-9]+|واحده|اول|دوم|دویم|سوم|سیم|چهارم|پنجم|ششم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم|سیزدهم|چهاردهم|پانزدهم|شانزدهم|هفدهم|هجدهم|نوزدهم|بیستم)(\s*مکرر)?)\s*(?:\([^)]*\))?\s*[-–—:.)]?\s*/g;const out=[];let m,last=null;
+ while((m=re.exec(body))){if(last)out.push({label:last.label,key:last.key,text:body.slice(last.end,m.index).trim()});
+  const num=ORDINALS[m[2]]||normFa(m[2]);const key=num+(m[3]?' مکرر':'');
+  last={label:'ماده '+key,key,end:re.lastIndex}}
+ if(last)out.push({label:last.label,key:last.key,text:body.slice(last.end).trim()});
+ return out.filter(a=>a.text.length>2).map(a=>({...a,text:a.text.split(/\n\s*قانون فوق مشتمل/)[0].trim()}))}
+function artNoteHTML(a){const notes=(docState.d.article_notes||{});const n=notes[a.key];
+ if(docState.d.section!=='khas')return '';
+ if(!n||n.status!=='ok')return `<details class="art-note pending"><summary>🎯 نکته آزمونی این ماده</summary>در حال آماده‌سازی است.</details>`;
+ return `<details class="art-note"><summary>🎯 نکته آزمونی ${esc(a.label)}</summary>${n.exam?esc(n.exam):'نکته آزمونی خاصی ندارد.'}${n.plain?`<div class="art-plain">💡 به زبان ساده: ${esc(n.plain)}</div>`:''}</details>`}
 const origOpenDoc=window.openDoc;
 window.openDoc=async function(kind,id){
  $('#detail').innerHTML='<p>در حال بارگذاری متن سند…</p>';openDrawer();
@@ -137,6 +144,9 @@ window.printDoc=function(){if(!docState)return;const w=window.open('','_blank');
  if(!w){window.print();return}
  w.document.write('<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+esc(docState.d.title)+'</title><style>body{font-family:tahoma;line-height:2.1;padding:30px}h1{font-size:19px;line-height:1.9}</style></head><body><h1>'+esc(docState.d.title)+'</h1><p>'+esc(docState.cite)+'</p><pre style="white-space:pre-wrap;font-family:inherit">'+esc(docState.d.body||'')+'</pre></body></html>');
  w.document.close();w.focus();w.print()};
+window.filterArtNotes=function(q){q=normFa(q).trim();
+ document.querySelectorAll('#art-notes .art-row').forEach(el=>{
+  el.style.display=(!q||el.dataset.search.includes(q))?'':'none'})};
 window.jumpArticle=function(){const n=normFa($('#jump-art').value).trim();if(!n)return;
  docTab('text');setTimeout(()=>{const el=document.querySelector('[data-art="'+n+'"]');
   if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.style.outline='2px solid #f5c542';setTimeout(()=>el.style.outline='',2200)}
@@ -145,12 +155,23 @@ window.docTab=async function(tab){if(!docState)return;
  document.querySelectorAll('#doc-tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const pane=$('#doc-pane'),d=docState.d;pane.style.fontSize=docFont+'%';
  if(tab==='plain'||tab==='exam'){const isPlain=tab==='plain';const txt=isPlain?d.plain:d.exam;
-  pane.innerHTML=txt?`<div class="notebox${isPlain?'':' exam'}"><b>${isPlain?'💡 به زبان ساده: این سند چی کار کرد؟':'🎯 نکته آزمونی'}</b>${esc(txt)}</div>`
-   :`<div class="notebox${isPlain?'':' exam'} pending"><b>${isPlain?'💡 به زبان ساده: این سند چی کار کرد؟':'🎯 نکته آزمونی'}</b>در حال آماده‌سازی است؛ متن کامل سند در تب «متن سند» است.</div>`}
- else if(tab==='text'){pane.innerHTML=docState.articles.length?
-  docState.articles.map(a=>{const n=normFa(a.label).replace(/\D/g,'');
-   return `<div class="dbody" data-art="${n}" style="margin:10px 0"><b style="color:#f5c542">${esc(a.label)}</b>\n${esc(a.text)}</div>`}).join('')
-  :`<div class="dbody">${esc(d.body||'')}</div>`}
+  let html=txt?`<div class="notebox${isPlain?'':' exam'}"><b>${isPlain?'💡 به زبان ساده: این سند چی کار کرد؟':'🎯 نکته آزمونی'}</b>${esc(txt)}</div>`
+   :`<div class="notebox${isPlain?'':' exam'} pending"><b>${isPlain?'💡 به زبان ساده: این سند چی کار کرد؟':'🎯 نکته آزمونی'}</b>در حال آماده‌سازی است؛ متن کامل سند در تب «متن سند» است.</div>`;
+  if(tab==='exam'&&d.section==='khas'&&docState.articles.length){
+   const notes=d.article_notes||{};const ready=docState.articles.filter(a=>notes[a.key]&&notes[a.key].status==='ok');
+   html+=`<h3 style="margin:18px 0 6px">🎯 نکته آزمونی ماده‌به‌ماده (${fa(ready.length)} از ${fa(docState.articles.length)} ماده آماده)</h3>
+   <form class="pform" onsubmit="return false" style="margin:8px 0"><input id="art-q" type="search" placeholder="جستجو در مواد و نکته‌ها… مثلاً سرقفلی یا ماده ۶" oninput="filterArtNotes(this.value)" aria-label="جستجو در نکته‌های ماده‌به‌ماده"></form>
+   <div class="compact-scroll" id="art-notes">`+
+   docState.articles.map(a=>{const n=notes[a.key];
+    return `<div class="dbody art-row" data-search="${esc(normFa(a.label+' '+a.text+' '+((n&&n.exam)||'')))}" style="margin:8px 0"><b style="color:#f5c542">${esc(a.label)}</b>${artNoteHTML(a)}</div>`}).join('')+'</div>'}
+  pane.innerHTML=html}
+ else if(tab==='text'){pane.innerHTML=(d.section==='khas'&&docState.articles.length?
+   `<form class="pform" onsubmit="return false" style="margin:8px 0"><input id="art-q" type="search" placeholder="جستجو در مواد این قانون… مثلاً ودیعه یا ماده ۴" oninput="filterArtNotes(this.value)" aria-label="جستجو در مواد قانون"></form><div id="art-notes">`:'')+
+  (docState.articles.length?
+  docState.articles.map(a=>{const n=a.key.replace(/\D/g,'');
+   return `<div class="dbody art-row" data-art="${n}" data-search="${esc(normFa(a.label+' '+a.text))}" style="margin:10px 0"><b style="color:#f5c542">${esc(a.label)}</b>\n${esc(a.text)}${artNoteHTML(a)}</div>`}).join('')
+  :`<div class="dbody">${esc(d.body||'')}</div>`)+
+  (d.section==='khas'&&docState.articles.length?'</div>':'')}
  else if(tab==='toc'){pane.innerHTML=docState.articles.length?
   `<p>${fa(docState.articles.length)} ماده در این سند شناسایی شد:</p><div class="filters">`+
   docState.articles.map(a=>{const n=normFa(a.label).replace(/\D/g,'');
