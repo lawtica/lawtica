@@ -103,6 +103,7 @@ html[data-theme="light"] .notebox.exam{background:rgba(16,185,129,.10)}
       <a class="menu-item" style="--i:1" href="#/portal" data-v="portal" onclick="show('portal')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="menu-tx"><b>مرجع حقوقی</b><small>قوانین، وحدت رویه، مشورتی، نشست‌ها و دیوان</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('divan')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><span class="menu-tx"><b>آرای دیوان عدالت</b><span class="menu-cnt" data-sec-count="divan"></span><small>هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('qavanin')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><span class="menu-tx"><b>قانون، آیین‌نامه و بخشنامه</b><span class="menu-cnt" data-sec-count="qavanin"></span><small>متن قوانین و مقررات با جستجوی کامل</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('khas')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="menu-tx"><b>قوانین خاص</b><span class="menu-cnt" data-sec-count="khas"></span><small>قوانین خاص منابع آزمون ارشد، وکالت و قضاوت با نکته آزمونی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('vahdat')"><span class="menu-ic c-violet"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="menu-tx"><b>آرای وحدت رویه</b><span class="menu-cnt" data-sec-count="vahdat"></span><small>هیأت عمومی دیوان عالی کشور؛ لازم‌الاتباع برای دادگاه‌ها</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('mashverati')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-research"/></svg></span><span class="menu-tx"><b>نظریات مشورتی</b><span class="menu-cnt" data-sec-count="mashverati"></span><small>اداره کل حقوقی قوه قضاییه</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:2" href="#/portal" data-v="portal" onclick="show('portal');goSection('neshast')"><span class="menu-ic c-amber"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="menu-tx"><b>نشست‌های قضایی</b><span class="menu-cnt" data-sec-count="neshast"></span><small>نظر اکثریت و اقلیت قضات در مسائل حقوقی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
@@ -250,7 +251,7 @@ function articleCard(a){return `<article class="card"><span class="tag">${catNam
  <a class="more" href="javascript:void(0)" onclick="openArticle('${a.id}')">خواندن ←</a></div></article>`}
 
 const CAT_ICONS={family:'heart',cheque:'receipt',property:'building',criminal:'shield',contract:'file',work:'brief'};
-const SEC_ICONS={vahdat:'scale',mashverati:'chat',neshast:'users',dadgah:'gavel',qavanin:'scroll',divan:'landmark',akhbar:'news'};
+const SEC_ICONS={khas:'book',vahdat:'scale',mashverati:'chat',neshast:'users',dadgah:'gavel',qavanin:'scroll',divan:'landmark',akhbar:'news'};
 function lxIcon(n){return `<span class="lx-ic"><svg aria-hidden="true"><use href="#i-${n}"/></svg></span>`}
 function catIcon(id){return lxIcon(CAT_ICONS[id]||'book')}
 function secIcon(k){return lxIcon(SEC_ICONS[k]||'scale')}
@@ -265,9 +266,10 @@ async function viewHome(){
  <div class="grid ${homeExpanded?'compact-scroll':''}" id="homeGrid">
   <article class="card home-card" onclick="show('help')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-help"/></svg></span><h3>مشکل حقوقی داری؟</h3><p>۴۲ موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست</p></article>
   <article class="card home-card" onclick="show('articles')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>مقاله‌ها</h3><p>${fa(ARTICLES.length)} مقاله ساده و مستند حقوقی روزمره</p></article>
-  <article class="card home-card" onclick="show('portal')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><h3>مرجع حقوقی</h3><p>وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
+  <article class="card home-card" onclick="show('portal')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><h3>مرجع حقوقی</h3><p>قوانین خاص آزمون، وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار</p></article>
   <article class="card home-card" onclick="show('portal');goSection('divan')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-landmark"/></svg></span><h3>آرای دیوان عدالت</h3><p>رأی هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری با جستجوی کامل</p></article>
   <article class="card home-card" onclick="show('portal');goSection('qavanin')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><h3>قانون، آیین‌نامه و بخشنامه</h3><p>متن خود قوانین و مقررات؛ جستجو کن و ماده موردنظرت را پیدا کن</p></article>
+  <article class="card home-card" onclick="show('portal');goSection('khas')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>قوانین خاص</h3><p>قوانین خاص منابع آزمون ارشد، کانون وکلا، مرکز وکلا و قضاوت؛ متن کامل با توضیح ساده و نکته آزمونی</p></article>
   <article class="card home-card" onclick="show('quiz')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>کوییز حقوقی</h3><p>سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی</p></article>
   <article class="card home-card" onclick="show('planner')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-planner"/></svg></span><h3>برنامه مطالعه و شمارش معکوس آزمون</h3><p>ارشد، وکالت یا قضاوت؛ چند روز مانده و هر روز هر درس چقدر بخوانی</p></article>
   <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، حق‌الوکاله، دفترخانه، مالیات نقل‌وانتقال و چک‌لیست‌ها</p></article>
@@ -368,7 +370,7 @@ function openArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;
 /* ---------- مرجع حقوقی ---------- */
 async function viewPortal(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>مرجع حقوقی لاوتیکا</h2>
- <p>وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان و اخبار.</p></div>
+ <p>قوانین خاص منابع آزمون، وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان و اخبار.</p></div>
  <nav class="tabs" id="ptabs"></nav><div id="pview">در حال بارگذاری…</div></section>`;
  if(!SECS.length){try{const d=await api('/api/home');SECS=d.sections;portalOk=true}catch(e){portalOk=false}}
  if(portalOk===false||!SECS.length){$('#pview').innerHTML=FALLBACK;return}
@@ -382,6 +384,7 @@ function ptabs(){const el=$('#ptabs');if(!el)return;el.innerHTML=`<button class=
 function goSection(section,params={}){cur={section,cat:'',page:1,...params};renderPortal()}
 function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
  v.innerHTML=`<h3>${cur.section==='all'?'جستجو در همه بخش‌ها':cur.section==='divant'?'آرای هیأت‌های تخصصی دیوان':secName(cur.section)}</h3>
+ ${cur.section==='khas'?'<p class="hint">🎯 قوانین خاص منابع آزمون ارشد، کانون وکلا، مرکز وکلا و قضاوت؛ هر قانون متن کامل، توضیح به زبان ساده و نکته آزمونی دارد. با دسته‌بندی‌ها بر اساس درس فیلتر کن.</p>':''}
  ${cur.section==='akhbar'?'<p class="hint">📰 خبرها از جدیدترین به قدیمی‌ترین مرتب شده‌اند و تاریخ انتشار هر خبر روی خودش نوشته شده است.</p>':''}
  <form class="pform" id="sf"><input name="q" value="${esc(cur.q||'')}" placeholder="جستجو در این بخش…">
  <div class="prow"><select name="mode">${[['all','همهٔ واژه‌ها'],['exact','عبارت دقیق'],['any','هر یک از واژه‌ها']].map(([v,t])=>`<option value="${v}" ${cur.mode===v?'selected':''}>${t}</option>`).join('')}</select>
@@ -1083,7 +1086,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261217compact"></script>
+<script src="js/features.js?v=20261217khas"></script>
 <script src="js/game.js"></script>
 <script src="js/help.js?v=20261217compact"></script>
 <script src="js/forms.js?v=20261217compact"></script>

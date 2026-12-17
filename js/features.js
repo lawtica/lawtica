@@ -124,7 +124,7 @@ window.openDoc=async function(kind,id){
    ${docState.articles.length?`<span class="prow" style="flex:1"><input id="jump-art" inputmode="numeric" placeholder="شماره ماده" style="max-width:130px;padding:10px;border-radius:9px;border:1px solid #3a4d6e;background:#0d1622;color:#fff;font-family:inherit">
    <button class="btn small" onclick="jumpArticle()">پرش به ماده</button></span>`:''}
   </div>
-  <nav class="tabs" id="doc-tabs">${[['text','متن سند'],['toc','ساختار و فهرست مواد'],['rels','ارتباط‌ها'],['terms','اصطلاحات'],['related','اسناد مرتبط'],['plain','💡 به زبان ساده'],['exam','🎯 نکته آزمونی']].filter(([k])=>k==='plain'||(k==='exam'&&['vahdat','qavanin'].includes(d.section))||!['plain','exam'].includes(k)).map(([k,t])=>`<button class="tab ${k==='text'?'on':''}" data-tab="${k}" onclick="docTab('${k}')">${t}</button>`).join('')}</nav>
+  <nav class="tabs" id="doc-tabs">${[['text','متن سند'],['toc','ساختار و فهرست مواد'],['rels','ارتباط‌ها'],['terms','اصطلاحات'],['related','اسناد مرتبط'],['plain','💡 به زبان ساده'],['exam','🎯 نکته آزمونی']].filter(([k])=>k==='plain'||(k==='exam'&&['vahdat','qavanin','khas'].includes(d.section))||!['plain','exam'].includes(k)).map(([k,t])=>`<button class="tab ${k==='text'?'on':''}" data-tab="${k}" onclick="docTab('${k}')">${t}</button>`).join('')}</nav>
   <div id="doc-pane"></div>
   <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow noopener" target="_blank">نسخه منبع</a> · ارجاع: ${esc(cite)}</p>`;
   docState.cite=cite;docTab('text');
