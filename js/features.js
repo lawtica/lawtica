@@ -115,6 +115,7 @@ window.openDoc=async function(kind,id){
   $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
   <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')} · 🗓 ${fa(d.date||'')}
   ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
+  ${typeof noteBoxes==='function'?noteBoxes(d):''}
   <div class="prow" style="margin:14px 0">
    <button class="btn small ghost" onclick="copyCite()">📋 کپی ارجاع</button>
    <button class="btn small ghost" onclick="printDoc()">🖨 چاپ سند</button>

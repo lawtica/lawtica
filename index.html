@@ -417,7 +417,8 @@ function noteBoxes(d){
  if(d.plain||d.exam)return `<div class="notebox"><b>💡 به زبان ساده: این سند چی کار کرد؟</b>${esc(d.plain)}</div>
  <div class="notebox exam"><b>🎯 نکته آزمونی</b>${esc(d.exam)}</div>`;
  if(['vahdat','mashverati','neshast','divan','divant','qavanin','dadgah'].includes(d.section))
-  return `<div class="notebox pending">💡 توضیح «به زبان ساده» و «نکته آزمونی» این سند در حال آماده‌سازی است؛ متن کامل سند پایین آمده است.</div>`;
+  return `<div class="notebox pending"><b>💡 به زبان ساده: این سند چی کار کرد؟</b>در حال آماده‌سازی است؛ متن کامل سند پایین آمده است.</div>
+ <div class="notebox exam pending"><b>🎯 نکته آزمونی</b>در حال آماده‌سازی است.</div>`;
  return ''}
 
 /* ---------- کوییز ---------- */
@@ -1062,7 +1063,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261217audit"></script>
+<script src="js/features.js?v=20261217notes"></script>
 <script src="js/game.js"></script>
 <script src="js/help.js?v=20261217audit"></script>
 <script src="js/forms.js?v=20261217audit"></script>
