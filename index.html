@@ -28,6 +28,8 @@
 .pform input,.pform select{padding:11px;border-radius:9px;border:1px solid #3a4d6e;background:#0d1622;color:#fff;font-family:inherit;width:100%}
 .prow{display:flex;gap:8px;flex-wrap:wrap}.prow>*{flex:1}
 .badge{background:#785CE4;border-radius:7px;padding:3px 9px;font-size:12px;color:#fff}
+.news-date{align-self:flex-start;background:rgba(120,92,228,.22);color:#D9D0FF;border:1px solid rgba(120,92,228,.55);border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:900;white-space:nowrap}
+html[data-theme="light"] .news-date{background:rgba(120,92,228,.14);color:#4A2FB8}
 .hint{font-size:12.5px;color:#aeb8cc;line-height:1.9}
 #drawer{position:fixed;inset:0;background:rgba(5,8,14,.72);display:none;z-index:50}
 #drawer.open{display:block}
@@ -202,6 +204,10 @@ const API='https://mossicdn.wxyz.cc:8880/portal';
 const $=s=>document.querySelector(s);
 const fa=s=>String(s??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NEWS_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const jalaliFa=d=>{const m=String(d||'').match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+ if(m&&+m[2]>=1&&+m[2]<=12)return fa(+m[3])+' '+NEWS_MONTHS[+m[2]-1]+' '+fa(m[1]);
+ return d?fa(d):''};
 const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||id;
 let SECS=[],portalOk=null,cur={section:'home',cat:'',page:1};
 const secName=k=>(SECS.find(s=>s.key===k)||{}).name||(k==='divant'?'هیأت‌های تخصصی دیوان':k);
@@ -289,7 +295,7 @@ async function loadPortalHome(){
   if(latest.length){$('#ticker').style.display='flex';
    $('#titems').innerHTML=latest.map((it,i)=>
     `<div class="titem ${i===0?'on':''}" onclick="openDoc('${it.kind}',${it.id})">
-     <time>${fa(it.date||'')}</time><span>${esc(it.title)}</span></div>`).join('');
+     <time>${jalaliFa(it.date)}</time><span>${esc(it.title)}</span></div>`).join('');
    let ti=0;clearInterval(tickTimer);
    tickTimer=setInterval(()=>{const items=document.querySelectorAll('.titem');if(!items.length)return;
     items[ti%items.length].classList.remove('on');ti++;items[ti%items.length].classList.add('on')},3600)}
@@ -300,7 +306,7 @@ async function loadPortalHome(){
     <span class="more">ورود به بخش ←</span></article>`).join('')+'</div>'+
    (latest.length?'<h3 style="margin:34px 0 16px">🆕 تازه‌ترین اسناد مرجع</h3><div class="latest">'+
     latest.slice(0,6).map(it=>`<div class="litem" onclick="openDoc('${it.kind}',${it.id})">
-     <time>${fa(it.date||'')}</time><div><b>${esc(it.title)}</b>
+     <time>${jalaliFa(it.date)}</time><div><b>${esc(it.title)}</b>
      <small>${secName(it.section)} · ${esc(it.category||'')}</small></div></div>`).join('')+'</div>':'');
  }catch(e){portalOk=false;const pc=$('#portal-cards');if(pc)pc.innerHTML=FALLBACK;
   $('#stats').innerHTML=`<div class="stat"><b>${fa(ARTICLES.length)}</b><span>مقاله مستند</span></div>
@@ -355,6 +361,7 @@ function ptabs(){const el=$('#ptabs');if(!el)return;el.innerHTML=`<button class=
 function goSection(section,params={}){cur={section,cat:'',page:1,...params};renderPortal()}
 function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
  v.innerHTML=`<h3>${cur.section==='all'?'جستجو در همه بخش‌ها':cur.section==='divant'?'آرای هیأت‌های تخصصی دیوان':secName(cur.section)}</h3>
+ ${cur.section==='akhbar'?'<p class="hint">📰 خبرها از جدیدترین به قدیمی‌ترین مرتب شده‌اند و تاریخ انتشار هر خبر روی خودش نوشته شده است.</p>':''}
  <form class="pform" id="sf"><input name="q" value="${esc(cur.q||'')}" placeholder="جستجو در این بخش…">
  <div class="prow"><select name="mode">${[['all','همهٔ واژه‌ها'],['exact','عبارت دقیق'],['any','هر یک از واژه‌ها']].map(([v,t])=>`<option value="${v}" ${cur.mode===v?'selected':''}>${t}</option>`).join('')}</select>
  <label class="hint"><input type="checkbox" name="titleonly" value="1" style="width:auto" ${cur.titleonly?'checked':''}> فقط در عنوان</label></div>
@@ -368,8 +375,9 @@ function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
   cur={...cur,q:f.get('q'),mode:f.get('mode'),exclude:f.get('exclude'),number:f.get('number'),
   y1:f.get('y1'),y2:f.get('y2'),titleonly:f.get('titleonly')?'1':'',page:1};loadPortal()};
  loadPortal()}
-function docCard(it){return `<article class="card">${it.badge?`<span class="badge">${esc(it.badge)}</span> `:''}
- <span class="meta">${secName(it.section)}${it.number?' · شماره '+fa(it.number):''} · ${esc(it.category||'')} · 🗓 ${fa(it.date||'')}</span>
+function docCard(it){const isNews=it.section==='akhbar';return `<article class="card">${it.badge?`<span class="badge">${esc(it.badge)}</span> `:''}
+ ${isNews&&it.date?`<span class="news-date">🗓 ${jalaliFa(it.date)}</span>`:''}
+ <span class="meta">${secName(it.section)}${it.number?' · شماره '+fa(it.number):''} · ${esc(it.category||'')}${!isNews&&it.date?' · 🗓 '+jalaliFa(it.date):''}</span>
  <h3><a href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">${esc(it.title)}</a></h3>
  ${it.summary?`<p>${esc(it.summary.slice(0,220))}…</p>`:''}
  <a class="more" href="javascript:void(0)" onclick="openDoc('${it.kind}',${it.id})">مشاهدهٔ متن کامل ←</a></article>`}
@@ -381,8 +389,9 @@ async function loadPortal(){const my=++portalReq;const p=new URLSearchParams({se
   $('#pcats').innerHTML=(d.cats||[]).map(c=>
    `<button class="chip ${cur.cat===c.name?'on':''}" data-cat="${esc(c.name)}">${esc(c.name)} · ${fa(c.count)}</button>`).join('');
   $('#pcats').querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{cur.cat=cur.cat===ch.dataset.cat?'':ch.dataset.cat;cur.page=1;loadPortal()});
+  if(cur.section==='akhbar')d.items.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.id-a.id);
   const pages=Math.max(1,Math.ceil(d.total/d.per));
-  $('#presults').innerHTML=`<p><b>${fa(d.total)}</b> مورد (${fa(d.secs)} ثانیه) · صفحه ${fa(cur.page)} از ${fa(pages)}</p><div class="grid">`+
+  $('#presults').innerHTML=`<p><b>${fa(d.total)}</b> مورد (${fa(d.secs)} ثانیه) · صفحه ${fa(cur.page)} از ${fa(pages)}${cur.section==='akhbar'?' · از جدیدترین به قدیمی‌ترین':''}</p><div class="grid">`+
    (d.items.map(docCard).join('')||'<p>نتیجه‌ای یافت نشد.</p>')+'</div>'+
    `<p class="prow">${cur.page>1?`<a href="javascript:void(0)" onclick="cur.page--;loadPortal();scrollTo({top:0,behavior:'smooth'})">← قبلی</a>`:''}
    ${cur.page<pages?`<a href="javascript:void(0)" onclick="cur.page++;loadPortal();scrollTo({top:0,behavior:'smooth'})">بعدی →</a>`:''}</p>`;
@@ -391,7 +400,7 @@ async function openDoc(kind,id){
  $('#detail').innerHTML='<p>در حال بارگذاری متن سند…</p>';openDrawer();
  try{const d=await api(`/api/item?kind=${kind}&id=${id}`);
   $('#detail').innerHTML=`<h2 style="line-height:1.9">${esc(d.title)}</h2>
-  <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')} · 🗓 ${fa(d.date||'')}
+  <div class="meta">${secName(d.section)}${d.number?' · شماره '+fa(d.number):''} · ${esc(d.category||'')}${d.date?' · 🗓 '+(d.section==='akhbar'?'تاریخ انتشار: ':'')+jalaliFa(d.date):''}
   ${d.badge?` · <span class="badge">${esc(d.badge)}</span>`:''}</div>
   <div class="dbody">${esc(d.body)}</div>
   <p class="hint">منبع: ${esc(d.source)} · <a href="${esc(d.source_url)}" rel="nofollow noopener" target="_blank">نسخه منبع</a></p>`;
