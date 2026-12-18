@@ -1385,3 +1385,8 @@ html[data-theme="light"] .help-card::after,html[data-theme="light"] .form-card::
 html[data-theme="light"] .btn.ghost{color:#241d4d!important;border:1px solid rgba(90,70,180,.45)!important;
  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(238,233,255,.85))!important}
 html[data-theme="light"] .cta p{color:#3d3566!important}
+
+/* CTA Instagram button solid like Telegram 2026-12-18 */
+.cta .btn.ghost{background:linear-gradient(135deg,#d62976,#785CE4)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 10px 28px rgba(214,41,118,.35)}
+.cta .btn.ghost span{color:#fff!important}
