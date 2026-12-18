@@ -1380,3 +1380,8 @@ html[data-theme="light"] .help-card::after,html[data-theme="light"] .form-card::
  .nav-links.open{transform:translateX(0);visibility:visible}
  body.menu-open{overflow:hidden}
 }
+
+/* Light-mode contrast fix 2026-12-18: ghost button text was white on white in CTA */
+html[data-theme="light"] .btn.ghost{color:#241d4d!important;border:1px solid rgba(90,70,180,.45)!important;
+ background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(238,233,255,.85))!important}
+html[data-theme="light"] .cta p{color:#3d3566!important}
