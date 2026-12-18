@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لاوتیکا | آگاهی حقوقی با لاوتیکا</title>
-<meta name="description" content="لاوتیکا؛ مقاله‌های حقوقی ساده، مرجع آرای وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان عدالت و اخبار حقوقی — همه در یک صفحه.">
+<meta name="description" content="لاوتیکا؛ مقاله های حقوقی ساده، مرجع آرای وحدت رویه، نظریات مشورتی، نشست های قضایی، قانون، آیین نامه و بخشنامه، قوانین خاص، آرای دیوان عدالت، فلش کارت و کوییز حقوقی و اخبار حقوقی — همه در یک صفحه.">
+<meta name="keywords" content="لاوتیکا, LAWTICA, آگاهی حقوقی, مقاله حقوقی, مقاله‌های حقوقی, مرجع حقوقی, آرای وحدت رویه, نظریات مشورتی, نشست قضایی, نشست‌های قضایی, قانون, آیین نامه, آیین‌نامه, بخشنامه, قوانین خاص, دیوان عدالت اداری, آرای دیوان, فلش کارت, فلش‌کارت, کوییز حقوقی, چک لیست حقوقی, چک‌لیست حقوقی, فرم حقوقی, دادخواست, لایحه, مهریه, چک, اجاره, ارث, طلاق, حضانت">
 <meta property="og:title" content="لاوتیکا | آگاهی حقوقی با لاوتیکا">
-<meta property="og:description" content="مقاله، مرجع حقوقی، کوییز و ابزار؛ همه‌چیز داخل همین یک صفحه.">
+<meta property="og:description" content="مقاله حقوقی، مرجع حقوقی، قانون و آیین نامه، فلش کارت، کوییز و ابزار حقوقی؛ همه چیز داخل همین یک صفحه.">
 <meta property="og:image" content="https://lawtica.github.io/lawtica/assets/logo.jpg">
 <meta name="theme-color" content="#101C2C">
 <link rel="manifest" href="manifest.webmanifest">
@@ -55,7 +56,7 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
 @media(max-width:650px){.dpanel{inset:2% 1%}#doc-tabs{gap:6px}#doc-tabs .tab{padding:8px 12px;font-size:.92rem;flex:0 1 auto;max-width:100%}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"لاوتیکا","alternateName":"LAWTICA","inLanguage":"fa","sameAs":["https://t.me/Lawtica","https://instagram.com/lawtica.ir"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"لاوتیکا","alternateName":"LAWTICA","url":"https://lawtica.github.io/lawtica/","inLanguage":"fa","description":"آگاهی حقوقی با لاوتیکا؛ مقاله حقوقی، مرجع قوانین و آیین نامه و بخشنامه، آرای وحدت رویه، نظریات مشورتی، نشست های قضایی، فلش کارت و کوییز حقوقی.","keywords":"قانون، آیین نامه، آیین‌نامه، بخشنامه، فلش کارت، فلش‌کارت، نشست قضایی، نشست‌های قضایی، مقاله حقوقی، مقاله‌های حقوقی، چک لیست، چک‌لیست","sameAs":["https://t.me/Lawtica","https://instagram.com/lawtica.ir"]}
 </script>
 <style>.lx-ic svg{width:34px!important;height:34px!important;fill:none}.dock-ic .lx-ic svg{width:19px!important;height:19px!important}.eyebrow .lx-ic svg{width:17px!important;height:17px!important}@media(min-width:821px){.dock{display:flex!important;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:70;gap:4px;padding:10px 14px;border-radius:30px;background:rgba(16,28,44,.72);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.5)}body.drawer-open .dock{opacity:0;pointer-events:none}}</style></head>
 <body>
@@ -471,10 +472,10 @@ function viewQuiz(){
 /* ---------- ابزار ---------- */
 let calcExpanded=false,checkExpanded=false,toolQ='';
 window.applyCompactTools=function(){
- const q=String(toolQ||'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+ const q=String(toolQ||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').trim();
  const filt=(sel,expanded,limit,barId,toggle)=>{
   const els=[...document.querySelectorAll(sel)];let vis=0,total=0;
-  els.forEach(el=>{const match=!q||el.textContent.replace(/ي/g,'ی').replace(/ك/g,'ک').includes(q);
+  els.forEach(el=>{const match=!q||el.textContent.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').includes(q);
    if(match)total++;const show=match&&(expanded||!!q||vis<limit);el.style.display=show?'':'none';if(show)vis++});
   const grid=els[0]&&els[0].parentElement;if(grid)grid.classList.toggle('compact-scroll',expanded&&!q);
   const bar=document.getElementById(barId);if(bar)bar.innerHTML=q?'':compactBar(expanded,total,Math.min(limit,total),toggle)};
