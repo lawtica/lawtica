@@ -1,0 +1,6 @@
+# Android source lives outside the published repo (~/workspace/lawtica-app/);
+# GitHub Pages publishes the whole repo root, so it must never be committed here.
+android-app/
+*.keystore
+*.jks
+keystore.pass

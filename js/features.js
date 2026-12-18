@@ -36,6 +36,7 @@ window.viewResearch=function(params){
  <div id="rs-results"></div><div id="rs-base"></div><div id="rs-rels"></div>
  <div id="rs-dossier"></div><div id="rs-compare"></div></section>`;
  $('#rs-form').onsubmit=async e=>{e.preventDefault();const q=$('#rs-q').value.trim();if(!q)return;
+  if(window.lwPatchHash)lwPatchHash({q});
   $('#rs-results').innerHTML='<p>در حال جستجو…</p>';
   try{const items=await searchDocs(q);
    $('#rs-results').innerHTML='<h3>سند مبنا را انتخاب کن</h3><div class="grid">'+
@@ -43,12 +44,16 @@ window.viewResearch=function(params){
      <h3>${esc(it.title)}</h3><button class="btn small" onclick='setResearchBase(${JSON.stringify(it).replace(/'/g,"&#39;")})'>مبنای پژوهش شود</button></article>`).join('')||'<p>سندی پیدا نشد.</p>')+'</div>'}
   catch(err){$('#rs-results').innerHTML=FALLBACK}};
  drawDossier();
+ if(params&&params.q){$('#rs-q').value=params.q;
+  if(!params.base)$('#rs-form').requestSubmit()}
  if(params&&params.dossier){const items=params.dossier.split(',').map(s=>{const[kind,id]=s.split(':');return{kind,id:+id,title:'سند '+id,section:''}});
   saveDossier(items);drawDossier()}
  if(params&&params.base){const[kind,id]=params.base.split(':');
   api(`/api/item?kind=${kind}&id=${id}`).then(d=>setResearchBase({kind,id:+id,title:d.title,section:d.section,category:d.category,number:d.number,summary:(d.body||'').slice(0,300)})).catch(()=>{})}
 };
 window.setResearchBase=async function(it){research.base=it;research.filter='all';
+ if(window.lwPatchHash&&lwHashBase()==='#/research')
+  lwPatchHash({base:it.kind+':'+it.id});
  $('#rs-results').innerHTML='';
  $('#rs-base').innerHTML=`<div class="fallback" style="margin:16px 0"><b>سند مبنا:</b> ${esc(it.title)}
  <div class="hint">${secName(it.section)} · ${esc(it.category||'')}</div>
@@ -291,9 +296,22 @@ const CARDS=[
  ["ماده ۶۷ قانون تأمین اجتماعی","کمک بارداری (غرامت دستمزد ایام بارداری) برای بیمه‌شده زن با دست‌کم ۶۰ روز سابقه پرداخت حق بیمه در یک سال پیش از زایمان و به شرط کار نکردن در آن دوره پرداخت می‌شود."],
  ["ماده ۱۴ قانون صدور چک","دستور عدم پرداخت فقط با ادعای مفقودی، سرقت، جعل یا تحصیل چک از راه کلاهبرداری، خیانت در امانت یا جرم دیگر ممکن است؛ دستوردهنده ظرف یک هفته باید گواهی تقدیم شکایت را به بانک بدهد، وگرنه بانک وجه را به دارنده می‌پردازد."],
  ["ماده واحده قانون عیدی کارگران","عیدی یک سال کار کامل معادل ۶۰ روز آخرین مزد است، با سقف ۹۰ روز حداقل مزد روزانه قانونی؛ کارکرد کمتر از یک سال به نسبت مدت حساب می‌شود و عرف کارگاه اگر بیشتر بدهد معتبر است."]
-].map(([front,back],i)=>({id:i,front,back}));
+].map(([front,back])=>({id:cardId(front,back),front,back}));
+/* شناسه کارت از متن خودش ساخته می‌شود، نه شماره ردیف: اگر کارتی اصلاح یا با کارت
+   دیگری جایگزین شود، وضعیت لایتنر کارت قبلی به آن نمی‌رسد و از جعبه اول شروع می‌کند؛
+   کارت‌های دست‌نخورده وضعیتشان را نگه می‌دارند. */
+function cardId(front,back){const t=front+'\n'+back;let h1=5381,h2=52711;
+ for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);
+  h1=((h1<<5)+h1+c)>>>0;h2=((h2<<5)-h2+c)>>>0}
+ return 'c'+h1.toString(36)+'-'+h2.toString(36)+'-'+t.length}
 const BOX_DAYS=[0,1,3,7,15,30];
-function flashState(){return store.get('lawtica-flash',{})}
+function flashState(){const st=store.get('lawtica-flash',{});
+ /* انتقال یک‌باره وضعیت قدیمی (کلید شماره ردیف) به شناسه متنی، تا پیشرفت کاربر پاک نشود */
+ const legacy=Object.keys(st).filter(k=>/^\d+$/.test(k));
+ if(legacy.length){for(const k of legacy){const c=CARDS[+k];
+   if(c&&!st[c.id])st[c.id]=st[k];delete st[k]}
+  store.set('lawtica-flash',st)}
+ return st}
 function dueCards(){const st=flashState(),now=Date.now();
  return CARDS.filter(c=>{const s=st[c.id];return !s||s.due<=now})}
 let flashQueue=[],flashIdx=0,flashFlipped=false;
@@ -437,8 +455,11 @@ window.show=function(v){
 addEventListener('hashchange',()=>{
  /* اگر همین حالا در همان نما هستیم دوباره رندر نکن (همگام‌سازی hash در
     show نباید رندر دوم بسازد)؛ لینک پژوهشی تازه با پارامتر استثناست. */
+ /* فقط وقتی مبنای پژوهش عوض شده دوباره رندر کن؛ باز/بسته‌شدن کشوی سند (doc=)
+    روی همان صفحه نباید پژوهش را از اول بسازد */
  if(location.hash.startsWith('#/research')&&
-  (curView!=='research'||location.hash.includes('?')))show('research');
+  (curView!=='research'||(window.lwHashParams&&
+   lwHashParams().get('base')!==(research.base?research.base.kind+':'+research.base.id:null))))show('research');
  else if(location.hash.startsWith('#/flash')&&curView!=='flash')show('flash')});
 if(location.hash.startsWith('#/research'))show('research');
 else if(location.hash.startsWith('#/flash'))show('flash');

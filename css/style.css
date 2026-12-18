@@ -934,7 +934,10 @@ html[data-theme="light"] .help-block,html[data-theme="light"] .help-card{color:#
 #formsChips .chip{cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
 .chip-n{background:rgba(245,197,66,.18);color:#f5c542;border:1px solid rgba(245,197,66,.45);border-radius:999px;padding:1px 9px;font-size:.82em;font-weight:800}
 .chip.on .chip-n{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.5)}
-.form-card{cursor:pointer;text-align:right}
+.form-card{text-align:right}
+.form-open-btn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:right;padding:0}
+.form-more-btn{background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.form-open-btn:focus-visible,.form-more-btn:focus-visible{outline:3px solid #f5c542;outline-offset:3px;border-radius:6px}
 .form-card .tag{display:inline-block;margin:10px 6px 0 0}
 .form-card h3{margin-top:10px}
 .form-body{font-size:15.5px;text-align:right}
@@ -1468,3 +1471,11 @@ summary{min-height:40px;padding-block:6px}
 @media(max-width:640px){section{padding-left:0;padding-right:0}}
 @media(max-width:480px){.chars{gap:12px}.char .info{padding:12px}
  .char p{font-size:.84rem;line-height:1.75}}
+
+/* CTA Instagram = Telegram solid purple, both themes (2026-12-18, winning specificity) */
+html[data-theme] body .cta a.btn.ghost,
+html[data-theme="light"] body .cta a.btn.ghost,
+html[data-theme="dark"] body .cta a.btn.ghost{
+ background:linear-gradient(135deg,#785CE4,#5B3FD4)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 10px 28px rgba(120,92,228,.40)!important}
+html[data-theme] body .cta a.btn.ghost span{color:#fff!important}

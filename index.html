@@ -19,6 +19,8 @@
 <meta name="twitter:description" content="مقاله حقوقی، مرجع حقوقی، قانون و آیین نامه، فلش کارت، کوییز و ابزار حقوقی؛ همه چیز داخل همین یک صفحه.">
 <meta name="twitter:image" content="https://lawtica.ir/assets/logo.jpg">
 <meta name="theme-color" content="#101C2C">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,7 +31,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=20261218audit2">
+<link rel="stylesheet" href="css/style.css?v=20261218suspicions">
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tab{background:#16263c;border:1px solid #2b3d5c;border-radius:999px;padding:9px 16px;color:#EDEDED;cursor:pointer;font-family:inherit}
@@ -100,6 +102,7 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
 <symbol id="i-forms" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 12h6M9 16h4"/><path d="m15.5 19.5 3.8-3.8a1.6 1.6 0 0 1 2.3 2.3l-3.8 3.8-2.8.5z"/></symbol>
 <symbol id="i-risk" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M12 10v4.5"/><circle cx="12" cy="17.6" r=".8"/></symbol>
 <symbol id="i-planner" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16"/><path d="M3 16h18v4h-2.5M3 20h2.5M8.5 20h7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/><path d="M5.5 13.5h.01M18.5 13.5h.01"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 </svg>
 
@@ -163,7 +166,7 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
 
 <main><div class="container">
   <section class="hero" id="hero">
-    <img class="logo-big" src="assets/logo-rounded.png?v=3" alt="لاوتیکا">
+    <img class="logo-big" src="assets/logo-rounded.png?v=4" alt="لاوتیکا" fetchpriority="high">
     <div><span class="eyebrow"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span> آگاهی حقوقی با لاوتیکا</span></div>
     <h1>مسئله حقوقی داری؟<br><span class="grad">اول یاد بگیر، بعد اقدام کن</span></h1>
     <p class="lead">مقاله‌های ساده، مرجع آرای وحدت رویه و دیوان، نظریات مشورتی، نشست‌های قضایی، قوانین و اخبار حقوقی؛ همه داخل همین یک صفحه.</p>
@@ -210,7 +213,7 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
 </nav>
 
 
-<div id="drawer" role="dialog" aria-modal="true" aria-label="متن کامل"><div class="dpanel"><button class="dclose" onclick="closeDrawer()">✕ بستن</button><div id="detail"></div></div></div>
+<div id="drawer" role="dialog" aria-modal="true" aria-label="متن کامل"><div class="dpanel"><button class="dclose" onclick="closeDrawer(true)">✕ بستن</button><div id="detail"></div></div></div>
 
 <footer><div class="container">
   <div class="foot">
@@ -228,8 +231,8 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
   <p class="disclaimer">© <span id="year"></span> لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع هر سند در صفحه همان سند درج شده است؛ اسناد مرجع، سابقه تاریخی‌اند و قانون جاری را باید از آخرین اصلاحات خواند.</p>
 </div></footer>
 
-<script src="js/articles.js?v=20261218audit2"></script>
-<script src="js/content2.js?v=20261218audit2"></script>
+<script src="js/articles.js?v=20261218suspicions"></script>
+<script src="js/content2.js?v=20261218suspicions"></script>
 <script>
 const API='https://mossicdn.wxyz.cc:8880/portal';
 const $=s=>document.querySelector(s);
@@ -240,6 +243,35 @@ const jalaliFa=d=>{const m=String(d||'').match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/
  if(m&&+m[2]>=1&&+m[2]<=12)return fa(+m[3])+' '+NEWS_MONTHS[+m[2]-1]+' '+fa(m[1]);
  return d?fa(d):''};
 const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||id;
+/* ---------- وضعیت در نشانی (hash): جستجو و کشو با تازه‌سازی/اشتراک/برگشت حفظ می‌شود ----------
+   قالب: #/portal/<بخش>?q=…&doc=<kind>:<id> ، #/articles?q=…&cat=…&article=<id> و مانند آن.
+   تایپ‌کردن با replaceState همگام می‌شود (تاریخچه پر نمی‌شود)؛ جستجوی مرجع و بازکردن کشو
+   ورودی تاریخچه می‌سازد تا دکمه برگشت اول کشو/جستجوی قبلی را برگرداند. */
+function lwHashBase(){const h=location.hash||'#/';const i=h.indexOf('?');return i<0?h:h.slice(0,i)}
+function lwHashParams(){const h=location.hash||'';const i=h.indexOf('?');
+ return new URLSearchParams(i<0?'':h.slice(i+1))}
+function lwBuildHash(base,params){const q=new URLSearchParams();
+ for(const[k,v]of Object.entries(params))if(v!==''&&v!=null&&v!==false)q.set(k,v);
+ const qs=q.toString();return base+(qs?'?'+qs:'')}
+function lwSetHash(base,params,push){const h=lwBuildHash(base,params);
+ if(location.hash===h)return;
+ if(push)location.hash=h;else try{history.replaceState(null,'',h)}catch(e){location.hash=h}}
+function lwPatchHash(patch,push){const p=Object.fromEntries(lwHashParams());
+ for(const[k,v]of Object.entries(patch)){if(v===''||v==null)delete p[k];else p[k]=v}
+ lwSetHash(lwHashBase(),p,push)}
+window.lwHashBase=lwHashBase;window.lwHashParams=lwHashParams;
+window.lwSetHash=lwSetHash;window.lwPatchHash=lwPatchHash;
+/* مقاله‌ها: تاریخ انتشار واقعی هر مقاله (روز افزوده‌شدن به سایت؛ با تاریخچه گیت تطبیق داده شده)
+   و زمان مطالعه از طول خود متن حساب می‌شود، نه عدد ثابت دستی. */
+const faToEn=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const artDateKey=a=>{const m=faToEn(a.date).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+ return m?(+m[1])*10000+(+m[2])*100+(+m[3]):0};
+const sortedArticles=()=>ARTICLES.map((a,i)=>[a,i])
+ .sort((x,y)=>artDateKey(y[0])-artDateKey(x[0])||x[1]-y[1]).map(x=>x[0]);
+function readTime(a){const txt=[a.title,a.excerpt,a.situation,a.answer,
+ ...(a.law||[]).flat(),...(a.exceptions||[]),...(a.steps||[]),a.warning].join(' ');
+ const words=txt.split(/\s+/).filter(Boolean).length;
+ return fa(Math.max(2,Math.ceil(words/140)))+' دقیقه'}
 let SECS=[],portalOk=null,cur={section:'home',cat:'',page:1};
 const secName=k=>(SECS.find(s=>s.key===k)||{}).name||(k==='divant'?'هیأت‌های تخصصی دیوان':k);
 async function apiOnce(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
@@ -251,24 +283,24 @@ async function apiOnce(u,ms){const c=new AbortController();const t=setTimeout(()
 async function api(u){try{return await apiOnce(u,12000)}
  catch(e){if(e&&e.status>=400&&e.status<500)throw e;
   await new Promise(r=>setTimeout(r,700));return apiOnce(u,20000)}}
-/* «همه بخش‌ها» در سرور آرای دیوان را ندارد (section=all یعنی بقیه بخش‌ها و
-   دیوان دو بخش جدا دارد: divan و divant)؛ پس سمت کاربر هر سه را می‌گیریم و
-   درهم می‌چینیم تا جستجوی اصلی واقعاً همه اسناد را ببیند. ترتیب هر بخش حفظ
-   می‌شود و مجموع/صفحه‌بندی از هر سه حساب می‌شود. */
+/* «همه بخش‌ها»: اندپوینت یکپارچه سرور /api/search/all (پورتال+دیوان، صفحه‌بندی
+   واقعی). اگر سرور قدیمی بود (404) به ادغام سه جستجو برمی‌گردیم. */
 async function apiSearchAll(params){
- const parts=await Promise.all(['all','divan','divant'].map(section=>
-  api('/api/search?'+new URLSearchParams({...params,section}))));
- const items=[],seen=new Set();
- for(let i=0;parts.some(p=>i<(p.items||[]).length);i++)
-  for(const p of parts){const it=(p.items||[])[i];if(!it)continue;
-   const k=it.kind+':'+it.id;if(seen.has(k))continue;seen.add(k);items.push(it)}
- const cats=new Map();
- parts.forEach(p=>(p.cats||[]).forEach(c=>cats.set(c.name,(cats.get(c.name)||0)+c.count)));
- return{items,total:parts.reduce((a,p)=>a+(p.total||0),0),
-  per:parts.reduce((a,p)=>a+(p.per||20),0),
-  pages:Math.max(1,...parts.map(p=>Math.ceil((p.total||0)/(p.per||20)))),
-  secs:Math.max(...parts.map(p=>p.secs||0)),
-  cats:[...cats].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count)}}
+ try{return await api('/api/search/all?'+new URLSearchParams({...params,per:20}))}
+ catch(e){if(!(e&&e.status===404))throw e;
+  const parts=await Promise.all(['all','divan','divant'].map(section=>
+   api('/api/search?'+new URLSearchParams({...params,section}))));
+  const items=[],seen=new Set();
+  for(let i=0;parts.some(p=>i<(p.items||[]).length);i++)
+   for(const p of parts){const it=(p.items||[])[i];if(!it)continue;
+    const k=it.kind+':'+it.id;if(seen.has(k))continue;seen.add(k);items.push(it)}
+  const cats=new Map();
+  parts.forEach(p=>(p.cats||[]).forEach(c=>cats.set(c.name,(cats.get(c.name)||0)+c.count)));
+  return{items,total:parts.reduce((a,p)=>a+(p.total||0),0),
+   per:parts.reduce((a,p)=>a+(p.per||20),0),
+   pages:Math.max(1,...parts.map(p=>Math.ceil((p.total||0)/(p.per||20)))),
+   secs:Math.max(...parts.map(p=>p.secs||0)),
+   cats:[...cats].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count)}}}
 /* عنوان‌های خراب واردکننده در «تازه‌ترین اسناد» (مثلاً سند دادگاه با عنوان
    فقط «پیام:» و تاریخ «گروه رأی») نمایش داده نمی‌شوند؛ سند واقعی با عنوان
    کامل هرگز با این قاعده حذف نمی‌شود. */
@@ -302,10 +334,10 @@ window.compactBar=function(expanded,total,shown,onclick){
 /* ---------- خانه ---------- */
 function articleCard(a){return `<article class="card"><span class="tag">${catName(a.category)}</span>
  <h3><a href="javascript:void(0)" onclick="openArticle('${a.id}')">${a.title}</a></h3><p>${a.excerpt}</p>
- <div class="meta"><span>📅 ${a.date}</span><span>⏱ ${a.read}</span>
+ <div class="meta"><span>📅 ${a.date}</span><span>⏱ ${readTime(a)}</span>
  <a class="more" href="javascript:void(0)" onclick="openArticle('${a.id}')">خواندن ←</a></div></article>`}
 
-const CAT_ICONS={family:'heart',cheque:'receipt',property:'building',criminal:'shield',contract:'file',work:'brief'};
+const CAT_ICONS={family:'heart',cheque:'receipt',property:'building',criminal:'shield',contract:'file',work:'brief',cyber:'phone',car:'car',inheritance:'scroll',consumer:'cart'};
 const SEC_ICONS={khas:'book',vahdat:'scale',mashverati:'chat',neshast:'users',dadgah:'gavel',qavanin:'scroll',divan:'landmark',akhbar:'news'};
 function lxIcon(n){return `<span class="lx-ic"><svg aria-hidden="true"><use href="#i-${n}"/></svg></span>`}
 function catIcon(id){return lxIcon(CAT_ICONS[id]||'book')}
@@ -338,7 +370,7 @@ async function viewHome(){
  </div></section>
  <section><div class="sec-head"><h2>تازه‌ترین مقاله‌ها</h2>
  <a class="more" href="#/articles" onclick="show('articles')">همه مقاله‌ها ←</a></div>
- <div class="grid">${ARTICLES.slice(0,6).map(articleCard).join('')}</div></section>
+ <div class="grid">${sortedArticles().slice(0,6).map(articleCard).join('')}</div></section>
  <section id="portal-home"><div class="sec-head"><h2>مرجع حقوقی</h2>
  <a class="more" href="#/portal" onclick="show('portal')">ورود به مرجع ←</a></div><div id="portal-cards"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div></section>
  <section><div class="cta"><h2>برای آگاهی بیشتر، لاوتیکا را دنبال کن</h2>
@@ -385,25 +417,26 @@ async function loadPortalHome(){
      <small>${secName(it.section)} · ${esc(it.category||'')}</small></div></div>`).join('')+'</div>':'');
  }catch(e){portalOk=false;const pc=$('#portal-cards');if(pc)pc.innerHTML=FALLBACK;
   $('#stats').innerHTML=`<div class="stat"><b>${fa(ARTICLES.length)}</b><span>مقاله مستند</span></div>
-  <div class="stat"><b>۶</b><span>حوزه حقوقی روزمره</span></div>
-  <div class="stat"><b>۸</b><span>شخصیت لاوتیکا</span></div>`}
+  <div class="stat"><b>${fa(CATEGORIES.length)}</b><span>حوزه حقوقی روزمره</span></div>
+  <div class="stat"><b>${fa(CHARACTERS.length)}</b><span>شخصیت لاوتیکا</span></div>`}
 }
 
 /* ---------- مقاله‌ها ---------- */
 let artCat='all',artQ='',artExpanded=false;
 function viewArticles(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>مقاله‌ها</h2><p id="acount"></p></div>
- <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" value="${esc(artQ)}" oninput="artQ=this.value;artExpanded=false;drawArticles()"></form>
+ <form class="pform" onsubmit="return false"><input id="aq" placeholder="جستجو در مقاله‌ها…" value="${esc(artQ)}" oninput="artQ=this.value;artExpanded=false;drawArticles();lwPatchHash({q:artQ.trim()})"></form>
  <div class="filters" id="afilters"></div><div class="grid" id="agrid"></div><div id="amore"></div></section>`;
  $('#afilters').innerHTML=`<button class="chip" data-cat="all" onclick="filterArticles('all')">همه</button>`+
   CATEGORIES.map(c=>`<button class="chip" data-cat="${c.id}" onclick="filterArticles('${c.id}')">${c.icon} ${c.name}</button>`).join('');
  drawArticles();
 }
-function filterArticles(c){artCat=c;artExpanded=false;drawArticles()}
+function filterArticles(c){artCat=c;artExpanded=false;drawArticles();
+ if(lwHashBase()==='#/articles')lwPatchHash({cat:c==='all'?'':c})}
 function drawArticles(){const g=$('#agrid');if(!g)return;
  document.querySelectorAll('#afilters .chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===artCat));
  const norm=t=>String(t).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
- const list=ARTICLES.filter(a=>(artCat==='all'||a.category===artCat)&&
+ const list=sortedArticles().filter(a=>(artCat==='all'||a.category===artCat)&&
   norm(a.title+a.excerpt+catName(a.category)+a.situation+a.answer).includes(norm(artQ.trim())));
  const shown=artExpanded?list:list.slice(0,6);
  g.className='grid'+(artExpanded?' compact-scroll':'');
@@ -412,7 +445,7 @@ function drawArticles(){const g=$('#agrid');if(!g)return;
  $('#acount').textContent=fa(list.length)+' مقاله'}
 function openArticle(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return;
  $('#detail').innerHTML=`<span class="tag">${catName(a.category)}</span><h2 style="line-height:1.9">${a.title}</h2>
- <div class="meta">📅 ${a.date} · ⏱ ${a.read}</div>
+ <div class="meta">📅 ${a.date} · ⏱ ${readTime(a)}</div>
  <h3>موقعیت آشنا</h3><p style="line-height:2.1">${a.situation}</p>
  <h3>پاسخ ساده</h3><div class="answer-box">${a.answer}</div>
  <h3>مبنای قانونی</h3>${a.law.map(([t,d])=>`<div class="law-box"><b>${t}:</b> ${d}</div>`).join('')}
@@ -436,11 +469,19 @@ function ptabs(){const el=$('#ptabs');if(!el)return;el.innerHTML=`<button class=
  `<button class="tab ${cur.section===s.key?'on':''}" onclick="goSection('${s.key}')">${s.icon} ${s.name} · ${fa(s.count)}</button>`).join('')+
  (cur.section==='divan'?`<button class="tab" onclick="goSection('divant')">⚖ هیأت‌های تخصصی دیوان</button>`:'')+
  (cur.section==='divant'?`<button class="tab on">⚖ هیأت‌های تخصصی دیوان</button>`:'')}
+/* وضعیت جستجوی مرجع در نشانی: بخش + متن و گزینه‌های جستجو + دسته + صفحه.
+   کشوی سند (doc=) در این همگام‌سازی دست نمی‌خورد. */
+function portalHashParams(){return{q:cur.q||'',mode:cur.mode&&cur.mode!=='all'?cur.mode:'',
+ exclude:cur.exclude||'',number:cur.number||'',y1:cur.y1||'',y2:cur.y2||'',
+ titleonly:cur.titleonly?'1':'',cat:cur.cat||'',page:cur.page>1?cur.page:''}}
+function syncPortalHash(push){if(curView!=='portal')return;
+ const base=cur.section==='all'?'#/portal':'#/portal/'+cur.section;
+ const p={...portalHashParams(),doc:lwHashParams().get('doc')||''};
+ lwSetHash(base,p,push)}
 function goSection(section,params={}){cur={section,cat:'',page:1,...params};
- /* نشانی بخش در URL می‌نشیند تا اشتراک/تازه‌سازی/دکمه برگشت درست کار کند؛
-    routeFromHash با دیدن همان بخش دوباره بارگذاری نمی‌کند. */
- if(curView==='portal'){const h=section==='all'?'#/portal':'#/portal/'+section;
-  if(location.hash!==h)location.hash=h}
+ /* نشانی بخش و جستجو در URL می‌نشیند تا اشتراک/تازه‌سازی/دکمه برگشت درست کار کند؛
+    routeFromHash با دیدن همان وضعیت دوباره بارگذاری نمی‌کند. */
+ syncPortalHash(true);
  renderPortal()}
 function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
  v.innerHTML=`<h3>${cur.section==='all'?'جستجو در همه بخش‌ها':cur.section==='divant'?'آرای هیأت‌های تخصصی دیوان':secName(cur.section)}</h3>
@@ -457,7 +498,8 @@ function renderPortal(){ptabs();const v=$('#pview');if(!v)return;
  <div class="filters" id="pcats"></div><div id="presults">در حال بارگذاری…</div>`;
  $('#sf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
   cur={...cur,q:f.get('q'),mode:f.get('mode'),exclude:f.get('exclude'),number:f.get('number'),
-  y1:f.get('y1'),y2:f.get('y2'),titleonly:f.get('titleonly')?'1':'',page:1};loadPortal()};
+  y1:f.get('y1'),y2:f.get('y2'),titleonly:f.get('titleonly')?'1':'',page:1};
+  syncPortalHash(true);loadPortal()};
  loadPortal()}
 function docCard(it){const isNews=it.section==='akhbar';return `<article class="card">${it.badge?`<span class="badge">${esc(it.badge)}</span> `:''}
  ${isNews?`<span class="news-date">🗓 ${it.date?jalaliFa(it.date):'تاریخ انتشار در منبع ثبت نشده'}</span>`:''}
@@ -473,14 +515,16 @@ async function loadPortal(){const my=++portalReq;const params={page:cur.page,cat
   if(my!==portalReq||!$('#presults'))return;
   $('#pcats').innerHTML=(d.cats||[]).map(c=>
    `<button class="chip ${cur.cat===c.name?'on':''}" data-cat="${esc(c.name)}">${esc(c.name)} · ${fa(c.count)}</button>`).join('');
-  $('#pcats').querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{cur.cat=cur.cat===ch.dataset.cat?'':ch.dataset.cat;cur.page=1;loadPortal()});
+  $('#pcats').querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{cur.cat=cur.cat===ch.dataset.cat?'':ch.dataset.cat;cur.page=1;syncPortalHash(true);loadPortal()});
   if(cur.section==='akhbar')d.items.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||b.id-a.id);
   const pages=d.pages||Math.max(1,Math.ceil(d.total/d.per));
   $('#presults').innerHTML=`<p><b>${fa(d.total)}</b> مورد (${fa(d.secs)} ثانیه) · صفحه ${fa(cur.page)} از ${fa(pages)}${cur.section==='akhbar'?' · از جدیدترین به قدیمی‌ترین':''}</p><div class="grid">`+
    (d.items.map(docCard).join('')||'<p>نتیجه‌ای یافت نشد.</p>')+'</div>'+
-   `<p class="prow">${cur.page>1?`<a href="javascript:void(0)" onclick="cur.page--;loadPortal();scrollTo({top:0,behavior:'smooth'})">← قبلی</a>`:''}
-   ${cur.page<pages?`<a href="javascript:void(0)" onclick="cur.page++;loadPortal();scrollTo({top:0,behavior:'smooth'})">بعدی →</a>`:''}</p>`;
+   `<p class="prow">${cur.page>1?`<a href="javascript:void(0)" onclick="portalPage(-1)">← قبلی</a>`:''}
+   ${cur.page<pages?`<a href="javascript:void(0)" onclick="portalPage(1)">بعدی →</a>`:''}</p>`;
  }catch(e){if(my===portalReq&&$('#presults'))$('#presults').innerHTML=FALLBACK}}
+function portalPage(d){cur.page=Math.max(1,cur.page+d);syncPortalHash(true);
+ loadPortal();scrollTo({top:0,behavior:'smooth'})}
 async function openDoc(kind,id){
  $('#detail').innerHTML='<p>در حال بارگذاری متن سند…</p>';openDrawer();
  try{const d=await api(`/api/item?kind=${kind}&id=${id}`);
@@ -534,7 +578,7 @@ window.applyCompactTools=function(){
  filt('#tools .tool',checkExpanded,4,'checkMore',"checkExpanded=!checkExpanded;applyCompactTools()")};
 function viewTools(){coinEdited=false;
  $('#view').innerHTML=`<section><div class="sec-head"><h2>ابزارهای حقوقی</h2><p>ماشین‌حساب‌های کاربردی؛ محاسبه تقریبی است و جای رأی دادگاه و مشاوره وکیل را نمی‌گیرد.</p></div>
- <form class="pform form-search" onsubmit="return false"><input id="toolQ" type="search" placeholder="جستجو در ماشین‌حساب‌ها و چک‌لیست‌ها… مثلاً ارث، مهریه، چک" value="${esc(toolQ)}" oninput="toolQ=this.value;applyCompactTools()" aria-label="جستجو در ابزارها"></form>
+ <form class="pform form-search" onsubmit="return false"><input id="toolQ" type="search" placeholder="جستجو در ماشین‌حساب‌ها و چک‌لیست‌ها… مثلاً ارث، مهریه، چک" value="${esc(toolQ)}" oninput="toolQ=this.value;applyCompactTools();lwPatchHash({q:toolQ.trim()})" aria-label="جستجو در ابزارها"></form>
  ${calcHTML()}<div id="calcMore"></div>
  <div class="sec-head"><h2>چک‌لیست‌ها</h2><p>تیک بزن، کپی کن یا چاپ بگیر.</p></div>
  <div id="tools">${TOOLS.map(t=>`<div class="tool" id="${t.id}"><h3>${t.icon} ${t.title}</h3><p>${t.desc}</p>
@@ -543,6 +587,7 @@ function viewTools(){coinEdited=false;
  <button class="btn small ghost" onclick="window.print()">🖨 چاپ / ذخیره PDF</button>
  <button class="btn small ghost" data-reset="${t.id}">↺ از اول</button></div></div>`).join('')}</div><div id="checkMore"></div></section>`;
  applyCompactTools();
+ dlTypeChange();
  loadCoinPrice();
  const wrap=$('#tools');let state={};try{state=JSON.parse(localStorage.getItem('lawtica-tools')||'{}')}catch(e){state={}}
  const paint=()=>wrap.querySelectorAll('.check li').forEach(li=>{
@@ -598,17 +643,20 @@ const num=v=>{const n=parseFloat(String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴
 const money=n=>fa(Math.round(n).toLocaleString('en-US')).replace(/,/g,'٬')+' تومان';
 const faDec=n=>fa(String(n)).replace('.', '٫');
 const yearOpts=sel=>CPI_YEARS.map(y=>`<option value="${y}" ${y===sel?'selected':''}>${fa(y)}</option>`).join('');
+/* مبدأ هر مهلت جدا مشخص است: قاعده «روز ابلاغ و روز اقدام جزء مدت نیست» (ماده ۴۴۵)
+   فقط برای موعدی است که ابتدای آن ابلاغ/اعلام است؛ برای مهلت‌های از تاریخ صدور چک
+   (ماده ۳۱۵ تجارت) و از تاریخ اطلاع (ماده ۱۰۶ مجازات) آن یک روز اضافه نمی‌شود. */
 const DEADLINES=[
- {name:'تجدیدنظرخواهی',days:20,law:'ماده ۳۳۶ قانون آیین دادرسی مدنی؛ برای اشخاص مقیم خارج از کشور ۲ ماه'},
- {name:'فرجام‌خواهی',days:20,law:'ماده ۳۹۷ قانون آیین دادرسی مدنی؛ مقیم خارج ۲ ماه'},
- {name:'واخواهی از حکم غیابی',days:20,law:'ماده ۳۰۶ قانون آیین دادرسی مدنی؛ از تاریخ ابلاغ واقعی'},
- {name:'اعاده دادرسی',days:20,law:'مواد ۴۲۷ و ۴۲۹ قانون آیین دادرسی مدنی؛ از ابلاغ رأی یا اطلاع از جهت اعاده'},
- {name:'اعتراض به قرار تأمین خواسته',days:10,law:'ماده ۱۱۶ قانون آیین دادرسی مدنی'},
- {name:'اعتراض به دستور موقت',days:10,law:'ماده ۳۲۵ قانون آیین دادرسی مدنی'},
- {name:'اعتراض ثالث',days:null,law:'ماده ۴۱۷ قانون آیین دادرسی مدنی؛ مهلت معین ندارد، پیش از اجرای حکم یا تا وقتی اجرا تمام نشده'},
- {name:'شکایت در جرایم قابل گذشت',days:365,law:'ماده ۱۰۶ قانون مجازات اسلامی؛ یک سال از تاریخ اطلاع از وقوع جرم'},
- {name:'ارائه چک به بانک (همان مکان صدور)',days:15,law:'ماده ۳۱۵ قانون تجارت؛ مکان دیگر ۴۵ روز، خارج از کشور ۴ ماه'},
- {name:'دعوای مطالبه وجه چک',days:null,law:'ماده ۳۱۸ قانون تجارت؛ در چک صادرشده از طرف تاجر یا برای امور تجارتی، دعوا پس از ۵ سال از تاریخ صدور گواهی عدم پرداخت (در حکم واخواست) یا آخرین تعقیب قضایی در محاکم مسموع نیست'}];
+ {name:'تجدیدنظرخواهی',days:20,basis:'eblagh',start:'روز ابلاغ رأی',law:'ماده ۳۳۶ قانون آیین دادرسی مدنی؛ برای اشخاص مقیم خارج از کشور ۲ ماه. اگر مبدأ، انقضای مدت واخواهی است نه ابلاغ، روز اقدام اضافه ماده ۴۴۵ محل اختلاف است؛ یک روز زودتر اقدام کن'},
+ {name:'فرجام‌خواهی',days:20,basis:'eblagh',start:'روز ابلاغ رأی',law:'ماده ۳۹۷ قانون آیین دادرسی مدنی؛ مقیم خارج ۲ ماه'},
+ {name:'واخواهی از حکم غیابی',days:20,basis:'eblagh',start:'روز ابلاغ واقعی حکم',law:'ماده ۳۰۶ قانون آیین دادرسی مدنی؛ از تاریخ ابلاغ واقعی'},
+ {name:'اعاده دادرسی',days:20,basis:'eblagh',start:'روز ابلاغ رأی',law:'مواد ۴۲۷ و ۴۲۹ قانون آیین دادرسی مدنی؛ این محاسبه برای مبدأ ابلاغ رأی است. اگر مبدأ اطلاع از جهت اعاده (مثلاً کشف سند یا حیله) است، روز اقدام اضافه ماده ۴۴۵ محل اختلاف است؛ یک روز زودتر اقدام کن'},
+ {name:'اعتراض به قرار تأمین خواسته',days:10,basis:'eblagh',start:'روز ابلاغ قرار',law:'ماده ۱۱۶ قانون آیین دادرسی مدنی'},
+ {name:'اعتراض به دستور موقت',days:10,basis:'eblagh',start:'روز ابلاغ دستور',law:'ماده ۳۲۵ قانون آیین دادرسی مدنی'},
+ {name:'اعتراض ثالث',days:null,basis:'none',start:'—',law:'ماده ۴۱۷ قانون آیین دادرسی مدنی؛ مهلت معین ندارد، پیش از اجرای حکم یا تا وقتی اجرا تمام نشده'},
+ {name:'شکایت در جرایم قابل گذشت',years:1,basis:'etela',start:'روز اطلاع از وقوع جرم',law:'ماده ۱۰۶ قانون مجازات اسلامی؛ یک سال از تاریخ اطلاع از وقوع جرم (نه از وقوع جرم). اگر تحت سلطه متهم بوده‌ای یا مانع خارج از اختیار داشتی، مهلت از رفع مانع حساب می‌شود'},
+ {name:'ارائه چک به بانک (همان مکان صدور)',days:15,basis:'sodor',start:'تاریخ مندرج در چک (صدور)',law:'ماده ۳۱۵ قانون تجارت؛ مکان دیگر ۴۵ روز، خارج از کشور ۴ ماه. این مهلت برای حفظ حق رجوع به ظهرنویس است'},
+ {name:'دعوای مطالبه وجه چک',days:null,basis:'none',start:'—',law:'ماده ۳۱۸ قانون تجارت؛ در چک صادرشده از طرف تاجر یا برای امور تجارتی، دعوا پس از ۵ سال از تاریخ صدور گواهی عدم پرداخت (در حکم واخواست) یا آخرین تعقیب قضایی در محاکم مسموع نیست'}];
 function calcHTML(){return `<div class="calc-grid">
 <div class="calc"><h3>🧮 ماشین‌حساب ارث</h3>
  <p class="sub">سهم همسر، پدر و مادر و فرزندان طبق قانون مدنی (مواد ۸۹۶ به بعد)؛ پسر دو برابر دختر.</p>
@@ -636,14 +684,15 @@ function calcHTML(){return `<div class="calc-grid">
  <p class="note">⚠️ محاسبه تقریبی است؛ توافق خاص عقدنامه و پرداخت‌های قبلی در آن نیست.</p></div>
 
 <div class="calc wide"><h3>⏳ مهلت‌شمار مهلت‌های قانونی</h3>
- <p class="sub">تاریخ ابلاغ را وارد کن و مهلت را انتخاب کن تا تاریخ پایان آن حساب شود. روز ابلاغ جزو مهلت نیست و اگر روز پایانی تعطیل باشد، مهلت تا اولین روز کاری بعد ادامه دارد (مواد ۴۴۴ و ۴۴۵ آیین دادرسی مدنی).</p>
- <div class="row3"><div><label>روز ابلاغ</label><input id="dl-d" type="number" min="1" max="31" inputmode="numeric" placeholder="۲۴"></div>
+ <p class="sub">نوع مهلت و تاریخ مبدأ آن را وارد کن تا آخرین روز اقدام حساب شود. قاعده ماده ۴۴۵ (روز ابلاغ و روز اقدام جزء مدت نیست) فقط برای مهلت‌های ابلاغ‌محور است؛ برای چک و شکایت کیفری آن یک روز اضافه نمی‌شود.</p>
+ <div class="row3"><div><label id="dl-start-label">روز ابلاغ رأی</label><input id="dl-d" type="number" min="1" max="31" inputmode="numeric" placeholder="۲۴"></div>
  <div><label>ماه</label><select id="dl-m">${['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'].map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
  <div><label>سال</label><input id="dl-y" type="number" inputmode="numeric" value="1405"></div></div>
- <label>نوع مهلت</label><select id="dl-type">${DEADLINES.map((d,i)=>`<option value="${i}">${d.name}${d.days?' — '+fa(d.days)+' روز':''}</option>`).join('')}</select>
+ <label>نوع مهلت</label><select id="dl-type" onchange="dlTypeChange()">${DEADLINES.map((d,i)=>`<option value="${i}">${d.name}${d.days?' — '+fa(d.days)+' روز':d.years?' — یک سال':''}</option>`).join('')}</select>
+ <p class="note" id="dl-basis-note"></p>
  <button class="btn" onclick="calcDeadline()">محاسبه پایان مهلت</button><div id="dl-out"></div>
- <div class="deadline-list" style="margin-top:18px">${DEADLINES.map(d=>`<div class="dl"><span>${d.name}<small>${d.law}</small></span><b>${d.days?fa(d.days)+' روز':'—'}</b></div>`).join('')}</div>
- <p class="note">⚠️ تعطیلات رسمی و ابلاغ الکترونیکی ثنا را جداگانه چک کن؛ محاسبه تقریبی است.</p></div>
+ <div class="deadline-list" style="margin-top:18px">${DEADLINES.map(d=>`<div class="dl"><span>${d.name}<small>مبدأ: ${d.start} · ${d.law}</small></span><b>${d.days?fa(d.days)+' روز':d.years?'یک سال':'—'}</b></div>`).join('')}</div>
+ <p class="note">⚠️ تعطیلات رسمی غیر از جمعه و ابلاغ الکترونیکی ثنا را جداگانه چک کن؛ محاسبه تقریبی است و کار را به روز آخر نگذار.</p></div>
 
 <div class="calc"><h3>🩸 دیه نرخ ۱۴۰۵</h3>
  <p class="sub">دیه کامل ۱۴۰۵: ماه عادی ${money(DIYEH_1405)} و قتل در ماه حرام ${money(DIYEH_1405*4/3)} (بخشنامه رئیس قوه قضاییه، ماده ۵۴۹ قانون مجازات اسلامی).</p>
@@ -1003,52 +1052,44 @@ function d2g(jdn){const div=(a,b)=>Math.trunc(a/b),mod=(a,b)=>a-div(a,b)*b;
  const gd=div(mod(i,153),5)+1,gm=mod(div(i,153),12)+1,gy=div(j,1461)-100100+div(8-gm,6);
  return{gy,gm,gd}}
 const JMONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function dlTypeChange(){const dl=DEADLINES[+($('#dl-type')||{}).value||0];if(!dl)return;
+ const lab=$('#dl-start-label');if(lab)lab.textContent=dl.start;
+ const note=$('#dl-basis-note');if(note)note.textContent=
+  dl.basis==='eblagh'?'مهلت ابلاغ‌محور: روز ابلاغ و روز اقدام جزء مدت نیست (ماده ۴۴۵) و اگر روز اقدام جمعه باشد تا شنبه ادامه دارد (ماده ۴۴۴).'
+  :dl.basis==='sodor'?'مهلت از تاریخ مندرج در چک است، نه ابلاغ؛ پس روز اقدام اضافه ماده ۴۴۵ به آن اضافه نمی‌شود. روز صدور شمرده نمی‌شود و پانزدهمین روز بعد از آن آخرین روز ارائه است.'
+  :dl.basis==='etela'?'مهلت از روز اطلاع از وقوع جرم است، نه ابلاغ؛ پس روز اقدام اضافه ماده ۴۴۵ به آن اضافه نمی‌شود و پایان آن همان روز از سال بعد است.'
+  :'این مورد مهلت روزشمار معین ندارد؛ توضیح قانونی آن در نتیجه می‌آید.'}
+/* پایان مهلت بر حسب مبدأ:
+   ابلاغ‌محور: مبدأ + روزها + ۱ (روز ابلاغ و روز اقدام جزء مدت نیست، ماده ۴۴۵)؛
+     جمعه بودن روز اقدام => شنبه (ماده ۴۴۴).
+   صدور/اطلاع‌محور: مبدأ + روزها، بدون روز اضافه؛ جمعه تمدید نمی‌شود و هشدار داده می‌شود.
+   یک‌ساله: همان روز و ماه در سال بعد (۳۰ اسفند سال کبیسه => ۲۹ اسفند سال بعد). */
+function deadlineEnd(dl,y,m,d){
+ const mdays=(yy,mm)=>mm<=6?31:mm<=11?30:(jalCal(yy).leap===0?30:29);
+ let endJdn;
+ if(dl.years)endJdn=j2d(y+dl.years,m,Math.min(d,mdays(y+dl.years,m)));
+ else if(dl.basis==='eblagh')endJdn=j2d(y,m,d)+dl.days+1;
+ else endJdn=j2d(y,m,d)+dl.days;
+ const dow=((endJdn+1)%7+7)%7; /* 0=یکشنبه ... 5=جمعه */
+ let fridayExtended=false;const fridayWarn=dow===5&&dl.basis!=='eblagh';
+ if(dow===5&&dl.basis==='eblagh'){endJdn+=1;fridayExtended=true}
+ return{end:d2j(endJdn),fridayExtended,fridayWarn}}
 function calcDeadline(){
  const d=num($('#dl-d').value)|0,m=+$('#dl-m').value,y=num($('#dl-y').value)|0,
  dl=DEADLINES[+$('#dl-type').value];
  const mdays=m<=6?31:m<=11?30:(jalCal(y).leap===0?30:29);
- if(!d||!y||y<1300||y>1500||d<1||d>mdays){$('#dl-out').innerHTML=resultBox(`تاریخ ابلاغ معتبر نیست؛ ${JMONTHS[m-1]} ${fa(y||'')} ${fa(mdays)} روز دارد. تاریخ درست را وارد کن.`);return}
- if(!dl.days){$('#dl-out').innerHTML=resultBox(`<b>${dl.name}</b>: ${dl.law}`);return}
- let days=dl.days;
- if(days===365&&jalCal(y).leap===0)days=366;
- let endJdn=j2d(y,m,d)+days+1; /* ماده ۴۴۵: روز ابلاغ و روز اقدام جزء مدت نیست */
- const dow=((endJdn+1)%7+7)%7; /* 0=یکشنبه ... 5=جمعه */
- let friday=false;
- if(dow===5){endJdn+=1;friday=true}
- const end=d2j(endJdn);
- $('#dl-out').innerHTML=resultBox(`پایان مهلت ${dl.name}:<br>
+ if(!d||!y||y<1300||y>1500||d<1||d>mdays){$('#dl-out').innerHTML=resultBox(`تاریخ مبدأ معتبر نیست؛ ${JMONTHS[m-1]} ${fa(y||'')} ${fa(mdays)} روز دارد. تاریخ درست را وارد کن.`);return}
+ if(!dl.days&&!dl.years){$('#dl-out').innerHTML=resultBox(`<b>${dl.name}</b>: ${dl.law}`);return}
+ const{end,fridayExtended,fridayWarn}=deadlineEnd(dl,y,m,d);
+ const startTxt=`${fa(d)} ${JMONTHS[m-1]} ${fa(y)}`;
+ const math=dl.basis==='eblagh'
+  ?`${dl.start} ${startTxt} شمرده نمی‌شود؛ ${fa(dl.days)} روز مهلت از فردای آن می‌گذرد و روز بعد از آن «روز اقدام» است (ماده ۴۴۵)، پس آخرین روز اقدام ${fa(dl.days+1)} روز پس از ابلاغ است.`
+  :dl.years
+  ?`${dl.start} ${startTxt} + یک سال = همان روز در سال بعد؛ ماده ۴۴۵ مخصوص موعد ابلاغ/اعلام است و روز اضافه‌ای به این مهلت داده نمی‌شود.`
+  :`${dl.start} ${startTxt} شمرده نمی‌شود و ${fa(dl.days)} روز بعد از آن آخرین روز است؛ ماده ۴۴۵ مخصوص موعد ابلاغ/اعلام است و روز اقدام اضافه‌ای به این مهلت داده نمی‌شود.`;
+ $('#dl-out').innerHTML=resultBox(`آخرین روز اقدام برای ${dl.name}:<br>
  <span class="big">${fa(end.jd)} ${JMONTHS[end.jm-1]} ${fa(end.jy)}</span>
- <div class="note">ابلاغ ${fa(d)} ${JMONTHS[m-1]} ${fa(y)} + ${fa(days)} روز (روز ابلاغ و روز اقدام جزء مدت نیست، ماده ۴۴۵). ${dl.law}.${friday?'<br>روز پایانی جمعه بود و مهلت تا شنبه، اولین روز کاری بعد، ادامه یافت (ماده ۴۴۵).':''} تعطیلات رسمی دیگر را جداگانه چک کن.</div>`)}
-
-/* ---------- آگهی استخدام حقوقی ---------- */
-const SAMPLE_JOBS=[
- {title:'کارآموز وکالت',company:'دفتر وکالت (نمونه)',city:'تهران',type:'تمام‌وقت',desc:'کارآموز وکالت با پروانه کارآموزی، مسلط به تنظیم دادخواست و لوایح؛ سابقه کارآموزی امتیاز محسوب می‌شود.',contact:'از طریق تلگرام لاوتیکا',sample:true},
- {title:'کارشناس حقوقی قراردادها',company:'شرکت خصوصی (نمونه)',city:'مشهد',type:'تمام‌وقت',desc:'تنظیم و بررسی قراردادهای تجاری، پیگیری مطالبات و امور ثبتی شرکت.',contact:'از طریق تلگرام لاوتیکا',sample:true},
- {title:'منشی حقوقی / مسئول دفتر',company:'مؤسسه حقوقی (نمونه)',city:'اصفهان',type:'نیمه‌وقت',desc:'مدیریت پرونده‌ها، هماهنگی جلسات و پیگیری ابلاغیه‌های ثنا.',contact:'از طریق تلگرام لاوتیکا',sample:true},
- {title:'مشاور حقوقی دورکار',company:'استارتاپ (نمونه)',city:'دورکار',type:'پروژه‌ای',desc:'پاسخ‌گویی حقوقی آنلاین و تنظیم قراردادهای همکاری برای کسب‌وکار اینترنتی.',contact:'از طریق تلگرام لاوتیکا',sample:true}];
-function viewJobs(){
- let mine=[];try{mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]')}catch(e){mine=[]}
- const jobs=[...mine,...SAMPLE_JOBS];
- $('#view').innerHTML=`<section><div class="sec-head"><h2>آگهی استخدام حقوقی</h2>
- <p>فرصت‌های شغلی مرتبط با حقوق؛ انتشار نهایی هر آگهی بعد از تأیید تیم لاوتیکاست.</p></div>
- <div class="grid">${jobs.map(j=>`<article class="card job-card">
- <span class="tag">${esc(j.type)}</span>${j.sample?' <span class="sample-tag">آگهی نمونه</span>':''}
- <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
- <div class="meta"><span>🏢 ${esc(j.company)}</span><span>📍 ${esc(j.city)}</span></div>
- <p class="hint">📩 راه تماس: ${esc(j.contact)}</p></article>`).join('')}</div></section>
- <section><div class="calc wide"><h3>📝 ثبت آگهی استخدام</h3>
- <p class="sub">فرم را پر کن؛ آگهی روی همین مرورگر نمایش داده می‌شود و با دکمه ارسال، متن آماده آن برای تأیید و انتشار به تلگرام لاوتیکا فرستاده می‌شود.</p>
- <div class="row2"><div><label>عنوان شغل *</label><input id="job-title" placeholder="مثلاً کارآموز وکالت"></div>
- <div><label>کارفرما / شرکت *</label><input id="job-company" placeholder="نام دفتر یا شرکت"></div></div>
- <div class="row2"><div><label>شهر</label><input id="job-city" placeholder="مثلاً تهران"></div>
- <div><label>نوع همکاری</label><select id="job-type"><option>تمام‌وقت</option><option>نیمه‌وقت</option><option>دورکار</option><option>پروژه‌ای</option><option>کارآموزی</option></select></div></div>
- <label>توضیحات و شرایط</label><textarea id="job-desc" rows="3" placeholder="شرح وظایف، شرایط احراز، حقوق و مزایا…"></textarea>
- <label>راه تماس *</label><input id="job-contact" placeholder="شماره تماس، ایمیل یا آیدی تلگرام">
- <button class="btn" onclick="submitJob()">ثبت و ارسال برای انتشار</button>
- <div id="job-out"></div>
- <p class="note">⚠️ آگهی‌های نمونه فقط برای نمایش قالب‌اند. انتشار نهایی آگهی شما بعد از بررسی و تأیید تیم لاوتیکا در کانال و سایت انجام می‌شود.</p>
- </div></section>`;
-}
+ <div class="note">${math} ${dl.law}.${fridayExtended?'<br>روز اقدام جمعه بود و مهلت تا شنبه، اولین روز کاری بعد، ادامه یافت (ماده ۴۴۴).':''}${fridayWarn?'<br>⚠️ این روز جمعه است و برای این مهلت تمدید خودکار جمعه در قانون نیامده؛ روز کاری قبل اقدام کن.':''} تعطیلات رسمی دیگر را جداگانه چک کن و کار را به روز آخر نگذار.</div>`)}
 function submitJob(){
  const j={title:$('#job-title').value.trim(),company:$('#job-company').value.trim(),
  city:$('#job-city').value.trim()||'—',type:$('#job-type').value,
@@ -1071,15 +1112,15 @@ function submitJob(){
 function viewChars(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>شخصیت‌های لاوتیکا</h2>
  <p>داستان‌های حقوقی ما با این خانواده پیش می‌رود.</p></div>
- <div class="chars">${CHARACTERS.map(c=>`<div class="char"><img src="${c.img}" alt="${c.name}" loading="lazy">
+ <div class="chars">${CHARACTERS.map(c=>`<div class="char"><img src="${c.img}" alt="${c.name}" loading="lazy" decoding="async" width="640" height="478">
  <div class="info"><h3>${c.name}</h3><p>${c.role}</p></div></div>`).join('')}</div></section>`;
 }
 
 /* ---------- کشو و شروع ---------- */
 function openDrawer(){$('#drawer').classList.add('open');document.body.classList.add('drawer-open');document.body.style.overflow='hidden';document.querySelector('.dpanel').scrollTop=0}
 function closeDrawer(){$('#drawer').classList.remove('open');document.body.classList.remove('drawer-open');document.body.style.overflow=''}
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeMenu()}});
-$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer(true);closeMenu()}});
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer(true)});
 $('#heroForm').onsubmit=e=>{e.preventDefault();
  const s=$('#hsec').value,q=$('#hq').value;
  show('portal');goSection(s,{q})};
@@ -1087,18 +1128,32 @@ $('#year').textContent=new Date().toLocaleDateString('fa-IR',{year:'numeric'}).r
 const PORTAL_SECTIONS=['all','khas','vahdat','mashverati','neshast','dadgah','qavanin','divan','divant','akhbar'];
 /* مسیرهای ماژول‌ها (help/forms/risk/planner/research/flash) شنونده خودشان را
    دارند؛ اینجا نادیده گرفته می‌شوند تا هر ناوبری اول خانه را رندر نکند. */
-function routeFromHash(){const h=location.hash;
+function routeFromHash(){const h=location.hash;const hp=lwHashParams();
  if(/^#\/(help|forms|risk|planner|research|flash)(\/|$|\?)/.test(h))return;
- if(h.startsWith('#/articles')){if(curView!=='articles')show('articles')}
+ if(h.startsWith('#/article/')){const id=decodeURIComponent(h.slice(10).split('?')[0]);
+  if(curView!=='articles')show('articles');openArticle(id)}
+ else if(h.startsWith('#/articles')){const q=hp.get('q')||'';
+  const cat=CATEGORIES.some(c=>c.id===hp.get('cat'))?hp.get('cat'):'all';
+  if(curView!=='articles'){artQ=q;artCat=cat;show('articles')}
+  else if(artQ!==q||artCat!==cat){artQ=q;artCat=cat;artExpanded=false;
+   const inp=$('#aq');if(inp)inp.value=q;drawArticles()}}
  else if(h.startsWith('#/portal')){const m=h.match(/^#\/portal\/(\w+)/);
   const sec=m&&PORTAL_SECTIONS.includes(m[1])?m[1]:'all';
-  if(curView!=='portal'){show('portal');goSection(sec)}
-  else if(cur.section!==sec)goSection(sec)}
+  const next={section:sec,cat:hp.get('cat')||'',page:Math.max(1,+hp.get('page')||1),
+   q:hp.get('q')||'',mode:hp.get('mode')||'all',exclude:hp.get('exclude')||'',
+   number:hp.get('number')||'',y1:hp.get('y1')||'',y2:hp.get('y2')||'',
+   titleonly:hp.get('titleonly')?'1':''};
+  const same=cur.section===next.section&&['cat','page','q','mode','exclude','number','y1','y2','titleonly']
+   .every(k=>String(cur[k]??'')===String(next[k]??'')||(k==='mode'&&!cur[k]&&next[k]==='all'));
+  if(curView!=='portal'){cur=next;show('portal')}
+  else if(!same){cur=next;renderPortal()}}
  else if(h.startsWith('#/quiz')){if(curView!=='quiz')show('quiz')}
- else if(h.startsWith('#/tools')){if(curView!=='tools')show('tools')}
+ else if(h.startsWith('#/tools')){const q=hp.get('q')||'';
+  if(curView!=='tools'){toolQ=q;show('tools')}
+  else if(toolQ!==q){toolQ=q;const inp=$('#toolQ');if(inp)inp.value=q;applyCompactTools()}}
  else if(h.startsWith('#/game')){if(curView!=='game')show('game')}
  else if(h.startsWith('#/characters')||h==='#characters'){if(curView!=='characters')show('characters')}
- else if(h===''||h==='#' ||h==='#/'){if(curView!=='home')show('home')}
+ else if(h===''||h==='#'||h==='#/'||h.startsWith('#/?')){if(curView!=='home')show('home')}
  else if(h.startsWith('#/')){ /* مسیر ناشناخته: خانه، و نشانی اصلاح می‌شود */
   try{history.replaceState(null,'','#/')}catch(e){}
   if(curView!=='home')show('home')}}
@@ -1161,13 +1216,13 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(isIOS&&!standalone&&!seen){var g=document.getElementById('iosGuide');if(g)g.style.display='block'}
 })();
 </script>
-<script src="js/features.js?v=20261218audit2"></script>
-<script src="js/game.js?v=20261218audit2"></script>
-<script src="js/help.js?v=20261218audit2"></script>
-<script src="js/forms.js?v=20261218audit2"></script>
-<script src="js/risk.js?v=20261218audit2"></script>
-<script src="js/planner.js?v=20261218audit2"></script>
-<script src="js/calculators.js?v=20261218audit2"></script>
+<script src="js/features.js?v=20261218suspicions"></script>
+<script src="js/game.js?v=20261218suspicions"></script>
+<script src="js/help.js?v=20261218suspicions"></script>
+<script src="js/forms.js?v=20261218suspicions"></script>
+<script src="js/risk.js?v=20261218suspicions"></script>
+<script src="js/planner.js?v=20261218suspicions"></script>
+<script src="js/calculators.js?v=20261218suspicions"></script>
 <script>
 /* لایه نهایی ناوبری: بعد از همه ماژول‌ها می‌نشیند و show نهایی را می‌پوشاند.
    ۱) نشانی URL با هر ناوبری همگام می‌شود (تازه‌سازی/اشتراک/برگشت) بدون حلقه:
@@ -1190,6 +1245,10 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   gameGuardTimer=setTimeout(disarmGameGuard,20000)}
  let hashSyncing='';
  window.show=function(v){if(hashSyncing===v)return; /* ضد ورود دوباره */
+  /* ناوبری به نمای دیگر با کشوی باز: کشو بسته شود تا روی نمای تازه نماند */
+  if(document.querySelector('#drawer.open')&&window.closeDrawer){
+   const base=lwHashBase();
+   if(base!=='#/'+v&&!(v==='home'&&base==='#/'))closeDrawer()}
   const prev=curView,h=location.hash;
   const already=v==='home'?(h===''||h==='#'||h==='#/')
    :new RegExp('^#/'+v+'(/|$|\\?)').test(h);
@@ -1218,6 +1277,42 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
   if(!el||!el.getAttribute||el.getAttribute('role')!=='button'||
    el.matches('a,button,input,select,textarea'))return;
   e.preventDefault();el.click()});
+ /* ---------- کشو در نشانی: doc=kind:id / article=id / form=id ----------
+    بازکردن کشو ورودی تاریخچه می‌سازد تا برگشت اول کشو را ببندد (نه اینکه از سایت
+    بیرون برود) و لینک اشتراکی/تازه‌سازی همان سند را دوباره باز کند. بستن با ✕/Escape/
+    کلیک بیرون اگر خودمان ورودی ساخته باشیم با برگشت انجام می‌شود؛ بستن برنامه‌ای
+    (مثلاً رفتن به میز پژوهش) پارامتر را بی‌صدا از همین ورودی برمی‌دارد. */
+ const DRAWER_KEYS=['doc','article','form'];
+ let drawerKey='',drawerPushed=false;
+ const drawerParam=()=>{const p=lwHashParams();
+  for(const k of DRAWER_KEYS)if(p.get(k))return[k,p.get(k)];return['','']};
+ const origCloseDrawer=window.closeDrawer;
+ function silentCloseDrawer(){drawerKey='';drawerPushed=false;origCloseDrawer()}
+ window.closeDrawer=function(user){
+  const[k]=drawerParam();
+  if(user&&k&&drawerPushed){history.back();return}
+  if(k)lwPatchHash({doc:'',article:'',form:''});
+  silentCloseDrawer()};
+ function wrapDrawerOpen(name,key,makeVal){
+  const orig=window[name];if(typeof orig!=='function')return;
+  window[name]=function(...args){const val=makeVal(...args);
+   const[k,v]=drawerParam();
+   if(k===key&&v===val){drawerKey=key+':'+val}
+   else{drawerKey=key+':'+val;drawerPushed=true;
+    lwPatchHash({doc:'',article:'',form:'',[key]:val},true)}
+   return orig.apply(this,args)}}
+ wrapDrawerOpen('openDoc','doc',(kind,id)=>kind+':'+id);
+ wrapDrawerOpen('openArticle','article',id=>String(id));
+ wrapDrawerOpen('openForm','form',id=>String(id));
+ function syncDrawerFromHash(initial){const[k,v]=drawerParam();
+  if(!k){if(drawerKey||document.querySelector('#drawer.open'))silentCloseDrawer();return}
+  if(drawerKey===k+':'+v&&document.querySelector('#drawer.open'))return;
+  drawerPushed=!initial; /* لینک مستقیم: بستن با حذف پارامتر؛ آمدن با برگشت/جلو: بستن با برگشت */
+  if(k==='doc'){const m=v.match(/^(\w+):(\d+)$/);if(m)openDoc(m[1],+m[2])}
+  else if(k==='article')openArticle(v);
+  else if(k==='form'&&window.openForm)openForm(v)}
+ addEventListener('hashchange',()=>syncDrawerFromHash(false));
+ syncDrawerFromHash(true);
  /* ورود مستقیم یا تازه‌سازی روی #/game: اسکریپت بازی حالا بارگذاری شده و
     نمای بازی واقعاً رندر می‌شود (قبلاً روی خانه می‌ماند). */
  if(location.hash.startsWith('#/game'))window.show('game');
