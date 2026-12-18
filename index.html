@@ -8,7 +8,7 @@
 <meta name="keywords" content="لاوتیکا, LAWTICA, آگاهی حقوقی, مقاله حقوقی, مقاله‌های حقوقی, مرجع حقوقی, آرای وحدت رویه, نظریات مشورتی, نشست قضایی, نشست‌های قضایی, قانون, آیین نامه, آیین‌نامه, بخشنامه, قوانین خاص, دیوان عدالت اداری, آرای دیوان, فلش کارت, فلش‌کارت, کوییز حقوقی, چک لیست حقوقی, چک‌لیست حقوقی, فرم حقوقی, دادخواست, لایحه, مهریه, چک, اجاره, ارث, طلاق, حضانت">
 <meta property="og:title" content="لاوتیکا | آگاهی حقوقی با لاوتیکا">
 <meta property="og:description" content="مقاله حقوقی، مرجع حقوقی، قانون و آیین نامه، فلش کارت، کوییز و ابزار حقوقی؛ همه چیز داخل همین یک صفحه.">
-<meta property="og:image" content="https://lawtica.github.io/lawtica/assets/logo.jpg">
+<meta property="og:image" content="https://lawtica.ir/assets/logo.jpg">
 <meta name="theme-color" content="#101C2C">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="لاوتیکا">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://lawtica.github.io/lawtica/">
+<link rel="canonical" href="https://lawtica.ir/">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/logo.jpg">
 <script>try{if(localStorage.getItem('lawtica-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
@@ -56,7 +56,7 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
 @media(max-width:650px){.dpanel{inset:2% 1%}#doc-tabs{gap:6px}#doc-tabs .tab{padding:8px 12px;font-size:.92rem;flex:0 1 auto;max-width:100%}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"لاوتیکا","alternateName":"LAWTICA","url":"https://lawtica.github.io/lawtica/","inLanguage":"fa","description":"آگاهی حقوقی با لاوتیکا؛ مقاله حقوقی، مرجع قوانین و آیین نامه و بخشنامه، آرای وحدت رویه، نظریات مشورتی، نشست های قضایی، فلش کارت و کوییز حقوقی.","keywords":"قانون، آیین نامه، آیین‌نامه، بخشنامه، فلش کارت، فلش‌کارت، نشست قضایی، نشست‌های قضایی، مقاله حقوقی، مقاله‌های حقوقی، چک لیست، چک‌لیست","sameAs":["https://t.me/Lawtica","https://instagram.com/lawtica.ir"]}
+{"@context":"https://schema.org","@type":"WebSite","name":"لاوتیکا","alternateName":"LAWTICA","url":"https://lawtica.ir/","inLanguage":"fa","description":"آگاهی حقوقی با لاوتیکا؛ مقاله حقوقی، مرجع قوانین و آیین نامه و بخشنامه، آرای وحدت رویه، نظریات مشورتی، نشست های قضایی، فلش کارت و کوییز حقوقی.","keywords":"قانون، آیین نامه، آیین‌نامه، بخشنامه، فلش کارت، فلش‌کارت، نشست قضایی، نشست‌های قضایی، مقاله حقوقی، مقاله‌های حقوقی، چک لیست، چک‌لیست","sameAs":["https://t.me/Lawtica","https://instagram.com/lawtica.ir"]}
 </script>
 <style>.lx-ic svg{width:34px!important;height:34px!important;fill:none}.dock-ic .lx-ic svg{width:19px!important;height:19px!important}.eyebrow .lx-ic svg{width:17px!important;height:17px!important}@media(min-width:821px){.dock{display:flex!important;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:70;gap:4px;padding:10px 14px;border-radius:30px;background:rgba(16,28,44,.72);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.5)}body.drawer-open .dock{opacity:0;pointer-events:none}}</style></head>
 <body>
@@ -1001,7 +1001,7 @@ function submitJob(){
  let mine=[];try{mine=JSON.parse(localStorage.getItem('lawtica-jobs')||'[]')}catch(e){mine=[]}
  mine.unshift(j);localStorage.setItem('lawtica-jobs',JSON.stringify(mine));
  const text=`📢 آگهی استخدام حقوقی\n\n🔹 ${j.title}\n🏢 کارفرما: ${j.company}\n📍 شهر: ${j.city}\n🕐 نوع همکاری: ${j.type}\n📝 ${j.desc}\n📩 تماس: ${j.contact}\n\n— ارسالی از سایت لاوتیکا`;
- const share='https://t.me/share/url?url='+encodeURIComponent('https://lawtica.github.io/lawtica/#/jobs')+'&text='+encodeURIComponent(text);
+ const share='https://t.me/share/url?url='+encodeURIComponent('https://lawtica.ir/#/jobs')+'&text='+encodeURIComponent(text);
  $('#job-out').innerHTML=resultBox(`✅ آگهی ثبت شد و بالای فهرست نمایش داده می‌شود.<br>
  برای انتشار نهایی، متن آگهی را برای تیم لاوتیکا بفرست:<br>
  <a class="btn small" style="margin-top:10px" href="${share}" target="_blank" rel="noopener">✈️ ارسال آگهی به تلگرام</a>
@@ -1059,12 +1059,12 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card,.sta
 const APP_VERSION='2.2',APP_CODE=13;
 fetch('version.json').then(r=>r.json()).then(v=>{const e=document.getElementById('appVer');if(e&&v.versionName)e.textContent='اپ اندروید لاوتیکا نسخه '+v.versionName.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫')+' رسید!'}).catch(()=>{});
 if(/LawticaApp/.test(navigator.userAgent)){document.querySelectorAll('.app-banner').forEach(b=>b.style.display='none')}
-if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner:not(#gameBanner):not(.help-banner),#menuApp').forEach(b=>{b.removeAttribute('download');b.href='#';b.addEventListener('click',e=>{e.preventDefault();const u='https://lawtica.github.io/lawtica/download/lawtica.apk';if(navigator.share)navigator.share({title:'اپ لاوتیکا',text:'اپ اندروید لاوتیکا و بازی دادگاه لاوتیکا',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('لینک اپ کپی شد؛ برای دوست اندرویدی‌ات بفرست')}})});const gb=document.querySelectorAll('.app-banner:not(#gameBanner):not(.help-banner) .app-btn');gb.forEach(x=>x.textContent='اشتراک‌گذاری')}
+if(/iPhone|iPad/.test(navigator.userAgent)){document.querySelectorAll('.app-banner:not(#gameBanner):not(.help-banner),#menuApp').forEach(b=>{b.removeAttribute('download');b.href='#';b.addEventListener('click',e=>{e.preventDefault();const u='https://lawtica.ir/download/lawtica.apk';if(navigator.share)navigator.share({title:'اپ لاوتیکا',text:'اپ اندروید لاوتیکا و بازی دادگاه لاوتیکا',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('لینک اپ کپی شد؛ برای دوست اندرویدی‌ات بفرست')}})});const gb=document.querySelectorAll('.app-banner:not(#gameBanner):not(.help-banner) .app-btn');gb.forEach(x=>x.textContent='اشتراک‌گذاری')}
 if(/LawticaApp/.test(navigator.userAgent)){const m=document.getElementById('menuApp');if(m)m.style.display='none'}
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
  document.querySelectorAll('.app-banner:not(#gameBanner):not(.help-banner) .app-btn').forEach(b=>b.textContent='اشتراک‌گذاری');
  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href$="lawtica.apk"]');if(!a)return;ev.preventDefault();ev.stopImmediatePropagation();
-  var url='https://lawtica.github.io/lawtica/download/lawtica.apk';
+  var url='https://lawtica.ir/download/lawtica.apk';
   if(navigator.share){navigator.share({title:'بازی دادگاه لاوتیکا',text:'اپ اندروید لاوتیکا را دانلود کن:',url:url}).catch(function(){})}
   else alert('اپ اندروید روی آیفون نصب نمی‌شود؛ لینک دانلود را برای دوست اندرویدی‌ات بفرست:\n'+url);
  },true);
@@ -1072,7 +1072,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
 if(!/LawticaApp/.test(navigator.userAgent)){const u=[...document.querySelectorAll('#mainnav a')].find(a=>a.textContent.includes('بروزرسانی'));if(u)u.style.display='none'}
 document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('appVerLabel');if(l)l.textContent='(نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+')'});
 async function checkAppUpdate(e){e.preventDefault();closeMenu();
- try{const r=await fetch('https://lawtica.github.io/lawtica/version.json?t='+Date.now());const v=await r.json();
+ try{const r=await fetch('https://lawtica.ir/version.json?t='+Date.now());const v=await r.json();
   if(v.versionCode>APP_CODE){if(confirm('نسخه جدید اپ لاوتیکا ('+v.versionName+') آماده است. دانلود شود؟\n'+(v.notes||'')))location.href=v.apkUrl;}
   else alert('اپ شما به‌روز است ✅ نسخه فعلی: '+APP_VERSION);}
  catch(err){alert('بررسی بروزرسانی نشد؛ اینترنت را چک کن و دوباره بزن.');}}

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://lawtica.github.io/lawtica/sitemap.xml
+Sitemap: https://lawtica.ir/sitemap.xml
