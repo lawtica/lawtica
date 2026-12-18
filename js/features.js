@@ -7,7 +7,11 @@ const normFa=s=>String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/�
 const STOP=new Set('قانون ماده مواد رأی رای شماره تاریخ مصوب جلسه هیأت هیات عمومی خصوص مورد درباره قانوني مدنی کشور اسلامی جمهوری ایران مقررات آیین نامه بخشنامه ابلاغ تصویب اجرای موضوع'.split(' '));
 function keywords(text,n){const f={};normFa(text).replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g,' ').split(/\s+/).forEach(w=>{if(w.length>=4&&!STOP.has(w))f[w]=(f[w]||0)+1});
  return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,n||6).map(x=>x[0])}
-async function searchDocs(q,section){const p=new URLSearchParams({section:section||'all',page:1,q:q||'',mode:'any'});
+async function searchDocs(q,section){
+ /* «همه بخش‌ها» سمت سرور دیوان را ندارد؛ apiSearchAll هر سه را ادغام می‌کند */
+ if(!section||section==='all'){
+  const d=await apiSearchAll({page:1,q:q||'',mode:'any'});return d.items||[]}
+ const p=new URLSearchParams({section,page:1,q:q||'',mode:'any'});
  const d=await api('/api/search?'+p);return d.items||[]}
 function relType(base,it,shared){
  const t=normFa(it.title+' '+(it.summary||''));
@@ -262,7 +266,7 @@ const CARDS=[
  ["ماده ۹۴۶ قانون مدنی","زوجه از عین اموال منقول و قیمت اموال غیرمنقول (زمین و ساختمان) ارث می‌برد (ماده ۹۴۶ اصلاحی ۱۳۸۷)؛ سهم او با فرزند یک‌هشتم و بدون فرزند یک‌چهارم است."],
  ["ماده ۱۱۰۸ قانون مدنی","هرگاه زن بدون مانع مشروع از ادای وظایف زوجیت امتناع کند، مستحق نفقه نخواهد بود (نشوز). دام: خوف ضرر، مانع مشروع است (ماده ۱۱۱۵)."],
  ["ماده ۱۱۱۹ قانون مدنی","طرفین عقد ازدواج می‌توانند هر شرطی که مخالف مقتضای عقد مزبور نباشد در ضمن عقد ازدواج یا عقد لازم دیگر بنمایند."],
- ["ماده ۱۱۵۱ قانون مدنی","عده فسخ نکاح و بذل یا انقضای مدت نکاح منقطع، در زن غیرباردار سه طهر است؛ اگر زن باردار باشد عده تا وضع حمل ادامه دارد و اگر با اقتضای سن عادت نمی‌بیند، عده سه ماه است."],
+ ["ماده ۱۱۵۱ قانون مدنی","عده طلاق و عده فسخ نکاح در زن غیرباردار سه طهر است؛ اگر زن با اقتضای سن عادت نمی‌بیند عده سه ماه است و عده زن باردار تا وضع حمل ادامه دارد (ماده ۱۱۵۳). دام: عده بذل یا انقضای مدت نکاح منقطع ماده ۱۱۵۲ است؛ در زن غیرحامل دو طهر و اگر با اقتضای سن عادت نمی‌بیند ۴۵ روز."],
  ["ماده ۲ قانون تجارت","معاملات تجاری ذاتی احصا شده‌اند؛ از جمله خرید و فروش به قصد تجارت، عملیات بانکی و صرافی، دلالی و حق‌العمل‌کاری."],
  ["ماده ۹۴ قانون تجارت","شرکت با مسئولیت محدود شرکتی است که بین دو یا چند نفر برای امور تجاری تشکیل شده و هر شریک فقط تا میزان سرمایه خود مسئول قروض شرکت است."],
  ["ماده ۲۴۵ قانون تجارت","انتقال برات به وسیله ظهرنویسی به عمل می‌آید."],
@@ -280,8 +284,8 @@ const CARDS=[
  ["ماده ۵۱ قانون کار","ساعت کار کارگران در شبانه‌روز نباید از هشت ساعت تجاوز نماید؛ ساعت کار هفتگی ۴۴ ساعت است."],
  ["ماده ۶۴ قانون کار","مرخصی استحقاقی سالانه کارگران با استفاده از مزد و احتساب چهار روز جمعه، جمعاً یک ماه است؛ یعنی ۲۶ روز کاری."],
  ["ماده ۱۴۸ قانون کار","کارفرمایان کارگاه‌های مشمول قانون کار مکلف‌اند بر اساس قانون تأمین اجتماعی، نسبت به بیمه نمودن کارگران واحد خود اقدام نمایند."],
- ["ماده ۲۷ قانون کار","فسخ قرارداد کار از سوی کارفرما در صورت قصور کارگر، پس از تذکر کتبی و جلب نظر شورای اسلامی کار یا انجمن صنفی ممکن است."],
- ["ماده ۶ قانون بیمه بیکاری","بیمه‌شده بیکار با حداقل شش ماه سابقه پرداخت حق بیمه، در صورت بیکاری بدون میل و اراده، مشمول دریافت مقرری بیمه بیکاری است."]
+ ["ماده ۲۷ قانون کار","فسخ قرارداد کار از سوی کارفرما در صورت قصور کارگر یا نقض آیین‌نامه‌های انضباطی، پس از تذکرات کتبی و اعلام نظر مثبت شورای اسلامی کار یا انجمن صنفی و در صورت نبودن آن‌ها نظر مثبت هیأت تشخیص ممکن است؛ در این صورت کارگر مستحق حق سنوات به میزان یک ماه آخرین حقوق به نسبت هر سال سابقه خدمت است."],
+ ["ماده ۳۸ قانون کار","برای انجام کار مساوی که در شرایط مساوی در یک کارگاه انجام می‌شود باید به زن و مرد مزد مساوی پرداخت شود؛ تبعیض در تعیین میزان مزد بر اساس سن، جنس، نژاد و قومیت و اعتقادات سیاسی و مذهبی ممنوع است."]
 ].map(([front,back],i)=>({id:i,front,back}));
 const BOX_DAYS=[0,1,3,7,15,30];
 function flashState(){return store.get('lawtica-flash',{})}
@@ -417,7 +421,7 @@ const origShow=window.show;
 window.show=function(v){
  if(v==='research'||v==='flash'){curView=v;
   document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
-  document.querySelector('.nav-links').classList.remove('open');document.body.classList.remove('menu-open');
+  closeMenu(); /* دکمه منو (✕/aria-expanded) هم همگام می‌شود */
   $('#hero').style.display='none';
   if(v==='research'){const q=location.hash.split('?')[1]||'';
    viewResearch(Object.fromEntries(new URLSearchParams(q)))}
@@ -426,8 +430,11 @@ window.show=function(v){
   animateCards(view);window.scrollTo({top:0,behavior:'instant'});return}
  origShow(v)};
 addEventListener('hashchange',()=>{
- if(location.hash.startsWith('#/research'))show('research');
- else if(location.hash.startsWith('#/flash'))show('flash')});
+ /* اگر همین حالا در همان نما هستیم دوباره رندر نکن (همگام‌سازی hash در
+    show نباید رندر دوم بسازد)؛ لینک پژوهشی تازه با پارامتر استثناست. */
+ if(location.hash.startsWith('#/research')&&
+  (curView!=='research'||location.hash.includes('?')))show('research');
+ else if(location.hash.startsWith('#/flash')&&curView!=='flash')show('flash')});
 if(location.hash.startsWith('#/research'))show('research');
 else if(location.hash.startsWith('#/flash'))show('flash');
 else if(curView==='home')show('home');
