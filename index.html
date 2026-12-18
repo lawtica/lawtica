@@ -289,7 +289,7 @@ function show(v){curView=v;const vw=$('#view');vw.style.setProperty('--tx',(tapX
  closeMenu();
  $('#hero').style.display=(v==='home')?'':'none';
  const view=$('#view');
- ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,jobs:viewJobs,characters:viewChars}[v]||viewHome)();
+ ({home:viewHome,articles:viewArticles,portal:()=>viewPortal(),quiz:viewQuiz,tools:viewTools,characters:viewChars}[v]||viewHome)();
  view.classList.remove('view-in');void view.offsetWidth;view.classList.add('view-in');animateCards(view);
  window.scrollTo({top:0,behavior:'instant'})}
 
@@ -1096,7 +1096,6 @@ function routeFromHash(){const h=location.hash;
   else if(cur.section!==sec)goSection(sec)}
  else if(h.startsWith('#/quiz')){if(curView!=='quiz')show('quiz')}
  else if(h.startsWith('#/tools')){if(curView!=='tools')show('tools')}
- else if(h.startsWith('#/jobs')){if(curView!=='jobs')show('jobs')}
  else if(h.startsWith('#/game')){if(curView!=='game')show('game')}
  else if(h.startsWith('#/characters')||h==='#characters'){if(curView!=='characters')show('characters')}
  else if(h===''||h==='#' ||h==='#/'){if(curView!=='home')show('home')}
