@@ -37,6 +37,16 @@ var css=document.createElement('style');css.textContent=`
 .g-medal{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);opacity:.45}
 .g-medal.on{opacity:1;background:rgba(245,197,66,.2);border-color:#f5c542}
 @media(max-width:560px){.g-modes{grid-template-columns:1fr}.g-hero h2{font-size:1.55rem}}
+/* V-01 light theme: hero/card stay a dark courtroom with pinned light text in both
+   themes (was ~1.2:1 in light); mode/chip surfaces lighten outside the card */
+.g-hero,.g-card{color:#EDEDED}
+.g-hero{background:linear-gradient(160deg,rgba(91,63,212,.94),rgba(16,28,44,.97))}
+.g-card .g-btn.ghost{color:#EDEDED}
+html[data-theme="light"] .g-mode{background:rgba(255,255,255,.8);border-color:rgba(90,70,180,.4);color:#16233A}
+html[data-theme="light"] .g-mode:hover{background:rgba(120,92,228,.18)}
+html[data-theme="light"] .g-chip{background:rgba(255,255,255,.8);border-color:rgba(90,70,180,.35);color:#241d4d}
+.g-card .g-chip,html[data-theme="light"] .g-card .g-chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#EDEDED}
+.g-ch:focus-visible,.g-btn:focus-visible,.g-mode:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
 `;document.head.appendChild(css);
 
 var JUDGES=[

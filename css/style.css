@@ -1390,3 +1390,81 @@ html[data-theme="light"] .cta p{color:#3d3566!important}
 .cta .btn.ghost{background:linear-gradient(135deg,#d62976,#785CE4)!important;color:#fff!important;
  border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 10px 28px rgba(214,41,118,.35)}
 .cta .btn.ghost span{color:#fff!important}
+
+/* ===== Visual/UX audit fixes 2026-12-18 (appended overrides; V-01 game lives in js/game.js) ===== */
+/* V-02 Flashcards: dark card in both themes, text pinned light (was 1.2:1 in light) */
+.flashcard{color:#EDEDED;background:linear-gradient(150deg,rgba(74,47,184,.96),rgba(16,28,44,.97))}
+.flashcard .hint,.flashcard .qnum{color:#DCE4F2}
+html[data-theme="light"] .flashcard .hint{color:#DCE4F2}
+/* V-03 Home banners: saturated help/game banners keep white text in BOTH themes;
+   game banner gold stop darkened (inline gradient overridden) so white passes everywhere */
+.help-banner,#gameBanner,html[data-theme="light"] .app-banner.help-banner,
+html[data-theme="light"] #gameBanner{color:#fff}
+.help-banner .app-tx small,#gameBanner .app-tx small{opacity:1;color:#fff}
+#gameBanner{background:linear-gradient(135deg,#92400e,#785CE4 55%,#3b2a8f)!important}
+@media(max-width:560px){.app-banner{flex-wrap:wrap}.app-tx{flex:1 1 200px}}
+/* V-04 iOS install guide: dark card, pinned light text (inline styles overridden) */
+#iosGuide{color:#EDEDED!important;background:linear-gradient(135deg,rgba(91,63,212,.94),rgba(16,28,44,.97))!important}
+/* V-05 lxIcon() tile inside small containers: shrink/strip the 64px tile to fit.
+   !important svg sizes beat the inline .lx-ic svg{34px!important} in index.html head. */
+.menu-ic .lx-ic{width:100%;height:100%;background:none;border:0;box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;border-radius:inherit}
+.menu-ic .lx-ic svg{width:27px!important;height:27px!important;stroke:#fff;filter:none}
+.risk-find-ic .lx-ic{width:100%;height:100%;background:none;border:0;box-shadow:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;border-radius:inherit}
+.risk-find-ic .lx-ic svg{width:21px!important;height:21px!important;stroke:currentColor;filter:none}
+.btn .lx-ic{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.18);
+ border-color:rgba(255,255,255,.35);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn.ghost .lx-ic{background:rgba(120,92,228,.18);border-color:rgba(120,92,228,.4)}
+.btn .lx-ic svg{width:16px!important;height:16px!important;stroke:currentColor;filter:none}
+/* V-06 Portal tabs: non-sticky single-row horizontal scroll (never covers results);
+   document tabs (#doc-tabs) keep their wrapping static row */
+#ptabs{position:static;top:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch}
+#ptabs::-webkit-scrollbar{display:none}
+#ptabs .tab{flex:0 0 auto;white-space:nowrap;min-height:44px}
+/* V-08 Hero logo per locked rule: whole logo floats, black surround, no purple
+   border/glow/underside, no white light, no square frame. Neutral shadow only.
+   Selector specificity beats the old .hero img[alt*=...] purple drop-shadow. */
+.hero img.logo-big[alt]{border:0!important;background:#000!important;filter:none!important;
+ box-shadow:0 22px 48px rgba(0,0,0,.45)!important}
+.hero::before{background:none!important}
+.brand img{box-shadow:none;background:#000}
+/* V-10 Menu count pill inline beside the title; description on its own full row */
+.menu-tx{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:1px}
+.menu-tx small{flex:0 0 100%}
+.nav-links a.menu-item.active .menu-cnt{color:#fff;background:rgba(0,0,0,.18);
+ border-color:rgba(255,255,255,.5)}
+/* Contrast: .tab.on/.chip.on gradient light end was 2.9:1 with white text */
+body .tab.on,.chip.on{background:linear-gradient(135deg,#785CE4,#5B3FD4)!important;color:#fff!important}
+.chip.on .chip-n{background:rgba(0,0,0,.18);color:#fff}
+/* Contrast (light): section count + hero headline gradients darkened (background-image
+   only, so the existing background-clip:text is not reset) */
+html[data-theme="light"] .seccard .cnt{background-image:linear-gradient(120deg,#5B3FD4,#6D4BD8)}
+html[data-theme="light"] h1 .grad{background-image:linear-gradient(90deg,#5B3FD4,#6D4BD8,#4A2FB8)}
+/* Anchors / scrollIntoView land below the sticky header */
+html{scroll-padding-top:88px}
+section,[id]{scroll-margin-top:88px}
+/* V-09 (CSS part): visible keyboard focus everywhere. Gold ring reads on dark,
+   dark outer ring reads on light; !important beats input outline:none rules. */
+:focus-visible{outline:3px solid #f5c542!important;outline-offset:2px;
+ box-shadow:0 0 0 6px rgba(16,28,44,.85)!important}
+/* Tap targets >=40px where CSS-only */
+.more{display:inline-flex;align-items:center;min-height:40px;padding:4px 2px}
+footer nav a{display:inline-flex;align-items:center;min-height:40px;padding:4px 6px}
+.quick button{min-height:40px}
+summary{min-height:40px;padding-block:6px}
+.prow .btn{justify-content:center}
+/* Checklist done state: keep readable in light (opacity .55 was ~3.0:1) */
+.check li.done{opacity:.72}
+/* Desktop drawer parity with the mobile menu readability fixes (V-11, CSS part) */
+@media(min-width:821px){
+ .menu-tx small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.7}
+ .menu-search input::placeholder{color:rgba(237,237,237,.88);opacity:1}
+ html[data-theme="light"] .menu-search input::placeholder{color:#4c5872;opacity:1}
+}
+/* Mobile: drop double side padding (container 92% already insets ~16px at 390px);
+   characters stay 2-col but readable with the reclaimed width + tighter info */
+@media(max-width:640px){section{padding-left:0;padding-right:0}}
+@media(max-width:480px){.chars{gap:12px}.char .info{padding:12px}
+ .char p{font-size:.84rem;line-height:1.75}}
