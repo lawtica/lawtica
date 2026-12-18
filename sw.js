@@ -1,5 +1,5 @@
 /* Lawtica PWA service worker — offline core, fresh when online */
-const CACHE = 'lawtica-pwa-v37';
+const CACHE = 'lawtica-pwa-v38';
 const CORE = [
   './',
   './index.html',
@@ -12,12 +12,23 @@ const CORE = [
   './js/risk.js',
   './js/planner.js',
   './js/calculators.js',
+  './js/content2.js',
   './assets/logo.jpg',
   './assets/logo-rounded.png',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/fonts/Vazirmatn.woff2',
+  './assets/telegram.svg',
+  './assets/instagram.svg',
+  './assets/characters/uncle-nader.jpg',
+  './assets/characters/arad.jpg',
+  './assets/characters/raha.jpg',
+  './assets/characters/kamran.jpg',
+  './assets/characters/soheil.jpg',
+  './assets/characters/mahtab.jpg',
+  './assets/characters/nila.jpg',
+  './assets/characters/sorena.jpg',
   './manifest.webmanifest'
 ];
 
@@ -53,8 +64,12 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          /* Only a successful home/index navigation may refresh the offline
+             homepage — a 404 body or a legacy stub page must never poison it. */
+          if (res && res.ok && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'))) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          }
           return res;
         })
         .catch(() => caches.match('./index.html', { ignoreSearch: true }))
