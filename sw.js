@@ -1,5 +1,5 @@
 /* Lawtica PWA service worker — offline core, fresh when online */
-const CACHE = 'lawtica-pwa-v42';
+const CACHE = 'lawtica-pwa-v43';
 const CORE = [
   './',
   './index.html',
@@ -77,7 +77,18 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  /* Static assets: stale-while-revalidate */
+  /* CSS/JS: network first (style fixes must land immediately), cache fallback */
+  if (/\.(css|js)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) { const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }).catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
+  /* Other static assets: stale-while-revalidate */
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const network = fetch(req)
