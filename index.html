@@ -147,6 +147,9 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
       <h3 class="menu-group-title">ابزارها</h3>
       <a class="menu-item" style="--i:8" href="#/tools" data-v="tools" onclick="show('tools')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span class="menu-tx"><b>ابزار و چک‌لیست</b><small>ماشین‌حساب‌ها و چک‌لیست کاربردی</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:8" href="#/forms" data-v="forms" onclick="show('forms')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><span class="menu-tx"><b>نمونه‌فرم‌ها و قراردادها</b><small>دادخواست، شکواییه، اظهارنامه و قرارداد آماده دانلود</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:8" href="#/cost" data-v="cost" onclick="show('cost')"><span class="menu-ic c-gold"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><span class="menu-tx"><b>هزینه و زمان مسیر دعوا</b><small>هزینه دادرسی و بازه زمانی تقریبی مسیرها</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:8" href="#/glossary" data-v="glossary" onclick="show('glossary')"><span class="menu-ic c-teal"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="menu-tx"><b>واژه‌نامه حقوقی</b><small>معنی ساده اصطلاح‌ها با مثال و ماده مرتبط</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
+      <a class="menu-item" style="--i:8" href="#/tracker" data-v="tracker" onclick="show('tracker')"><span class="menu-ic c-blue"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><span class="menu-tx"><b>ردیاب پرونده من</b><small>مراحل پرونده‌ات فقط در مرورگر خودت</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
       <a class="menu-item" style="--i:8" href="#/risk" data-v="risk" onclick="show('risk')"><span class="menu-ic c-pink"><svg aria-hidden="true"><use href="#i-risk"/></svg></span><span class="menu-tx"><b>چک‌کننده ریسک قرارداد</b><small>قبل از امضا، بندهای جاافتاده و عبارت‌های خطرناک را پیدا کن</small></span><span class="menu-chev" aria-hidden="true">‹</span></a>
     </div>
     <div class="menu-group">
@@ -362,9 +365,13 @@ async function viewHome(){
   <article class="card home-card" onclick="show('tools')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>ابزار و چک‌لیست</h3><p>ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، حق‌الوکاله، دفترخانه، مالیات نقل‌وانتقال و چک‌لیست‌ها</p></article>
   <article class="card home-card" onclick="show('forms')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><h3>نمونه‌فرم‌ها و قراردادها</h3><p>دادخواست، شکواییه، اظهارنامه، وکالت‌نامه و قرارداد آماده؛ رایگان دانلود کن</p></article>
   <article class="card home-card" onclick="show('risk')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-risk"/></svg></span><h3>چک‌کننده ریسک قرارداد</h3><p>متن اجاره، قرارداد کار یا مبایعه‌نامه را بچسبان؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود</p></article>
+  <article class="card home-card" onclick="show('cost')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-tools"/></svg></span><h3>هزینه و زمان مسیر دعوا</h3><p>قبل از شروع بدان هزینه دادرسی و زمان مسیر تقریباً چقدر است</p></article>
+  <article class="card home-card" onclick="show('glossary')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>واژه‌نامه حقوقی</h3><p>اصطلاح حقوقی را جستجو کن؛ معنی ساده، مثال و ماده مرتبط</p></article>
+  <article class="card home-card" onclick="show('tracker')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-forms"/></svg></span><h3>ردیاب پرونده من</h3><p>مراحل پرونده‌ات را نگه دار؛ فقط در مرورگر خودت، بدون حساب کاربری</p></article>
   <article class="card home-card" onclick="show('characters')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><h3>شخصیت‌های لاوتیکا</h3><p>عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی</p></article>
   <article class="card home-card" onclick="show('game')"><span class="lx-ic"><svg aria-hidden="true"><use href="#i-game"/></svg></span><h3>بازی دادگاه لاوتیکا</h3><p>پرونده و نقش شانسی و چند پایان متفاوت؛ در سایت و اپ بازی کن</p></article>
  </div><div id="homeMore"></div></section>
+ <section id="lawAlert"></section>
  <section><div class="sec-head"><h2>دسته‌بندی مقاله‌ها</h2></div><div class="cats">
  ${CATEGORIES.map(c=>`<a class="cat" href="#/articles" onclick="show('articles');filterArticles('${c.id}')"><div class="icon">${catIcon(c.id)}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}
  </div></section>
@@ -538,13 +545,15 @@ async function openDoc(kind,id){
 
 /* ---------- کوییز ---------- */
 function viewQuiz(){
- $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز حقوقی</h2><p>پنج سؤال تصادفی از بانک سؤال‌های لاوتیکا؛ هر بار سؤال‌های تازه.</p></div>
+ $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز روزانه حقوقی</h2><p>هر روز ۱۰ سؤال حقوقی روزمره از بانک سؤال‌های لاوتیکا، بدون ثبت‌نام؛ سؤال‌های امروز برای همه یکی است و فردا عوض می‌شود.</p></div>
  <div class="progress"><i id="quiz-bar"></i></div><div id="quiz"></div></section>`;
- const QS=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);
+ const daySeed=Math.floor(Date.now()/86400000);
+ let seed=daySeed;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ const QS=[...QUIZ].sort(()=>rnd()-.5).slice(0,10);
  let i=0,score=0,locked=false;const box=$('#quiz'),bar=$('#quiz-bar');
  const draw=()=>{locked=false;
   if(i>=QS.length){bar.style.width='100%';
-   const msg=score===QS.length?'🏆 بی‌نقص! قانون توی جیبته.':score>=3?'👏 آفرین! بیشتر نکته‌ها را بلدی.':'💪 شروع خوبیه؛ مقاله‌ها را بخوان و دوباره بیا.';
+   const msg=score===QS.length?'🏆 بی‌نقص! قانون توی جیبته.':score>=6?'👏 آفرین! بیشتر نکته‌ها را بلدی.':'💪 شروع خوبیه؛ مقاله‌ها را بخوان و دوباره بیا.';
    box.innerHTML=`<div class="qcard score"><div class="num">${fa(score)}/${fa(QS.length)}</div><h2>${msg}</h2>
    <button class="btn" onclick="viewQuiz()">🔁 دوباره</button>
    <a class="btn ghost" href="#/articles" onclick="show('articles')">خواندن مقاله‌ها</a></div>`;return}
@@ -692,7 +701,7 @@ function calcHTML(){return `<div class="calc-grid">
  <p class="note" id="dl-basis-note"></p>
  <button class="btn" onclick="calcDeadline()">محاسبه پایان مهلت</button><div id="dl-out"></div>
  <div class="deadline-list" style="margin-top:18px">${DEADLINES.map(d=>`<div class="dl"><span>${d.name}<small>مبدأ: ${d.start} · ${d.law}</small></span><b>${d.days?fa(d.days)+' روز':d.years?'یک سال':'—'}</b></div>`).join('')}</div>
- <p class="note">⚠️ تعطیلات رسمی غیر از جمعه و ابلاغ الکترونیکی ثنا را جداگانه چک کن؛ محاسبه تقریبی است و کار را به روز آخر نگذار.</p></div>
+ <p class="note">⚠️ تعطیلات رسمی ۱۴۰۵ در محاسبه آمده است (تعطیلات قمری ممکن است با رؤیت هلال یک روز جابه‌جا شوند)؛ برای سال‌های دیگر فقط جمعه و تعطیلات خورشیدی ثابت حساب می‌شود. ابلاغ الکترونیکی ثنا را هم چک کن و کار را به روز آخر نگذار.</p></div>
 
 <div class="calc"><h3>🩸 دیه نرخ ۱۴۰۵</h3>
  <p class="sub">دیه کامل ۱۴۰۵: ماه عادی ${money(DIYEH_1405)} و قتل در ماه حرام ${money(DIYEH_1405*4/3)} (بخشنامه رئیس قوه قضاییه، ماده ۵۴۹ قانون مجازات اسلامی).</p>
@@ -1064,6 +1073,14 @@ function dlTypeChange(){const dl=DEADLINES[+($('#dl-type')||{}).value||0];if(!dl
      جمعه بودن روز اقدام => شنبه (ماده ۴۴۴).
    صدور/اطلاع‌محور: مبدأ + روزها، بدون روز اضافه؛ جمعه تمدید نمی‌شود و هشدار داده می‌شود.
    یک‌ساله: همان روز و ماه در سال بعد (۳۰ اسفند سال کبیسه => ۲۹ اسفند سال بعد). */
+/* تعطیلات رسمی ۱۴۰۵ (تقویم رسمی؛ تعطیلات قمری با رؤیت هلال ممکن است یک روز جابه‌جا شوند)
+   و تعطیلات خورشیدی ثابت برای سال‌های دیگر. ماده ۴۴۴: اگر روز آخر مهلت تعطیل باشد،
+   مهلت تا اولین روز کاری بعد ادامه دارد. */
+const HOLIDAYS_1405=new Set(['1/1','1/2','1/3','1/4','1/12','1/13','1/25','3/6','3/14','3/15','4/3','4/4','5/13','5/21','5/22','5/30','6/8','8/22','9/9','10/2','10/14','10/16','11/4','11/22','12/9','12/19','12/20','12/29']);
+const HOLIDAYS_FIXED=new Set(['1/1','1/2','1/3','1/4','1/12','1/13','3/14','3/15','11/22','12/29']);
+function isHolidayJdn(jdn){const dow=((jdn+1)%7+7)%7;if(dow===5)return true;
+ const j=d2j(jdn),key=j.jm+'/'+j.jd;
+ return j.jy===1405?HOLIDAYS_1405.has(key):HOLIDAYS_FIXED.has(key)}
 function deadlineEnd(dl,y,m,d){
  const mdays=(yy,mm)=>mm<=6?31:mm<=11?30:(jalCal(yy).leap===0?30:29);
  let endJdn;
@@ -1071,8 +1088,8 @@ function deadlineEnd(dl,y,m,d){
  else if(dl.basis==='eblagh')endJdn=j2d(y,m,d)+dl.days+1;
  else endJdn=j2d(y,m,d)+dl.days;
  const dow=((endJdn+1)%7+7)%7; /* 0=یکشنبه ... 5=جمعه */
- let fridayExtended=false;const fridayWarn=dow===5&&dl.basis!=='eblagh';
- if(dow===5&&dl.basis==='eblagh'){endJdn+=1;fridayExtended=true}
+ let fridayExtended=false;const fridayWarn=isHolidayJdn(endJdn)&&dl.basis!=='eblagh';
+ if(dl.basis==='eblagh'){while(isHolidayJdn(endJdn)){endJdn+=1;fridayExtended=true}}
  return{end:d2j(endJdn),fridayExtended,fridayWarn}}
 function calcDeadline(){
  const d=num($('#dl-d').value)|0,m=+$('#dl-m').value,y=num($('#dl-y').value)|0,
@@ -1089,7 +1106,7 @@ function calcDeadline(){
   :`${dl.start} ${startTxt} شمرده نمی‌شود و ${fa(dl.days)} روز بعد از آن آخرین روز است؛ ماده ۴۴۵ مخصوص موعد ابلاغ/اعلام است و روز اقدام اضافه‌ای به این مهلت داده نمی‌شود.`;
  $('#dl-out').innerHTML=resultBox(`آخرین روز اقدام برای ${dl.name}:<br>
  <span class="big">${fa(end.jd)} ${JMONTHS[end.jm-1]} ${fa(end.jy)}</span>
- <div class="note">${math} ${dl.law}.${fridayExtended?'<br>روز اقدام جمعه بود و مهلت تا شنبه، اولین روز کاری بعد، ادامه یافت (ماده ۴۴۴).':''}${fridayWarn?'<br>⚠️ این روز جمعه است و برای این مهلت تمدید خودکار جمعه در قانون نیامده؛ روز کاری قبل اقدام کن.':''} تعطیلات رسمی دیگر را جداگانه چک کن و کار را به روز آخر نگذار.</div>`)}
+ <div class="note">${math} ${dl.law}.${fridayExtended?'<br>روز اقدام جمعه یا تعطیل رسمی بود و مهلت تا اولین روز کاری بعد ادامه یافت (ماده ۴۴۴).':''}${fridayWarn?'<br>⚠️ این روز جمعه یا تعطیل رسمی است و برای این مهلت تمدید خودکار در قانون نیامده؛ روز کاری قبل اقدام کن.':''} تعطیلات رسمی ۱۴۰۵ در محاسبه آمده است؛ تعطیلات قمری با رؤیت هلال ممکن است یک روز جابه‌جا شوند و برای سال‌های دیگر فقط جمعه و تعطیلات خورشیدی ثابت حساب شده است. کار را به روز آخر نگذار.</div>`)}
 function submitJob(){
  const j={title:$('#job-title').value.trim(),company:$('#job-company').value.trim(),
  city:$('#job-city').value.trim()||'—',type:$('#job-type').value,
@@ -1223,6 +1240,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 <script src="js/risk.js?v=20261218suspicions"></script>
 <script src="js/planner.js?v=20261218suspicions"></script>
 <script src="js/calculators.js?v=20261218suspicions"></script>
+<script src="js/features2.js?v=20261220seven"></script>
 <script>
 /* لایه نهایی ناوبری: بعد از همه ماژول‌ها می‌نشیند و show نهایی را می‌پوشاند.
    ۱) نشانی URL با هر ناوبری همگام می‌شود (تازه‌سازی/اشتراک/برگشت) بدون حلقه:
