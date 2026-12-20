@@ -94,6 +94,8 @@ const GLOSSARY=[
  ['وثیقه','مال یا وجهی که متهم برای آزادی موقت و حضور در دادگاه می‌سپارد.','با وثیقه آزاد شد تا روز دادگاه.','ماده ۲۱۷ قانون آیین دادرسی کیفری'],
  ['کفالت','تعهد شخص ثالث به حاضرکردن متهم نزد مرجع قضایی.','برادرش کفیل او شد.','ماده ۲۱۷ قانون آیین دادرسی کیفری']];
 let glossQ='',glossExpanded=false;
+window.glossSearch=function(v){glossQ=v;glossExpanded=false;glossDraw()};
+window.glossToggle=function(){glossExpanded=!glossExpanded;glossDraw()};
 window.glossDraw=function(){const q=norm(glossQ);
  const list=GLOSSARY.filter(g=>!q||norm(g.join(' ')).includes(q));
  const shown=glossExpanded||q?list:list.slice(0,6);
@@ -102,11 +104,11 @@ window.glossDraw=function(){const q=norm(glossQ);
  g.innerHTML=shown.length?shown.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p><p class="hint">مثال: ${x[2]}</p><div class="meta"><span>⚖️ ${x[3]}</span></div></article>`).join('')
   :'<div class="empty">🔍 اصطلاحی پیدا نشد؛ در مرجع حقوقی لاوتیکا جستجو کن.</div>';
  const bar=document.getElementById('glossMore');
- if(bar)bar.innerHTML=q?'':compactBar(glossExpanded,list.length,shown.length,"glossExpanded=!glossExpanded;glossDraw()");
+ if(bar)bar.innerHTML=q?'':compactBar(glossExpanded,list.length,shown.length,"glossToggle()");
  const c=document.getElementById('glossCount');if(c)c.textContent=fa(list.length)+' اصطلاح'};
 function viewGlossary(){shell('glossary',`<section><div class="sec-head"><h2>📖 واژه‌نامه حقوقی</h2>
  <p id="glossCount"></p><p>اصطلاح را جستجو کن؛ معنی ساده، مثال و ماده مرتبط.</p></div>
- <form class="pform form-search" onsubmit="return false"><input type="search" placeholder="جستجوی اصطلاح… مثلاً واخواهی، مهریه، اجراییه" value="${esc(glossQ)}" oninput="glossQ=this.value;glossExpanded=false;glossDraw()" aria-label="جستجوی اصطلاح حقوقی"></form>
+ <form class="pform form-search" onsubmit="return false"><input type="search" placeholder="جستجوی اصطلاح… مثلاً واخواهی، مهریه، اجراییه" value="${esc(glossQ)}" oninput="glossSearch(this.value)" aria-label="جستجوی اصطلاح حقوقی"></form>
  <div class="grid" id="glossGrid"></div><div id="glossMore"></div></section>`);glossDraw()}
 
 /* ---------- ۶) ردیاب پرونده شخصی (فقط مرورگر کاربر) ---------- */
@@ -120,6 +122,7 @@ window.trkAdd=function(){const title=($('#trk-title')||{}).value.trim(),date=($(
  if(trkEdit>=0){a[trkEdit]=item;trkEdit=-1}else a.unshift(item);
  trkSave(a);viewTracker()};
 window.trkEditItem=function(i){trkEdit=i;viewTracker()};
+window.trkCancel=function(){trkEdit=-1;viewTracker()};
 window.trkDel=function(i){const a=trkLoad();a.splice(i,1);trkSave(a);trkEdit=-1;viewTracker()};
 window.trkClear=function(){if(confirm('همه مراحل پرونده از این مرورگر پاک شود؟')){trkSave([]);trkEdit=-1;viewTracker()}};
 function viewTracker(){const a=trkLoad();const ed=trkEdit>=0?a[trkEdit]:null;
@@ -131,7 +134,7 @@ function viewTracker(){const a=trkLoad();const ed=trkEdit>=0?a[trkEdit]:null;
   <div><label>یادداشت</label><input id="trk-note" placeholder="مثلاً: مهلت تجدیدنظر تا …" value="${ed?esc(ed.note):''}"></div></div>
   <div class="wizard-nav" style="margin-top:14px">
    <button type="button" class="btn" onclick="trkAdd()">${ed?'ذخیره ویرایش':'افزودن مرحله'}</button>
-   ${ed?'<button type="button" class="btn ghost" onclick="trkEdit=-1;viewTracker()">لغو ویرایش</button>':''}
+   ${ed?'<button type="button" class="btn ghost" onclick="trkCancel()">لغو ویرایش</button>':''}
    ${a.length?'<button type="button" class="btn ghost" onclick="trkClear()">پاک کردن همه</button>':''}
   </div>
   <p class="hint">⚠️ اگر مرورگر یا گوشی عوض شود یا داده‌های مرورگر پاک شود، این فهرست هم پاک می‌شود؛ از مراحل مهم جای دیگری هم یادداشت بردار.</p>
@@ -149,7 +152,8 @@ async function loadLawAlert(){const box=document.getElementById('lawAlert');if(!
    api('/api/search?'+new URLSearchParams({section:'vahdat',per:2}))]);
   const items=[...(news.items||[]).map(x=>({...x,_tag:'📰 خبر حقوقی'})),
                ...(vahdat.items||[]).map(x=>({...x,_tag:'⚖️ رأی وحدت رویه'}))]
-   .filter(x=>x.title).slice(0,5);
+   .filter(x=>x.title)
+   .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,5);
   if(!items.length){box.style.display='none';return}
   box.innerHTML=`<div class="sec-head"><h2>🔔 تازه‌های قانون و رأی</h2>
    <a class="more" href="#/portal/akhbar" onclick="show('portal');goSection('akhbar')">همه اخبار ←</a></div>

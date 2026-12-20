@@ -547,7 +547,7 @@ async function openDoc(kind,id){
 function viewQuiz(){
  $('#view').innerHTML=`<section><div class="sec-head"><h2>کوییز روزانه حقوقی</h2><p>هر روز ۱۰ سؤال حقوقی روزمره از بانک سؤال‌های لاوتیکا، بدون ثبت‌نام؛ سؤال‌های امروز برای همه یکی است و فردا عوض می‌شود.</p></div>
  <div class="progress"><i id="quiz-bar"></i></div><div id="quiz"></div></section>`;
- const daySeed=Math.floor(Date.now()/86400000);
+ const daySeed=Math.floor((Date.now()+12600000)/86400000); /* روز تهران (UTC+3:30) */
  let seed=daySeed;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
  const QS=[...QUIZ].sort(()=>rnd()-.5).slice(0,10);
  let i=0,score=0,locked=false;const box=$('#quiz'),bar=$('#quiz-bar');
@@ -1240,7 +1240,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 <script src="js/risk.js?v=20261218suspicions"></script>
 <script src="js/planner.js?v=20261218suspicions"></script>
 <script src="js/calculators.js?v=20261218suspicions"></script>
-<script src="js/features2.js?v=20261220seven"></script>
+<script src="js/features2.js?v=20261220sevenfix"></script>
 <script>
 /* لایه نهایی ناوبری: بعد از همه ماژول‌ها می‌نشیند و show نهایی را می‌پوشاند.
    ۱) نشانی URL با هر ناوبری همگام می‌شود (تازه‌سازی/اشتراک/برگشت) بدون حلقه:
