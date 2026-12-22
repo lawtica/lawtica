@@ -237,7 +237,7 @@ html[data-theme="light"] .art-note .art-plain{color:#3d4a6b}
 <script src="js/articles.js?v=20261218suspicions"></script>
 <script src="js/content2.js?v=20261218suspicions"></script>
 <script>
-const API='https://mossicdn.wxyz.cc:8880/portal';
+const API='https://mossicdn.loc.cc/portal';
 const $=s=>document.querySelector(s);
 const fa=s=>String(s??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1216,7 +1216,7 @@ async function checkAppUpdate(e){e.preventDefault();closeMenu();
 </script>
 <script>
 /* Lawtica stats: daily counts only, no personal data */
-(function(){var B='https://mossicdn.wxyz.cc:8880/stats/ping';
+(function(){var B='https://mossicdn.loc.cc/stats/ping';
 function ping(e){try{var r='';try{r=new URL(document.referrer).hostname}catch(_){}
 fetch(B+'?e='+e+'&ref='+encodeURIComponent(r),{mode:'no-cors',keepalive:true}).catch(function(){})}catch(_){}}
 try{if(!sessionStorage.getItem('lw_v')){sessionStorage.setItem('lw_v','1');ping('view')}}catch(_){ping('view')}
