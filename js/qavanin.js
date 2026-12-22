@@ -26,7 +26,8 @@ const NOTES={
 const LAWS=[
  {id:'madani',name:'قانون مدنی',en:'Civil Code',cat:'حقوقی',meta:'مصوب ۱۳۰۷ تا ۱۳۱۴، با اصلاحات و الحاقات بعدی',count:1339,data:'MADANI',notesVar:'QVNOTES',files:['js/qavanin-madani.js?v=20261222qv1','js/qavanin-notes.js?v=20261222qv2'],defArt:10},
  {id:'tejarat',name:'قانون تجارت',en:'Commercial Code',cat:'تجارت',meta:'مصوب ۱۳ اردیبهشت ۱۳۱۱، با اصلاحات و الحاقات بعدی؛ مواد ۲۱ تا ۹۳ درباره شرکت سهامی با لایحه اصلاحی ۱۳۴۷ جایگزین شده و فقط در حد ناظر بر سایر شرکت‌ها باقی است',count:600,data:'TEJARAT',notesVar:'QVNOTES_TEJARAT',files:['js/qavanin-tejarat.js?v=20261222qv3','js/qavanin-tejarat-notes.js?v=20261222qv3'],defArt:1},
- {id:'lahiye',name:'لایحه قانونی اصلاح قسمتی از قانون تجارت',en:'Commercial Code Amendment Act 1347 (Joint-Stock Companies)',cat:'تجارت',meta:'مصوب ۲۴ اسفند ۱۳۴۷، مقررات شرکت‌های سهامی عام و خاص، با اصلاحات بعدی',count:300,data:'LAHIYE',notesVar:'QVNOTES_LAHIYE',files:['js/qavanin-lahiye.js?v=20261222qv3','js/qavanin-lahiye-notes.js?v=20261222qv3'],defArt:1}];
+ {id:'lahiye',name:'لایحه قانونی اصلاح قسمتی از قانون تجارت',en:'Commercial Code Amendment Act 1347 (Joint-Stock Companies)',cat:'تجارت',meta:'مصوب ۲۴ اسفند ۱۳۴۷، مقررات شرکت‌های سهامی عام و خاص، با اصلاحات بعدی',count:300,data:'LAHIYE',notesVar:'QVNOTES_LAHIYE',files:['js/qavanin-lahiye.js?v=20261222qv3','js/qavanin-lahiye-notes.js?v=20261222qv3'],defArt:1},
+ {id:'dadrasi',name:'قانون آیین دادرسی مدنی',en:'Civil Procedure Code',cat:'حقوقی',meta:'قانون آیین دادرسی دادگاه‌های عمومی و انقلاب در امور مدنی، مصوب ۲۱ فروردین ۱۳۷۹، با اصلاحات و الحاقات بعدی',count:529,data:'DADRASI',notesVar:'QVNOTES_DADRASI',files:['js/qavanin-dadrasi.js?v=20261222qv4','js/qavanin-dadrasi-notes.js?v=20261222qv4'],defArt:1}];
 const CATS=['همه','حقوقی','کیفری','خانواده','تجارت','ثبت','مالیاتی','کار و بیمه','اداری','بین‌الملل','متفرقه'];
 let qv={law:'madani',art:10,tab:'text',q:'',cat:'همه',chapOpen:false,lawsOpen:false};
 const en=()=>document.documentElement.lang==='en';
@@ -50,7 +51,7 @@ window.viewQavanin=function(){
  $('#view').innerHTML=`<section class="qv-sec"><div class="sec-head"><div>
   <span class="eyebrow">📜 ${T('ماده‌به‌ماده','Article by article')}</span>
   <h2>${T('قوانین و مقررات','Laws & Regulations')}</h2>
-  <p>${T('متن ماده‌به‌ماده قانون‌ها، با توضیح ساده و نکته آزمونی هر ماده. تا امروز: قانون مدنی، قانون تجارت و لایحه اصلاحی شرکت‌های سهامی؛ بقیه قانون‌های مهم به ترتیب اهمیت اضافه می‌شوند.','Article-by-article law texts with plain notes and exam tips. So far: Civil Code, Commercial Code and the Joint-Stock Companies amendment act.')}</p></div></div>
+  <p>${T('متن ماده‌به‌ماده قانون‌ها، با توضیح ساده و نکته آزمونی هر ماده. تا امروز: قانون مدنی، قانون تجارت، لایحه اصلاحی شرکت‌های سهامی و قانون آیین دادرسی مدنی؛ بقیه قانون‌های مهم به ترتیب اهمیت اضافه می‌شوند.','Article-by-article law texts with plain notes and exam tips. So far: Civil Code, Commercial Code, the Joint-Stock Companies amendment act and the Civil Procedure Code.')}</p></div></div>
   <div class="qv-chips">${CATS.map(c=>{const has=c==='همه'||LAWS.some(l=>l.cat===c);
    return `<button class="chip ${qv.cat===c?'on':''}" ${has?`onclick="qvCat('${c}')"`:'disabled title="به‌زودی"'}>${c}${has?'':' · به‌زودی'}</button>`}).join('')}</div>
   <div class="${qv.lawsOpen?'compact-scroll':''} qv-laws" id="qv-laws">
