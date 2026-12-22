@@ -30,9 +30,9 @@ function arts(){return window.MADANI?window.MADANI.arts:[]}
 function findArt(n){return arts().find(a=>a[0]===n)}
 function artLabel(n){const s=String(n);return fa(s.replace('.5',' مکرر'))}
 function loadData(cb){
- if(window.MADANI)return cb();
+ if(window.MADANI&&window.QVNOTES)return cb();
  const s=document.createElement('script');s.src='js/qavanin-madani.js?v=20261222qv1';
- s.onload=cb;s.onerror=()=>{const el=document.querySelector('#qv-body');if(el)el.innerHTML='<div class="fallback">⚠️ متن قانون مدنی بارگذاری نشد؛ اتصال را بررسی کن و دوباره تلاش کن.</div>'};
+ s.onload=()=>{const n=document.createElement('script');n.src='js/qavanin-notes.js?v=20261222qv2';n.onload=()=>{Object.assign(NOTES,window.QVNOTES||{});cb()};n.onerror=cb;document.head.appendChild(n)};s.onerror=()=>{const el=document.querySelector('#qv-body');if(el)el.innerHTML='<div class="fallback">⚠️ متن قانون مدنی بارگذاری نشد؛ اتصال را بررسی کن و دوباره تلاش کن.</div>'};
  document.head.appendChild(s)}
 window.viewQavanin=function(){
  const hp=lwHashParams();const a=parseFloat(hp.get('art'));if(a)qv.art=a;
@@ -74,7 +74,7 @@ function drawArt(){
  const tabBtn=(k,label)=>`<button class="chip ${qv.tab===k?'on':''}" onclick="qvTab('${k}')">${label}</button>`;
  let body='';
  if(qv.tab==='plain')body=note?`<p>${esc(note.p)}</p>`:`<p class="qv-none">💡 ${T('توضیح ساده این ماده در نمونه هنوز آماده نشده است.','Plain note for this article is not ready in the prototype yet.')}</p>`;
- else if(qv.tab==='exam')body=note?`<p>${esc(note.e)}</p>`:`<p class="qv-none">🎯 ${T('نکته آزمونی این ماده در نمونه هنوز آماده نشده است.','Exam tip for this article is not ready in the prototype yet.')}</p>`;
+ else if(qv.tab==='exam')body=note?`${note.s?`<span class="tag">${esc(note.s)}</span>`:''}<p>${esc(note.e)}</p>`:`<p class="qv-none">🎯 ${T('نکته آزمونی این ماده در نمونه هنوز آماده نشده است.','Exam tip for this article is not ready in the prototype yet.')}</p>`;
  else body=`<p class="qv-text">${esc(a[2]).replace(/\n/g,'<br>')}</p>`;
  el.innerHTML=`
   <div class="qv-art-head"><div><span class="tag">${esc(a[1])}</span>
