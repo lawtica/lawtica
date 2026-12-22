@@ -1530,7 +1530,9 @@ html[dir="ltr"] .dbody,html[dir="ltr"] .notebox{direction:rtl;text-align:right}
 .qv-law-head .tag{margin-inline-start:auto}
 .qv-meta{color:var(--muted);margin-top:10px;font-size:.95rem}
 .qv-h{margin:20px 0 10px;font-weight:900}
-.qv-chaps,.qv-hits{display:grid;gap:8px}
+.qv-chaps,.qv-hits,.qv-laws{display:grid;gap:8px}
+.qv-laws{margin-bottom:14px}
+.qv-laws .qv-chap.on{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple) inset;font-weight:800}
 .qv-chap{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;
  background:var(--glass);border:1px solid var(--border);border-radius:14px;color:var(--white);
  padding:11px 16px;font-family:inherit;font-size:.98rem;cursor:pointer;transition:.2s;width:100%}
