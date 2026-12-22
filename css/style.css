@@ -1511,3 +1511,41 @@ html[dir="ltr"] .menu-chev{transform:scaleX(-1)}
 html[dir="ltr"] .dclose{float:right}
 html[dir="ltr"] .dbody,html[dir="ltr"] .notebox{direction:rtl;text-align:right}
 @media(max-width:650px){.lang-btn{min-width:62px;height:40px;padding:0 9px;font-size:.86rem}.nav{gap:8px}}
+
+/* ---------- قوانین و مقررات (نمونه قانون مدنی) ---------- */
+.qv-sec{max-width:920px;margin-inline:auto}
+.qv-search{display:flex;flex-direction:row;gap:12px;flex-wrap:wrap;padding:16px;margin-bottom:14px;align-items:flex-start}
+.qv-search input{flex:1 1 240px;min-width:0;background:var(--glass);border:1px solid var(--border);
+ border-radius:14px;color:var(--white);padding:12px 16px;font-family:inherit;font-size:1rem;height:52px}
+.qv-jump{display:flex;gap:8px;flex:0 1 auto}
+.qv-jump input{flex:0 0 120px}
+.qv-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.qv-chips::-webkit-scrollbar{display:none}
+.qv-chips .chip{white-space:nowrap;flex:0 0 auto}
+.qv-chips .chip:disabled{opacity:.45;cursor:default}
+.qv-law,.qv-art{padding:22px;margin-bottom:18px}
+.qv-law-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qv-law-head h3{font-size:1.5rem;font-weight:900}
+.qv-law-head p{color:var(--muted)}
+.qv-law-head .tag{margin-inline-start:auto}
+.qv-meta{color:var(--muted);margin-top:10px;font-size:.95rem}
+.qv-h{margin:20px 0 10px;font-weight:900}
+.qv-chaps,.qv-hits{display:grid;gap:8px}
+.qv-chap{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;
+ background:var(--glass);border:1px solid var(--border);border-radius:14px;color:var(--white);
+ padding:11px 16px;font-family:inherit;font-size:.98rem;cursor:pointer;transition:.2s;width:100%}
+.qv-chap:hover{border-color:var(--purple)}
+.qv-chap small{color:var(--muted);white-space:nowrap}
+.qv-hits .qv-chap small{white-space:normal;text-align:end}
+.qv-art-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.qv-art-head h3{font-size:1.35rem;font-weight:900;margin-top:8px}
+.qv-art-tools{display:flex;gap:8px;flex-wrap:wrap}
+.qv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.qv-art-body{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:18px}
+.qv-text{line-height:2.15;font-size:1.05rem}
+.qv-none{color:var(--muted)}
+.qv-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:var(--muted);flex-wrap:wrap}
+.qv-nav .btn:disabled{opacity:.4;cursor:default}
+html[data-theme="light"] .qv-search input,html[data-theme="light"] .qv-chap{color:#16233A}
+@media(max-width:560px){.qv-law,.qv-art{padding:16px}.qv-jump{flex:1 1 100%}.qv-jump input{flex:1}}
+html[data-theme="light"] .qv-chips .chip.on,html[data-theme="light"] .qv-tabs .chip.on{color:#fff}
