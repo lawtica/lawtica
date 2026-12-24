@@ -43,6 +43,7 @@ const LAWS=[
  {id:'vekalat',name:'قوانین وکالت',en:'Advocacy Acts',cat:'حقوقی',meta:'لایحه استقلال کانون وکلای دادگستری ۱۳۳۳ و قانون وکالت ۱۳۱۵؛ مواد منسوخ با ⚠️ مشخص‌اند',count:84,data:'VEKALAT',notesVar:'QVNOTES_VEKALAT',files:['js/qavanin-vekalat.js?v=20261223qv17','js/qavanin-vekalat-notes.js?v=20261223qv17'],defArt:'استقلال-1'},
  {id:'nezarat',name:'قانون نظارت بر رفتار قضات',en:'Supervision of Judges Conduct Act',cat:'اداری',meta:'مصوب ۱۷ مهر ۱۳۹۰، با اصلاحات و الحاقات بعدی',count:56,data:'NEZARAT',notesVar:'QVNOTES_NEZARAT',files:['js/qavanin-nezarat.js?v=20261223qv18','js/qavanin-nezarat-notes.js?v=20261223qv18'],defArt:1},
  {id:'tamin',name:'قانون تأمین اجتماعی',en:'Social Security Act',cat:'کار و بیمه',meta:'مصوب ۳ تیر ۱۳۵۴، با اصلاحات و الحاقات بعدی؛ مواد منسوخ با ⚠️ مشخص‌اند',count:118,data:'TAMIN',notesVar:'QVNOTES_TAMIN',files:['js/qavanin-tamin.js?v=20261223qv19','js/qavanin-tamin-notes.js?v=20261223qv19'],defArt:1},
+ {id:'maliyat',name:'قانون مالیات‌های مستقیم',en:'Direct Taxes Act',cat:'مالیاتی',meta:'مصوب ۳ اسفند ۱۳۶۶، با اصلاحات و الحاقات بعدی؛ مواد منسوخ با ⚠️ مشخص‌اند و مواد ۹۸، ۱۵۲، ۱۵۳ و ۲۷۱ حکم انتقالی‌اند',count:298,data:'MALIYAT',notesVar:'QVNOTES_MALIYAT',files:['js/qavanin-maliyat.js?v=20261224qv23','js/qavanin-maliyat-notes.js?v=20261224qv23'],defArt:1},
  {id:'masuliyat',name:'قانون مسئولیت مدنی',en:'Civil Liability Act',cat:'حقوقی',meta:'مصوب ۷ اردیبهشت ۱۳۳۹',count:16,data:'MASULIYAT',notesVar:'QVNOTES_MASULIYAT',files:['js/qavanin-masuliyat.js?v=20261223qv20','js/qavanin-masuliyat-notes.js?v=20261223qv20'],defArt:1},
  {id:'bime',name:'قانون بیمه اجباری شخص ثالث',en:'Compulsory Third-Party Insurance Act',cat:'کار و بیمه',meta:'قانون بیمه اجباری خسارات وارد شده به شخص ثالث، مصوب ۲۰ اردیبهشت ۱۳۹۵',count:66,data:'BIME',notesVar:'QVNOTES_BIME',files:['js/qavanin-bime.js?v=20261223qv21','js/qavanin-bime-notes.js?v=20261223qv21'],defArt:1},
  {id:'sherkat',name:'ثبت شرکت‌ها و اداره تصفیه',en:'Companies Registration and Bankruptcy Liquidation Acts',cat:'تجارت',meta:'قانون ثبت شرکت‌ها ۱۳۱۰ و قانون اداره تصفیه امور ورشکستگی ۱۳۱۸',count:72,data:'SHERKAT',notesVar:'QVNOTES_SHERKAT',files:['js/qavanin-sherkat.js?v=20261223qv22','js/qavanin-sherkat-notes.js?v=20261223qv22'],defArt:'ثبت-1'}];
@@ -54,7 +55,7 @@ const law=()=>LAWS.find(l=>l.id===qv.law)||LAWS[0];
 function arts(){const d=window[law().data];return d?d.arts:[]}
 function chaps(){const d=window[law().data];return d?d.chaps:[]}
 function notes(){if(qv.law==='madani')return NOTES;return window[law().notesVar]||{}}
-function findArt(n){return arts().find(a=>a[0]===n)}
+function findArt(n){return arts().find(a=>String(a[0])===String(n))}
 function artLabel(n){const s=String(n);return fa(s.replace('.5',' مکرر'))}
 function loadScript(src,cb,err){const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=err;document.head.appendChild(s)}
 function loadData(cb){
@@ -64,12 +65,12 @@ function loadData(cb){
   ()=>{const el=document.querySelector('#qv-body');if(el)el.innerHTML='<div class="fallback">⚠️ متن قانون بارگذاری نشد؛ اتصال را بررسی کن و دوباره تلاش کن.</div>'})}
 window.viewQavanin=function(){
  const hp=lwHashParams();const lid=hp.get('law');if(lid&&LAWS.some(l=>l.id===lid))qv.law=lid;
- const a=parseFloat(hp.get('art'));qv.art=a||law().defArt;
+ const a=hp.get('art');qv.art=a||law().defArt;
  const shown=LAWS.filter(l=>qv.cat==='همه'||l.cat===qv.cat);
  $('#view').innerHTML=`<section class="qv-sec"><div class="sec-head"><div>
   <span class="eyebrow">📜 ${T('ماده‌به‌ماده','Article by article')}</span>
   <h2>${T('قوانین و مقررات','Laws & Regulations')}</h2>
-  <p>${T('متن ماده‌به‌ماده قانون‌ها، با توضیح ساده و نکته آزمونی هر ماده. تا امروز: قانون مدنی، قانون تجارت، لایحه اصلاحی شرکت‌های سهامی و قانون آیین دادرسی مدنی؛ بقیه قانون‌های مهم به ترتیب اهمیت اضافه می‌شوند.','Article-by-article law texts with plain notes and exam tips. So far: Civil Code, Commercial Code, the Joint-Stock Companies amendment act and the Civil Procedure Code.')}</p></div></div>
+  <p>${T('متن ماده‌به‌ماده قانون‌های مهم، با توضیح ساده و نکته آزمونی هر ماده؛ از قانون مدنی و تجارت تا مالیات‌های مستقیم.','Article-by-article texts of the major acts, with plain notes and exam tips for every article.')}</p></div></div>
   <div class="qv-chips">${CATS.map(c=>{const has=c==='همه'||LAWS.some(l=>l.cat===c);
    return `<button class="chip ${qv.cat===c?'on':''}" ${has?`onclick="qvCat('${c}')"`:'disabled title="به‌زودی"'}>${c}${has?'':' · به‌زودی'}</button>`}).join('')}</div>
   <div class="${qv.lawsOpen?'compact-scroll':''} qv-laws" id="qv-laws">
@@ -97,7 +98,7 @@ function drawQavanin(){
   <h4 class="qv-h">${T('فصل‌ها و باب‌ها','Chapters')}</h4>
   <div class="${qv.chapOpen?'compact-scroll':''} qv-chaps">
    ${(qv.chapOpen?chaps():chaps().slice(0,6)).map(c=>
-    `<button class="qv-chap" onclick="qvGo(${c[1]})"><span>${esc(c[0])}</span><small>${T('مواد','Arts.')} ${artLabel(c[1])} تا ${artLabel(c[2])}</small></button>`).join('')}
+    `<button class="qv-chap" onclick="qvGo('${c[1]}')"><span>${esc(c[0])}</span><small>${T('مواد','Arts.')} ${artLabel(c[1])} تا ${artLabel(c[2])}</small></button>`).join('')}
   </div>
   ${compactBar(qv.chapOpen,chaps().length,6,'qvToggleChaps()')}
  </article>
@@ -109,7 +110,7 @@ function statusBadge(a){
  return ''}
 function drawArt(){
  const el=document.querySelector('#qv-art');if(!el)return;
- const list=arts();let i=list.findIndex(a=>a[0]===qv.art);if(i<0)i=0;
+ const list=arts();let i=list.findIndex(a=>String(a[0])===String(qv.art));if(i<0)i=0;
  const a=list[i],note=notes()[a[0]];
  const tabBtn=(k,label)=>`<button class="chip ${qv.tab===k?'on':''}" onclick="qvTab('${k}')">${label}</button>`;
  let body='';
@@ -126,9 +127,9 @@ function drawArt(){
   <div class="qv-tabs">${tabBtn('text','📜 '+T('متن رسمی','Official text'))}${tabBtn('plain','💡 '+T('به زبان ساده','Plain'))}${tabBtn('exam','🎯 '+T('نکته آزمونی','Exam tip'))}</div>
   <div class="qv-art-body" dir="rtl">${body}</div>
   <div class="qv-nav">
-   <button class="btn ghost small" ${i===0?'disabled':''} onclick="qvGo(${list[i-1]?list[i-1][0]:a[0]})">→ ${T('ماده قبلی','Previous')}</button>
+   <button class="btn ghost small" ${i===0?'disabled':''} onclick="qvGo('${list[i-1]?list[i-1][0]:a[0]}')">→ ${T('ماده قبلی','Previous')}</button>
    <span>${fa(i+1)} / ${fa(list.length)}</span>
-   <button class="btn ghost small" ${i===list.length-1?'disabled':''} onclick="qvGo(${list[i+1]?list[i+1][0]:a[0]})">${T('ماده بعدی','Next')} ←</button>
+   <button class="btn ghost small" ${i===list.length-1?'disabled':''} onclick="qvGo('${list[i+1]?list[i+1][0]:a[0]}')">${T('ماده بعدی','Next')} ←</button>
   </div>`;
  lwPatchHash({law:qv.law==='madani'?'':qv.law,art:String(a[0])})}
 window.qvCat=function(c){qv.cat=c;viewQavanin()};
@@ -150,9 +151,9 @@ window.qvSearch=function(q,keep){
  const hits=arts().filter(a=>norm(a[2]).includes(ns)||norm(a[1]).includes(ns)||String(a[0])===s).slice(0,30);
  box.innerHTML=`<h4 class="qv-h">${T('نتیجه جستجو','Results')} (${fa(hits.length)}${hits.length===30?'+':''})</h4>`+
   (hits.length?`<div class="compact-scroll qv-hits">${hits.map(a=>
-   `<button class="qv-chap" onclick="qvGo(${a[0]})"><span>${T('ماده','Article')} ${artLabel(a[0])}${a[3]==='r'?' ⚠️':''}</span><small>${esc(a[2].slice(0,90))}…</small></button>`).join('')}</div>`
+   `<button class="qv-chap" onclick="qvGo('${a[0]}')"><span>${T('ماده','Article')} ${artLabel(a[0])}${a[3]==='r'?' ⚠️':''}</span><small>${esc(a[2].slice(0,90))}…</small></button>`).join('')}</div>`
   :`<p class="qv-none">${T('ماده‌ای با این عبارت پیدا نشد.','No article matched.')}</p>`)};
-function artUrl(a){return 'https://lawtica.ir/#/qavanin?'+(qv.law==='madani'?'':'law='+qv.law+'&')+'art='+a[0]}
+function artUrl(a){return 'https://lawtica.ir/#/qavanin?'+(qv.law==='madani'?'':'law='+qv.law+'&')+'art='+encodeURIComponent(a[0])}
 window.qvCopy=function(){const a=findArt(qv.art);if(!a)return;
  const txt='ماده '+artLabel(a[0])+' '+law().name+'\n'+a[2]+'\n'+artUrl(a);
  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>alert('ماده کپی شد ✅'))};
