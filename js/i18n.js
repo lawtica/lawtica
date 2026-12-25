@@ -64,15 +64,175 @@ var P=[
 ['شبکه‌های اجتماعی لاوتیکا','Lawtica on social media'],['همه حقوق محفوظ است','All rights reserved'],
 ['بخش‌های لاوتیکا','Lawtica sections'],['موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست','everyday situations in plain language; what the law says and your next step'],['موقعیت روزمره؛ موقعیتت را انتخاب کن یا جستجو کن؛ به زبان ساده می‌گوییم قانون چه می‌گوید','everyday situations; pick yours or search; we explain the law in plain language'],['مرجع حقوقی لاوتیکا','Lawtica Legal Reference'],['قوانین خاص منابع آزمون، وحدت رویه، نظریات مشورتی، نشست‌های قضایی، قوانین، آرای دیوان و اخبار','exam special laws, unified precedents, advisory opinions, judicial meetings, laws, court rulings and news'],['مقاله ساده و مستند حقوقی روزمره','simple, sourced everyday-law articles'],['کوییز روزانه حقوقی','Daily legal quiz'],['هر روز ۱۰ سؤال حقوقی روزمره از بانک سؤال‌های لاوتیکا، بدون ثبت‌نام؛ سؤال‌های امروز برای همه','10 everyday legal questions daily from the Lawtica bank, no sign-up; today’s questions are the same for everyone'],['ابزارهای حقوقی','Legal tools'],['ماشین‌حساب‌های کاربردی؛ محاسبه تقریبی است و جای رأی دادگاه و مشاوره وکیل را نمی‌گیرد.','Practical calculators; results are estimates and do not replace a court ruling or a lawyer’s advice.'],['همه نمونه‌فرم‌ها و قراردادها','All forms & contracts'],['نمونه‌فرم، دادخواست و قرارداد آماده؛ دانلود متنی و چاپ رایگان.','ready forms, petitions and contracts; free text download and printing.'],['خانواده و مهریه','Family & dowry'],['چک و سفته','Cheques & promissory notes'],['ملک و اجاره','Property & rent'],['کیفری','Criminal'],['قراردادها','Contracts'],['کار و بیمه','Work & insurance'],['فضای مجازی','Online'],['موقعیت','situations'],['مقاله','articles'],['سؤال','questions'],
 ['دادگاه لاوتیکا','Lawtica Court'],['پرونده شانسی، نقش شانسی، قاضی با شخصیت!','Random case, random role, a judge with character!'],['هر انتخابت مسیر پرونده و پایانش رو عوض می‌کنه','Every choice changes the case and its ending'],['شخصیت‌های لاوتیکا','Lawtica characters'],['داستان‌های حقوقی ما با این خانواده پیش می‌رود.','Our legal stories unfold with this family.'],['عمو نادر','Uncle Nader'],['بزرگ خانواده؛ تجربه و آرامش','Head of the family; experience and calm'],['مواد قانونی','legal articles'],['مرور لایتنر: کارت‌هایی که بلدین دیرتر برمی‌گردند، کارت‌های سخت زودتر.','Leitner review: cards you know return later, hard cards sooner.'],['آزمونت را انتخاب کن تا بگوییم چند روز مانده و هر روز، هر درس چقدر از وقتت را بگیرد','Pick your exam to see the days left and how to split each day'],['یک سند را مبنا کن؛ سندهای مرتبط با دلیل ارتباط پیدا می‌شوند. منابع را در «پرونده من» جمع کن','Start from one document; related documents appear with their link reason. Collect sources in “My file”'],['قبل از امضا، متن قرارداد را اینجا بچسبان؛ بندهای جاافتاده و عبارت‌های خطرناکش را','Before signing, paste the contract here; we flag missing clauses and risky wording'],['جای خالی‌ها را','Fill the blanks'],['هر روز','every day'],['حساب کن','Calculate'],['نوع دعوا','Case type'],['مبلغ خواسته (تومان)','Claim amount (toman)'],['قبل از شروع، حدود هزینه دادرسی و زمان مسیر را بدان؛ تقریبی و وابسته به شرایط پرونده.','Before you start, see the approximate court fee and timeline; both depend on your case.'],
-['فروردین','Farvardin'],['اردیبهشت','Ordibehesht'],['خرداد','Khordad'],['تیر','Tir'],['مرداد','Mordad'],['شهریور','Shahrivar'],['مهر','Mehr'],['آبان','Aban'],['آذر','Azar'],['دی','Dey'],['بهمن','Bahman'],['اسفند','Esfand']
+['فروردین','Farvardin'],['اردیبهشت','Ordibehesht'],['خرداد','Khordad'],['تیر','Tir'],['مرداد','Mordad'],['شهریور','Shahrivar'],['مهر','Mehr'],['آبان','Aban'],['آذر','Azar'],['دی','Dey'],['بهمن','Bahman'],['اسفند','Esfand'],
+['قوانین و مقررات','Laws & Regulations'],
+['متن ماده‌به‌ماده قانون مدنی، تجارت، لایحه شرکت‌های سهامی، آیین دادرسی مدنی، مجازات اسلامی و آیین دادرسی کیفری با توضیح ساده و نکته آزمونی','Article-by-article Civil Code, Commercial Code, joint-stock companies bill, civil and criminal procedure and Islamic Penal Code, with plain explanations and exam notes'],
+['متن ماده‌به‌ماده قانون مدنی، تجارت، لایحه اصلاحی شرکت‌های سهامی، آیین دادرسی مدنی، مجازات اسلامی و آیین دادرسی کیفری؛ جستجو، پرش به ماده، توضیح ساده و نکته آزمونی','Article-by-article Civil Code, Commercial Code, joint-stock companies amendment, civil and criminal procedure and Islamic Penal Code; search, jump to an article, plain explanations and exam notes'],
+['۴۲ موقعیت روزمره به زبان ساده؛ قانون چه می‌گوید و قدم بعدی چیست','Everyday situations in plain language; what the law says and your next step'],
+['۴۸ موقعیت روزمره؛ موقعیتت را انتخاب کن یا جستجو کن؛ به زبان ساده می‌گوییم قانون چه می‌گوید و قدم بعدی چیست','48 everyday situations; pick yours or search; we explain the law and your next step in plain language'],
+['قوانین خاص آزمون، وحدت رویه، نظریات مشورتی، نشست‌ها، قوانین، آرای دیوان و اخبار','Exam special laws, unified precedents, advisory opinions, judicial meetings, laws, Administrative Court rulings and news'],
+['رأی هیأت عمومی و هیأت‌های تخصصی دیوان عدالت اداری با جستجوی کامل','General Board and specialized board rulings of the Administrative Court of Justice, fully searchable'],
+['متن خود قوانین و مقررات؛ جستجو کن و ماده موردنظرت را پیدا کن','The text of laws and regulations; search and find the article you need'],
+['قوانین خاص منابع آزمون ارشد، کانون وکلا، مرکز وکلا و قضاوت؛ متن کامل با توضیح ساده و نکته آزمونی','Special laws for master’s, bar, Lawyers Center and judiciary exams; full text with plain explanations and exam notes'],
+['سؤال از موقعیت‌های واقعی زندگی با توضیح قانونی','Questions from real-life situations with legal explanations'],
+['برنامه مطالعه و شمارش معکوس آزمون','Study plan & exam countdown'],
+['ارشد، وکالت یا قضاوت؛ چند روز مانده و هر روز هر درس چقدر بخوانی','Master’s, bar or judiciary exam; days left and how much to study each subject daily'],
+['ماشین‌حساب ارث، مهریه، دیه، تأخیر تأدیه، حق‌الوکاله، دفترخانه، مالیات نقل‌وانتقال و چک‌لیست‌ها','Inheritance, dowry, diya, late-payment, lawyer-fee, notary and transfer-tax calculators, plus checklists'],
+['دادخواست، شکواییه، اظهارنامه، وکالت‌نامه و قرارداد آماده؛ رایگان دانلود کن','Ready petitions, criminal complaints, formal notices, powers of attorney and contracts; download free'],
+['متن اجاره، قرارداد کار یا مبایعه‌نامه را بچسبان؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود','Paste a lease, employment contract or sale agreement; it is checked on your phone and sent nowhere'],
+['قبل از شروع بدان هزینه دادرسی و زمان مسیر تقریباً چقدر است','See approximate court fees and timelines before you start'],
+['اصطلاح حقوقی را جستجو کن؛ معنی ساده، مثال و ماده مرتبط','Search a legal term; plain meaning, example and related article'],
+['مراحل پرونده‌ات را نگه دار؛ فقط در مرورگر خودت، بدون حساب کاربری','Keep your case stages only in your browser, with no account'],
+['عمو نادر، رها، کامران و بقیه؛ قانون با قصه آدم‌های واقعی','Uncle Nader, Raha, Kamran and the rest; law through real people’s stories'],
+['پرونده و نقش شانسی و چند پایان متفاوت؛ در سایت و اپ بازی کن','Random case and role with several endings; play on the site and in the app'],
+['دسته‌بندی مقاله‌ها','Article categories'],['مقاله مستند','sourced articles'],['حوزه حقوقی روزمره','everyday-law areas'],['شخصیت لاوتیکا','Lawtica characters'],
+['مهریه، طلاق، حضانت و نفقه؛ به زبان ساده و با مبنای قانونی.','Dowry, divorce, custody and maintenance; plain language with legal basis.'],
+['چک برگشتی، سفته، ضمانت و راه‌های وصول طلب.','Bounced cheques, promissory notes, guarantees and collecting debts.'],
+['اجاره، تخلیه، ودیعه و خرید و فروش ملک بدون دردسر.','Rent, eviction, deposits and buying or selling property without trouble.'],
+['جرایم روزمره، شکایت کیفری و حقوق شما در برابر اتهام.','Everyday offences, criminal complaints and your rights when accused.'],
+['قرارداد امن، فسخ، خسارت و خرید اینترنتی.','Safe contracts, termination, damages and online shopping.'],
+['قرارداد کار، بیمه تأمین اجتماعی و حقوق کارگر و کارفرما.','Employment contracts, social insurance and worker/employer rights.'],
+['کلاهبرداری اینترنتی، نشر اکاذیب و حریم خصوصی در فضای مجازی.','Online fraud, false publications and privacy online.'],
+['خرید و فروش خودرو، تعویض پلاک، جریمه و تصادف.','Buying and selling cars, plate transfer, fines and accidents.'],
+['انحصار وراثت، وصیت و سهم ارث؛ ساده و مستند.','Probate, wills and inheritance shares; simple and sourced.'],
+['گارانتی، عیب کالا و شکایت از فروشنده.','Warranties, defective goods and complaining about a seller.'],
+['خودرو و تصادف','Cars & accidents'],['ارث و وصیت','Inheritance & wills'],['حقوق مصرف‌کننده','Consumer rights'],['خواندن ←','Read →'],['دقیقه','min'],
+['وکالت بلاعزل گرفتی؟ خانه هنوز مال تو نیست','Got an irrevocable power of attorney? The house is not yours yet'],
+['وکالت بلاعزل فقط اختیار انتقال می‌دهد، نه مالکیت؛ با فوت موکل هم تمام می‌شود. سند قطعی را عقب نینداز.','An irrevocable power of attorney gives authority to transfer, not ownership, and ends when the principal dies. Do not delay the final deed.'],
+['حق سنوات پایان کار؛ به ازای هر سال، یک ماه آخرین مزد','End-of-service severance: one month’s last wage for each year'],
+['سنوات با استعفا و قرارداد موقت هم از بین نمی‌رود و کمتر از یک سال هم به نسبت مدت کار حساب می‌شود.','Severance is not lost by resigning or on a temporary contract, and under one year it is pro-rated.'],
+['ماشینت تصادف کرد و رنگ شد؛ افت قیمتش را از بیمه بگیر','Your car was crashed and repainted; claim its loss of value from insurance'],
+['از دی ۱۴۰۳ بیمه شخص ثالث مقصر، افت قیمت خودرو را هم کنار هزینه تعمیر می‌پردازد؛ سقف، فرمول و قطعات مستثنی را بشناس.','Since Dey 1403, the at-fault driver’s third-party insurance also pays vehicle loss of value besides repairs; know the cap, formula and excluded parts.'],
+['نمی‌گذارند بچه‌ات را ببینی؛ قانون برای ملاقات چه اهرمی دارد؟','They will not let you see your child; what leverage does the law give for visitation?'],
+['حق ملاقات با دستور دادگاه تعیین می‌شود؛ ممانعت از آن جزای نقدی دارد و تکرارش می‌تواند حضانت را جابه‌جا کند.','Visitation is set by court order; blocking it carries a fine and repetition can change custody.'],
+['شارژ ساختمان را نمی‌دهند؛ مدیر چه اهرم قانونی دارد؟','They do not pay building charges; what legal leverage does the manager have?'],
+['اظهارنامه با ریز بدهی، قطع خدمات مشترک پس از ده روز و اجراییه اداره ثبت؛ مسیر قانونی وصول شارژ معوق.','A formal notice with itemised debt, cutting shared services after ten days and a registration-office writ: the legal route to collect overdue charges.'],
+['مرخصی زایمان ۹ ماه است؛ حقوق و بازگشت به کار چه می‌شود؟','Maternity leave is 9 months; what happens to pay and returning to work?'],
+['۹ ماه برای یک‌قلو و ۱۲ ماه برای دوقلو و بیشتر، با شرط ۶۰ روز سابقه بیمه و حق بازگشت به کار سابق.','9 months for one baby and 12 for twins or more, with 60 days of insurance history and the right to return to the previous job.'],
+['⚠️ بخش مرجع حقوقی همین حالا در دسترس نیست؛ اتصال به سرور داده‌ها برقرار نشد.','⚠️ The legal reference is unavailable right now; the data server could not be reached.'],
+['مقاله‌ها، کوییز و ابزارهای همین صفحه بدون مشکل کار می‌کنند. چند دقیقه دیگر دوباره تلاش کن یا از تلگرام لاوتیکا پیگیر باش:','Articles, quiz and tools on this page still work. Try again in a few minutes or follow Lawtica on Telegram:'],
+['برای آگاهی بیشتر، لاوتیکا را دنبال کن','Follow Lawtica to learn more'],['هر روز یک نکته حقوقی ساده و مستند.','One simple, sourced legal tip every day.'],
+['لاوتیکا — مطالب این سایت آموزش عمومی حقوقی است و جای مشاوره تخصصی وکیل برای پرونده مشخص را نمی‌گیرد. منبع هر سند در صفحه همان سند درج شده است؛ اسناد مرجع، سابقه تاریخی‌اند و قانون جاری را باید از آخرین اصلاحات خواند.','Lawtica — This site provides general legal education and does not replace a lawyer’s advice for a specific case. Each document cites its source; reference documents are historical records and current law must be read with the latest amendments.'],
+['۱) دکمه اشتراک‌گذاری','1) Tap the Share button'],['پایین سافاری رو بزن','at the bottom of Safari'],
+['۲) «افزودن به صفحه اصلی» (Add to Home Screen) رو انتخاب کن','2) Choose “Add to Home Screen”'],
+['۳) «افزودن» (Add) رو بزن؛ آیکون لاوتیکا میاد روی صفحه اصلی و تمام‌صفحه مثل اپ باز می‌شه، حتی آفلاین.','3) Tap “Add”; the Lawtica icon appears on your home screen and opens full-screen like an app, even offline.'],
+['اشتراک‌گذاری','Share'],['فلش‌کارت مواد قانونی','Legal-article flashcards'],['🃏 فلش‌کارت امروز','🃏 Today’s flashcard'],['مرور همه کارت‌ها ←','Review all cards →'],['برای دیدن پاسخ روی کارت بزن','Tap the card to see the answer'],
+['مرور لایتنر: کارت‌هایی که بلدی دیرتر برمی‌گردند، کارت‌های سخت زودتر.','Leitner review: cards you know return later, hard cards sooner.'],
+['🎉 مرور امروز تمام شد!','🎉 Today’s review is done!'],['بلد بودم','I knew it'],['بلد نبودم','I did not know it'],
+['کامران','Kamran'],['پدر ۴۳ ساله؛ ملک، چک و قرارداد','43-year-old father; property, cheques and contracts'],
+['مهتاب','Mahtab'],['مادر ۳۸ ساله؛ خانواده و حقوق روزمره','38-year-old mother; family and everyday rights'],
+['سهیل','Soheil'],['کارآفرین ۳۲ ساله؛ کسب‌وکار و قرارداد','32-year-old entrepreneur; business and contracts'],
+['رها','Raha'],['جوان ۲۵ ساله؛ کار، بیمه و خرید اینترنتی','25-year-old; work, insurance and online shopping'],
+['سورنا','Sorena'],['جوان ۲۵ ساله؛ فضای مجازی و حریم خصوصی','25-year-old; online life and privacy'],
+['آراد','Arad'],['نوجوان ۱۶ ساله؛ سؤال‌های نسل جدید','16-year-old; the new generation’s questions'],
+['نیلا','Nila'],['کودک ۹ ساله؛ کنجکاو و پرسشگر','9-year-old; curious and questioning'],
+['تست «آیا حق دارم؟»','“Do I have a right?” test'],
+['در حدود دو دقیقه و با چند سؤال ساده، صادقانه ببین پرونده‌ات چقدر محکم است و قدم بعدی دقیقاً چیست؛ بدون وعده و بدون قطعیت دروغین.','In about two minutes and a few simple questions, honestly see how strong your case is and exactly what to do next; no promises, no false certainty.'],
+['چک برگشت خورد','Bounced cheque'],['مهریه و طلاق','Dowry & divorce'],['اجاره و تخلیه','Rent & eviction'],['تصادف و بیمه','Accident & insurance'],['خرید اینترنتی','Online shopping'],['قرارداد کار و بیمه','Work contract & insurance'],
+['شروع تست','Start test'],['راهنمای قدم‌به‌قدم ←','Step-by-step guide →'],
+['چک را گرفتی و بانک پرداخت نکرد؟ قدم‌های اول را همین امروز بردار.','Got a cheque the bank did not pay? Take the first steps today.'],
+['مهریه‌ات را می‌خواهی یا طلاق در پیش است؟ راه ثبت و دادگاه را بشناس.','Want your dowry, or is divorce ahead? Know the registration and court routes.'],
+['مستأجر تخلیه نمی‌کند یا موجر ودیعه را نمی‌دهد؟','Tenant will not leave, or landlord will not return the deposit?'],
+['تصادف کردی و نمی‌دانی خسارت و دیه را از کجا بگیری؟','Had an accident and do not know where to claim damages and diya?'],
+['آنلاین خریدی و پشیمان شدی یا کالا نرسید؟','Bought online and regret it, or the goods never arrived?'],
+['کارفرما بیمه‌ات نکرده یا حقوقت را نداده است؟','Employer did not insure you or pay your wages?'],
+['⚠️ این راهنمای عمومی برای آشنایی با مسیر قانونی است، مشاوره حقوقی برای پرونده مشخص نیست. برای تصمیم نهایی، با وکیل یا مرجع رسمی مشورت کن.','⚠️ This is a general guide to the legal route, not legal advice for a specific case. For a final decision, consult a lawyer or an official source.'],
+['🎖️ رتبه: کارآموز وکالت','🎖️ Rank: trainee lawyer'],['حالت مردم عادی','Ordinary-people mode'],['زبان ساده، راهنمایی داری، سرگرمی اول','Plain language, with guidance; entertainment first'],
+['حالت وکلا','Lawyers mode'],['تخصصی و سخت‌گیر، بدون راهنمایی، امتیاز دو برابر','Specialist and strict, no guidance, double score'],
+['هر بار یه پرونده و یه نقش تازه: وکیل خواهان، قاضی و...','A fresh case and role every time: claimant’s lawyer, judge and more'],
+['🏆 رأی عادلانه','🏆 Fair verdict'],['⚖️ رأی نصفه‌نیمه','⚖️ Half verdict'],['💔 رأی کنارگذاشته‌شده','💔 Verdict set aside'],['🤝 صلح طرفین','🤝 Parties settle'],['🚫 رد دعوا','🚫 Claim dismissed'],['🌟 پایان مخفی: قاضی افسانه‌ای','🌟 Hidden ending: legendary judge'],
+['🔎 میز پژوهش حقوقی','🔎 Legal research desk'],['پیدا کردن سند','Find a document'],['پرونده من','My file'],['منبع','sources'],
+['هنوز منبعی جمع نکرده‌ای؛ از ارتباط‌ها یا سند مبنا، «+ پرونده من» را بزن.','No sources collected yet; use “+ My file” on a related or base document.'],
+['یک سند را مبنا کن؛ سندهای مرتبط با دلیل ارتباط پیدا می‌شوند. منابع را در «پرونده من» جمع کن، کنار هم مقایسه کن و لینک پژوهش را به اشتراک بگذار.','Start from one document; related documents appear with their link reason. Collect sources in “My file”, compare them side by side and share the research link.'],
+['قبل از امضا، متن قرارداد را اینجا بچسبان؛ بندهای جاافتاده و عبارت‌های خطرناکش را به زبان ساده نشانت می‌دهیم.','Before signing, paste the contract here; we show missing clauses and risky wording in plain language.'],
+['حریم خصوصی:','Privacy:'],['متن روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود؛ نه سروری در کار است، نه ذخیره‌ای.','The text is checked on your phone and sent nowhere; no server, no storage.'],
+['ابزار رایگان لاوتیکا','Free Lawtica tool'],['۱) نوع قرارداد را انتخاب کن','1) Choose the contract type'],['اجاره مسکونی','Residential lease'],['مبایعه‌نامه خودرو','Car sale agreement'],['مبایعه‌نامه ملک','Property sale agreement'],
+['۲) متن قرارداد را بچسبان','2) Paste the contract text'],['متن قرارداد','Contract text'],['بررسی ریسک قرارداد','Check contract risk'],['متن نمونه برای امتحان','Sample text to try'],['پاک کردن','Clear'],
+['⚠️ نتیجه تقریبی و قاعده‌محور است و مشاوره حقوقی محسوب نمی‌شود؛ برای قراردادهای مهم و مبلغ‌های بالا، متن نهایی را وکیل باید ببیند.','⚠️ The result is approximate and rule-based, not legal advice; for important or high-value contracts, a lawyer must review the final text.'],
+['فرم‌ساز هدایت‌شده','Guided form builder'],
+['نمی‌دانی جای خالی‌ها را چطور پر کنی؟ سؤال‌ها را یکی‌یکی و به زبان ساده جواب بده؛ متن آماده کپی، دانلود و چاپ تحویل بگیر.','Do not know how to fill the blanks? Answer simple questions one by one; get text ready to copy, download and print.'],
+['دادخواست مطالبه وجه چک','Petition to claim cheque amount'],['دادخواست مطالبه مهریه','Petition to claim dowry'],['اظهارنامه مطالبه وجه','Formal notice demanding payment'],['قرارداد اجاره مسکونی','Residential lease contract'],['مبایعه‌نامه خرید و فروش خودرو','Car sale agreement'],['شکواییه کلاهبرداری','Fraud criminal complaint'],['دادخواست مطالبه وجه سفته','Petition to claim promissory-note amount'],['اظهارنامه مطالبه ودیعه (رهن)','Formal notice demanding deposit return'],['شکواییه سرقت','Theft criminal complaint'],['دادخواست مطالبه نفقه','Petition to claim maintenance'],
+['قراردادی برای امضا جلویت گذاشته‌اند؟ متنش را بچسبان تا بندهای جاافتاده و عبارت‌های خطرناکش را قبل از امضا نشانت بدهیم؛ روی گوشی خودت بررسی می‌شود و جایی ارسال نمی‌شود.','Been given a contract to sign? Paste it and we will show missing clauses and risky wording before you sign; checked on your phone, sent nowhere.'],
+['دادخواست‌ها','Petitions'],['شکواییه‌ها','Criminal complaints'],['اظهارنامه‌ها','Formal notices'],['وکالت‌نامه‌ها','Powers of attorney'],['خانواده','Family'],['اجرای احکام','Enforcement of judgments'],['ثبت و شرکت‌ها','Registration & companies'],['چک و اسناد تجاری','Cheques & commercial documents'],['ارث','Inheritance'],
+['اجاره یک واحد مسکونی بین موجر و مستأجر، با ودیعه و اجاره ماهانه.','Lease of a home between landlord and tenant, with deposit and monthly rent.'],
+['مشاهده و دانلود رایگان ←','View & download free →'],
+['خرید و فروش خودرو بین فروشنده و خریدار تا زمان تنظیم سند قطعی و تعویض پلاک.','Car sale between seller and buyer until final deed and plate transfer.'],
+['قرارداد مشارکت مدنی','Civil partnership contract'],['مشارکت دو یا چند نفر در یک پروژه یا کسب‌وکار با سهم سود و زیان مشخص.','Partnership of two or more people in a project or business with defined profit/loss shares.'],
+['قرارداد قرض‌الحسنه (رسید قرض)','Interest-free loan contract (loan receipt)'],['قرض دادن پول بین دو نفر با تاریخ بازپرداخت روشن و شاهد.','Lending money between two people with a clear repayment date and witness.'],
+['صلح‌نامه','Settlement deed'],['واگذاری یا سازش درباره یک مال یا حق بین دو نفر.','Transfer or settlement of property or a right between two people.'],
+['مبایعه‌نامه خرید و فروش ملک','Property sale agreement'],['خرید و فروش ملک تا زمان تنظیم سند رسمی در دفترخانه.','Property sale until the official deed is registered at a notary office.'],
+['⚠️ نمونه عمومی است؛ قبل از امضا با وکیل بررسی کن. نمونه‌ها برای شروع کار و آشنایی با ساختار سندند؛ برای پرونده و مبلغ‌های مهم، متن نهایی را وکیل باید ببیند.','⚠️ This is a general sample; have a lawyer review it before signing. Samples are for getting started and understanding document structure; for important cases and amounts, a lawyer must see the final text.'],
+['📜 ماده‌به‌ماده','📜 Article by article'],
+['متن ماده‌به‌ماده قانون‌های مهم، با توضیح ساده و نکته آزمونی هر ماده؛ از قانون مدنی و تجارت تا مالیات‌های مستقیم.','Article-by-article text of major laws, with a plain explanation and exam note for each article; from civil and commercial law to direct taxes.'],
+['حقوقی','Civil'],['تجارت','Commercial'],['ثبت','Registration'],['مالیاتی','Tax'],['اداری','Administrative'],['بین‌الملل · به‌زودی','International · coming soon'],['متفرقه · به‌زودی','Miscellaneous · coming soon'],
+['قانون مدنی','Civil Code'],['قانون تجارت','Commercial Code'],['لایحه قانونی اصلاح قسمتی از قانون تجارت','Bill amending part of the Commercial Code'],['قانون آیین دادرسی مدنی','Civil Procedure Code'],['قانون مجازات اسلامی','Islamic Penal Code'],['قانون آیین دادرسی کیفری','Criminal Procedure Code'],['برو به ماده','Go to article'],
+['هر روز ۱۰ سؤال حقوقی روزمره از بانک سؤال‌های لاوتیکا، بدون ثبت‌نام؛ سؤال‌های امروز برای همه یکی است و فردا عوض می‌شود.','10 everyday legal questions daily from the Lawtica bank, no sign-up; today’s questions are the same for everyone and change tomorrow.'],
+['برنامه‌ساز مطالعه لاوتیکا','Lawtica study planner'],['۱) آزمونی که برایش می‌خوانی','1) The exam you are studying for'],['ارشد حقوق خصوصی','Master’s in private law'],['آزمون وکالت','Bar exam'],['آزمون قضاوت','Judiciary exam'],['تاریخ دلخواه','Custom date'],
+['۲) تاریخ آزمون (شمسی)','2) Exam date (Jalali)'],['۳) روزی چند ساعت می‌خوانی؟','3) How many hours a day do you study?'],['ساعت در روز (جمعه‌ها نصف حساب می‌شود)','hours per day (Fridays count half)'],
+['۴) درس‌ها و ضریبشان','4) Subjects and coefficients'],['تیک درس را برداری، از برنامه حذف می‌شود. ضریب بالاتر یعنی سهم بیشتر از ساعت روزانه.','Untick a subject to remove it from the plan. Higher coefficient means a larger share of daily hours.'],
+['ضریب','Coefficient'],['＋ افزودن درس','＋ Add subject'],['ساخت برنامه مطالعه','Build study plan'],['برنامه و تیک‌هایت فقط روی همین گوشی ذخیره می‌شود و جایی ارسال نمی‌شود.','Your plan and ticks are stored only on this phone and sent nowhere.'],
+['حقوق مدنی','Civil law'],['حقوق تجارت','Commercial law'],['متون فقه','Fiqh texts'],['متون حقوقی','Legal texts'],['آیین دادرسی مدنی','Civil procedure'],
+['شنبه','Saturday'],['یکشنبه','Sunday'],['دوشنبه','Monday'],['سه‌شنبه','Tuesday'],['چهارشنبه','Wednesday'],['پنجشنبه','Thursday'],['جمعه','Friday'],
+['آموزش','Learning'],['تست و مرور','Tests & review'],['جمع‌بندی','Final review'],['الان اینجایی','You are here'],['پیشرفت امروز','Today’s progress'],['پیشرفت این هفته','This week’s progress'],
+['جمعه سبک است: فقط مرور و تست، بدون درس تازه.','Friday is light: review and tests only, no new lesson.'],['مرور درس‌های هفته','Review the week’s lessons'],['تست و رفع اشکال','Tests & fixing mistakes'],['فلش‌کارت ماده‌های مهم','Key-article flashcards'],
+['سبک: مرور و تست هفته','Light: weekly review & tests'],
+['این برنامه یک نقشه راه ساده بر اساس ضریب درس‌هاست، نه نسخه قطعی؛ هر هفته با توجه به پیشرفتت ضریب یا ساعت روزانه را تنظیم کن.','This plan is a simple roadmap based on subject coefficients, not a fixed prescription; adjust coefficients or daily hours each week as you progress.'],
+['سهم همسر، پدر و مادر و فرزندان طبق قانون مدنی (مواد ۸۹۶ به بعد)؛ پسر دو برابر دختر.','Shares of spouse, parents and children under the Civil Code (Art. 896 onward); a son gets twice a daughter.'],
+['همسر متوفی','Deceased’s spouse'],
+['سکه‌ای: تعداد سکه × قیمت روز. نقدی: با شاخص تورم بانک مرکزی (تبصره ماده ۱۰۸۲ قانون مدنی).','In coins: number of coins × today’s price. In cash: with the Central Bank inflation index (note to Civil Code Art. 1082).'],
+['نوع مهریه','Dowry type'],['قیمت خودکار فعلاً در دسترس نیست؛ آخرین قیمت معتبر:','Automatic price unavailable; latest valid price:'],['نرخ اتحادیه طلا و جواهر در','Gold & Jewellery Union rate on'],['قابل ویرایش است.','You can edit it.'],
+['چک‌لیست‌ها','Checklists'],['تیک بزن، کپی کن یا چاپ بگیر.','Tick items off, copy or print.'],
+['🧾 چک‌لیست چک برگشتی','🧾 Bounced-cheque checklist'],['🏠 چک‌لیست قرارداد اجاره امن','🏠 Safe lease checklist'],['📝 چک‌لیست امضای هر قرارداد','📝 Signing any contract checklist'],['🛒 چک‌لیست خرید اینترنتی امن','🛒 Safe online-shopping checklist'],
+['تعداد','Count'],['درصد دلخواه','Custom percentage'],['جنسیت مجنی‌علیه','Victim’s sex'],['مرد','Male'],['زن','Female'],['ماه وقوع','Month of occurrence'],['ماه عادی','Ordinary month'],['ماه حرام (فقط قتل نفس)','Sacred month (homicide only)'],['محاسبه دیه','Calculate diya'],
+['جستجوی اصطلاح… مثلاً واخواهی، مهریه، اجراییه','Search a term… e.g. objection, dowry, writ'],['جستجوی اصطلاح حقوقی','Search legal terms'],
+
+['تاریخ پیش‌فرض: ۱۶ اردیبهشت ۱۴۰۶؛ اگر تاریخ رسمی آزمون عوض شد، همین‌جا اصلاحش کن.','Default date: 16 Ordibehesht 1406; if the official exam date changes, edit it here.'],
+['مسیر تو تا آزمون، در ۳ فاز','Your route to the exam, in 3 phases'],
+['درس را از پایه یاد بگیر و نکته‌برداری کن؛ تست فقط برای تثبیت همان مبحث.','Learn each topic from the basics and take notes; tests only to consolidate that topic.'],
+['تست زمان‌دار بزن، اشتباه‌ها را دفتر کن و نکته‌های پرتکرار را مرور کن.','Take timed tests, log mistakes and review frequent points.'],
+['خلاصه‌ها و فلش‌کارت‌ها را بچرخان و آزمون شبیه‌ساز بده؛ درس تازه شروع نکن.','Cycle summaries and flashcards and take mock exams; do not start new lessons.'],
+['برنامه این هفته (شنبه تا جمعه)','This week’s plan (Saturday to Friday)'],
+['۹۹ نمونه‌فرم، دادخواست و قرارداد آماده؛ دانلود متنی و چاپ رایگان. جای خالی‌ها را پر کن و قبل از امضا با وکیل بررسی کن.','99 ready forms, petitions and contracts; free text download and printing. Fill the blanks and have a lawyer review before signing.'],
+['مصوب ۱۳۰۷ تا ۱۳۱۴، با اصلاحات و الحاقات بعدی','Enacted 1307–1314, with later amendments and additions'],
+['ساعت','hours'],['هفته','weeks'],['فاز','phases'],['مسیر','of the route'],['تا آزمون','to the exam'],['فرصت داری','left'],
+['با روزی','Studying'],['مطالعه، تا آزمون حدود','a day, you will study about'],['درس می‌خوانی.','in total.'],
+['برنامه امروز —','Today’s plan —'],
+
 ];
 P.sort(function(a,b){return b[0].length-a[0].length});
 var originals=new WeakMap(), attrOriginals=new WeakMap();
-function skip(el){return !el||el.closest&&el.closest('.dbody,.notebox,script,style,textarea,#detail .art-body,.form-body')}
-function tr(s){var out=s;for(var i=0;i<P.length;i++){var fa=P[i][0];if(out.indexOf(fa)<0)continue;
-  if(fa.length<=3){var re=new RegExp('(^|[^\\u0600-\\u06ff])'+fa.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\u0600-\\u06ff])','g');out=out.replace(re,'$1'+P[i][1])}
-  else out=out.split(fa).join(P[i][1])}
- return out.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})}
+function skip(el){return !el||el.closest&&el.closest('.dbody,.notebox,script,style,textarea,#detail,.form-body,.flashcard .fb,#quiz .qcard h2,#quiz .opt,.help-detail .answer-box,.help-detail .law-box,.gloss-card,.qv-chaps,.qv-art-body,#dl-type,#dy-type,.tool .hint,.tool .warn,.calc .hint,.calc .warn,.qv-art-head .tag,.check li,.ticker .titem span,.latest .litem b')}
+function tr(s){var out=s.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/٫/g,'.');
+ out=out.replace(/نمایش همهٔ\s*(\d+)\s*مورد\s*↓/g,'Show all $1 items ↓')
+  .replace(/نمایش همهٔ\s*(\d+)\s*تست\s*↓/g,'Show all $1 tests ↓')
+  .replace(/بستن و جمع‌کردن\s*↑/g,'Collapse ↑')
+  .replace(/اپ اندروید (?:لاوتیکا|Lawtica) نسخه\s*([\d.]+)\s*رسید!/g,'Lawtica Android app v$1 is here!')
+  .replace(/ماده\s*(\d+)\s*قانون مدنی/g,'Article $1, Civil Code')
+  .replace(/ماده\s*(\d+)\s*قانون مجازات اسلامی/g,'Article $1, Islamic Penal Code')
+  .replace(/ماده\s*(\d+)\s*قانون تأمین اجتماعی/g,'Article $1, Social Security Act')
+  .replace(/جعبه\s*(\d+):\s*(\d+)\s*کارت/g,'Box $1: $2 cards')
+  .replace(/کارت\s*(\d+)\s*از\s*(\d+)/g,'Card $1 of $2')
+  .replace(/سؤال\s*(\d+)\s*از\s*(\d+)\s*·\s*امتیاز:\s*(\d+)/g,'Question $1 of $2 · Score: $3')
+  .replace(/(\d+)\s*ماده\s*·/g,'$1 articles ·')
+  .replace(/Arts\.\s*(\d+)\s*تا\s*(\d+)/g,'Arts. $1–$2')
+  .replace(/امروز\s*(\d+)\s*کارت سررسید شده/g,'$1 cards due today')
+  .replace(/امروز\s*(\d+)\s*کارت برای مرور داری/g,'You have $1 cards to review today')
+  .replace(/📁 پرونده من \((\d+) منبع\)/g,'📁 My file ($1 sources)')
+  .replace(/پایان‌ها:\s*(\d+)\s*از\s*(\d+)/g,'Endings: $1 of $2')
+  .replace(/(\d+)\s*مقاله$/g,'$1 articles')
+  .replace(/(\d+)\s*ساعت و\s*(\d+)\s*دقیقه/g,'$1 hours $2 minutes')
+  .replace(/(\d+)\s*ساعت/g,'$1 hours')
+  .replace(/(\d+)\s*هفته و\s*(\d+)\s*روز/g,'$1 weeks and $2 days')
+  .replace(/(\d+)٪\s*مسیر\s*·\s*(\d+)\s*روز/g,'$1% of route · $2 days')
+  .replace(/سؤال\s*(\d+)\s*از\s*(\d+)/g,'Question $1 of $2')
+  .replace(/پنجشنبه/g,'Thursday').replace(/جمعه/g,'Friday').replace(/\sتا\s/g,' to ')
+  .replace(/بند الف ماده\s*(\d+)\s*قانون حمایت از خانواده و جوانی جمعیت/g,'Clause (a), Article $1, Family Protection and Youth Population Act');
+
+ for(var i=0;i<P.length;i++){var fa=P[i][0].replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)});
+  if(out.indexOf(fa)<0)continue;
+  var re=new RegExp('(^|[^\\u0600-\\u06ff\\u200c])'+fa.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\u0600-\\u06ff\\u200c])','g');
+  out=out.replace(re,'$1'+P[i][1])}
+ return out}
 function applyNode(n){
  if(n.nodeType===3){var p=n.parentElement;if(skip(p))return;
   if(!originals.has(n))originals.set(n,n.nodeValue);
@@ -100,6 +260,12 @@ function setLang(next){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==='en'?'ltr':'rtl';
  document.body.classList.toggle('lang-en',lang==='en');
+ var note=document.getElementById('enNote');
+ if(lang==='en'&&!note){note=document.createElement('div');note.id='enNote';note.dir='ltr';
+  note.style.cssText='width:min(1100px,calc(100% - 24px));margin:10px auto 0;box-sizing:border-box;padding:9px 16px;border:1px solid rgba(190,170,255,.45);border-radius:14px;background:rgba(120,92,228,.16);font-size:.92rem;text-align:center';
+  note.textContent='Interface in English · full legal texts, detailed guides and form bodies remain in Persian.';
+  var main=document.querySelector('main');if(main)main.parentNode.insertBefore(note,main)}
+ if(lang!=='en'&&note)note.remove();
  apply(document.body);
 }
 window.toggleLawticaLang=function(){setLang(lang==='en'?'fa':'en')};
