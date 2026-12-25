@@ -1,5 +1,5 @@
 /* Lawtica PWA service worker — offline core, fresh when online */
-const CACHE = 'lawtica-pwa-v80';
+const CACHE = 'lawtica-pwa-v81';
 const CORE = [
   './',
   './index.html',
