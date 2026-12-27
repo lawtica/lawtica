@@ -281,6 +281,11 @@ var P=[
 ["وکالت بلاعزل فقط اختیار انتقال می‌دهد، نه مالکیت؛ با فوت موکل هم تمام می‌شود. سند قطعی را عقب نینداز.","Irrevocable authority only gives power to transfer, not ownership, and ends when the principal dies. Do not delay the final deed."],
 ["حق سنوات پایان کار؛ به ازای هر سال، یک ماه آخرین مزد","End-of-service severance: one month of final wages per year"],
 ["سنوات با استعفا و قرارداد موقت هم از بین نمی‌رود و کمتر از یک سال هم به نسبت مدت کار حساب می‌شود.","Severance is not lost by resignation or a fixed-term contract, and under one year it is calculated pro rata."],
+
+["پول نداری بدهی را یک‌جا بدهی؛ اعسار و قسط‌بندی یعنی چه؟","Cannot pay a debt in one go? What insolvency and instalments mean"],
+["دادخواست اعسار ظرف ۳۰ روز از ابلاغ اجراییه، صورت کامل اموال و قسط‌بندی بر پایه درآمد و معیشت ضروری؛ بدهی پاک نمی‌شود، پرداختش واقعی می‌شود.","An insolvency claim within 30 days of the writ, a full asset schedule, and instalments based on income and essential living costs; the debt is not erased, payment becomes realistic."],
+["کتک خوردی و آسیب دیدی؛ دیه و ارش را چطور می‌گیری؟","Beaten and injured: how do you claim diya and arsh?"],
+["اول درمان و پزشکی قانونی، بعد شکوائیه؛ دیه مقدر، ارش با نظر کارشناس و مهلت یک‌ساله قمری پرداخت دیه در جنایت عمدی.","Treatment and forensic medicine first, then the complaint; fixed diya, arsh assessed by an expert, and a one-lunar-year deadline for diya in intentional injury."],
 ];
 P.sort(function(a,b){return b[0].length-a[0].length});
 var originals=new WeakMap(), attrOriginals=new WeakMap();
