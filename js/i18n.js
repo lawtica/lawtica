@@ -286,6 +286,11 @@ var P=[
 ["دادخواست اعسار ظرف ۳۰ روز از ابلاغ اجراییه، صورت کامل اموال و قسط‌بندی بر پایه درآمد و معیشت ضروری؛ بدهی پاک نمی‌شود، پرداختش واقعی می‌شود.","An insolvency claim within 30 days of the writ, a full asset schedule, and instalments based on income and essential living costs; the debt is not erased, payment becomes realistic."],
 ["کتک خوردی و آسیب دیدی؛ دیه و ارش را چطور می‌گیری؟","Beaten and injured: how do you claim diya and arsh?"],
 ["اول درمان و پزشکی قانونی، بعد شکوائیه؛ دیه مقدر، ارش با نظر کارشناس و مهلت یک‌ساله قمری پرداخت دیه در جنایت عمدی.","Treatment and forensic medicine first, then the complaint; fixed diya, arsh assessed by an expert, and a one-lunar-year deadline for diya in intentional injury."],
+
+["ودیعه اجاره را پس نمی‌دهند؛ کلید را چطور تحویل بدهی؟","Landlord will not return the rental deposit: how to hand over the keys"],
+["تخلیه و تحویل خانه موکول به برگشت ودیعه یا سپردن آن به دایره اجراست؛ موجر نمی‌تواند خودش از ودیعه کم کند و بقیه را نگه دارد.","Vacating and handing over the home depend on returning the deposit or depositing it with the enforcement office; the landlord cannot deduct from it unilaterally and keep the rest."],
+["بدهی متوفی از ارث بیشتر است؛ ورثه از جیب خودشان می‌پردازند؟","The deceased's debts exceed the estate: do heirs pay from their own pockets?"],
+["اصل این است که بدهی از خود ترکه پرداخت می‌شود، نه از جیب ورثه؛ اما قبول ترکه و از دست دادن مهلت یک‌ماهه رد آن، مسئولیت ورثه را عوض می‌کند.","Debts are paid from the estate itself, not the heirs' pockets; but accepting the estate, or missing the one-month deadline to reject it, changes the heirs' liability."],
 ];
 P.sort(function(a,b){return b[0].length-a[0].length});
 var originals=new WeakMap(), attrOriginals=new WeakMap();
